@@ -1,0 +1,713 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+\definecolor{acmblue}{RGB}{30,58,138}
+\definecolor{accentblue}{RGB}{37,99,235}
+\definecolor{slate}{RGB}{71,85,105}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=acmblue,
+  citecolor=accentblue,
+  urlcolor=accentblue,
+  pdftitle={The Large Language Model Paradigm Shift: From Determinism to General Intelligence},
+  pdfauthor={ACM Local Chapter Keynote Companion Monograph}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{\textit{The Large Language Model Paradigm Shift: From Determinism to General Intelligence}}}
+\fancyhead[R]{\small\textcolor{slate}{\textit{ACM Chapter Monograph (Nov 18, 2026)}}}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}{\Large\bfseries\color{acmblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{accentblue}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{slate}}{\thesubsubsection}{0.6em}{}
+
+\title{%
+  \vspace{-0.8cm}
+  {\normalsize\textsc{Association for Computing Machinery --- Local Chapter Keynote Companion Monograph}}\\[0.4cm]
+  {\LARGE\bfseries\color{acmblue} The Large Language Model Paradigm Shift:\\From Determinism to General Intelligence}\\[0.3cm]
+  {\large A Comprehensive Technical Survey of Symbolic Logic, Statistical Learning, Deep Neural Architectures, Scaling Laws, Alignment, and Autonomous Agentic Workflows}
+}
+\author{\textbf{ACM Chapter Keynote Companion Document}}
+\date{November 18, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+The path to modern artificial intelligence is defined by a fundamental shift from hand-coded logic to large-scale emergent systems. This monograph accompanies the 60-minute ACM keynote delivered on November 18, 2026, providing an in-depth mathematical, architectural, and historical treatment of every slide in the presentation. Beginning with Alan Turing's 1950 operational framing of machine intelligence, the 1956 Dartmouth Workshop, Joseph Weizenbaum's symbolic \textsc{eliza} program, and Frank Rosenblatt's 1958 Perceptron, we examine how early deterministic AI culminated in rule-guided search engines such as IBM Deep Blue (1997). We then trace the statistical machine learning revolution of the 1990s and 2000s (Support Vector Machines, Random Forests, and IBM Watson's 2011 \textit{Jeopardy!} triumph) before analyzing the deep learning breakthrough catalyzed by gradient descent, backpropagation, and AlexNet (2012). Particular attention is devoted to why self-supervised (unsupervised) pretraining overtook supervised learning, the mechanics of Convolutional Neural Networks (\textsc{cnn}s), Recurrent Neural Networks (\textsc{rnn}s/\textsc{lstm}s), Generative Adversarial Networks (\textsc{gan}s), and continuous word vector spaces (Word2Vec, Seq2Seq). Finally, we dissect the twin breakthroughs that unlocked contemporary general-purpose AI: the 2017 Transformer architecture (\textit{``Attention Is All You Need''}) paired with GPU power-law scaling and emergent capabilities in GPT-3+, and the November 2022 release of ChatGPT powered by Reinforcement Learning from Human Feedback (\textsc{rlhf}). We conclude by charting the transition from single-turn chatbots to multi-step agentic workflows and examining the enduring software engineering implications of moving from deterministic functions $y = f(x)$ to stochastic conditional distributions $y \sim P_\theta(y \mid x)$.
+\end{abstract}
+
+\vspace{0.3cm}
+\tableofcontents
+\newpage
+
+%========================================================================================
+\section{Introduction: Seventy-Five Years of Computing Paradigms}
+%========================================================================================
+
+For the first four decades of modern computing, software engineering and artificial intelligence shared a foundational axiom: \textbf{determinism}. Under the classical paradigm, a human domain expert analyzed a problem space, extracted its governing invariants, and encoded those invariants into explicit symbolic rules, logical predicates, or procedural branches. Given an input state $x$, the program executed a deterministic transition function $y = f(x)$ whose intermediate steps were inspectable, repeatable, and formally verifiable.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_paradigm_timeline.png}
+  \caption{The four macro-epochs of Artificial Intelligence from the 1950s to 2026+: Symbolic Logic, Statistical Machine Learning, Deep Representation Learning, and Foundation Models / Agentic Workflows.}
+  \label{fig:timeline}
+\end{figure}
+
+As illustrated in Figure~\ref{fig:timeline}, the trajectory of artificial intelligence from 1950 to 2026 has inverted this relationship between human programmer, data, and computation across four distinct epochs:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Symbolic \& Deterministic AI (1950s--1980s):} Human programmers supply explicit rules and axioms; the machine applies logical deduction and heuristic tree search (\textsc{eliza}, Expert Systems, Deep Blue).
+  \item \textbf{Statistical Machine Learning (1990s--2000s):} Human engineers hand-craft feature extractors $\phi(x)$ (such as \textsc{sift}, \textsc{hog}, or \textsc{tf-idf}), while convex optimization algorithms learn decision boundaries from labeled data (\textsc{svm}s, Random Forests, IBM Watson).
+  \item \textbf{Deep Representation Learning (2010s):} End-to-end differentiable neural networks trained via stochastic gradient descent and backpropagation on \textsc{gpu}s automatically learn hierarchical representations directly from raw pixels and text (AlexNet, \textsc{cnn}s, \textsc{rnn}s, \textsc{gan}s, Word2Vec).
+  \item \textbf{Self-Supervised Transformers, Scaling, and Agentic Systems (2017--2026+):} Self-attention removes sequential bottlenecks, enabling pretraining over trillions of internet tokens, emergent in-context reasoning (GPT-3+), alignment via \textsc{rlhf} (ChatGPT), and autonomous tool-using agents.
+\end{enumerate}
+
+%========================================================================================
+\section{The Foundations of Symbolic \& Connectionist AI (1950--1969)}
+%========================================================================================
+
+\subsection{Alan Turing and the Imitation Game (1950)}
+
+In October 1950, Alan M.\ Turing published his seminal paper \textit{``Computing Machinery and Intelligence''} in the philosophical journal \textit{Mind}~\cite{turing1950computing}. Turing opened with the famous declaration: \textit{``I propose to consider the question, `Can machines think?'\,''} Recognizing that everyday definitions of ``machine'' and ``think'' invited circular metaphysical debate, Turing replaced the question with an operational behavioral criterion he called the \textbf{Imitation Game}---now universally known as the \textbf{Turing Test}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[c]{0.60\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/fig_turing_test.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\textwidth}
+    \centering
+    \includegraphics[height=5.2cm]{assets/turing.jpg}
+  \end{minipage}
+  \caption{\textit{Left:} Architecture of Turing's 1950 Imitation Game, isolating cognitive competence via a text-only teleprinter channel. \textit{Right:} Alan M.\ Turing (1912--1954).}
+  \label{fig:turing}
+\end{figure}
+
+In Turing's experimental design (Figure~\ref{fig:turing}), an interrogator $C$ sits in an isolated room and communicates exclusively via a text-only teleprinter with two hidden respondents: a machine $A$ and a human $B$. Through unconstrained natural language questioning---spanning poetry, arithmetic, chess, and human experience---the interrogator attempts to distinguish the human from the computer.
+
+Three insights in Turing's 1950 paper proved remarkably prophetic for the Large Language Model era:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Language as the Universal Substrate of Intelligence:} By restricting communication to a text-only teleprinter across an opaque barrier, Turing separated physical morphology and sensory-motor robotics from cognitive competence. Natural language dialogue became the canonical interface where all domains of human reasoning converge.
+  \item \textbf{The Learning Machine Conjecture:} In Section~7 of his paper, Turing explicitly anticipated modern machine learning, estimating that instead of hand-coding an adult mind from scratch, it would be far more practical to program a ``child machine'' equipped with rewards and punishments and subject it to an educational training process.
+  \item \textbf{Universality of Digital Computers:} Building on his 1936 Universal Turing Machine~\cite{turing1936computable}, Turing argued that any discrete-state cognitive process can in principle be simulated by a programmable digital computer given sufficient memory Capacity and speed.
+\end{itemize}
+
+\subsection{The 1956 Dartmouth Workshop: Coining ``Artificial Intelligence''}
+
+In the summer of 1956, John McCarthy (then at Dartmouth College), Marvin Minsky (Harvard), Claude Shannon (Bell Labs), and Nathaniel Rochester (IBM) organized an eight-week workshop at Dartmouth College in Hanover, New Hampshire~\cite{mccarthy1955proposal}. In their September 1955 proposal to the Rockefeller Foundation, McCarthy introduced the term \textbf{``Artificial Intelligence''} to distinguish the nascent discipline from cybernetics and automata theory.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=5.2cm]{assets/dartmouth.jpg}
+  \caption{John McCarthy (1927--2011), who coined the term ``Artificial Intelligence'' for the 1956 Dartmouth Summer Research Project and invented the Lisp programming language in 1958.}
+  \label{fig:dartmouth}
+\end{figure}
+
+The Dartmouth proposal articulated the foundational charter of \textbf{Symbolic AI}:
+\begin{quote}
+\textit{``The study is to proceed on the basis of the conjecture that every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it. An attempt will be made to find how to make machines use language, form abstractions and concepts, solve kinds of problems now reserved for humans, and improve themselves.''}~\cite{mccarthy1955proposal}
+\end{quote}
+
+At the workshop, Allen Newell, J.C.\ Shaw, and Herbert A.\ Simon demonstrated the \textbf{Logic Theorist}---widely considered the first working artificial intelligence program---which proved 38 of the first 52 theorems in Chapter~2 of Whitehead and Russell's \textit{Principia Mathematica}~\cite{newell1956logic}. Newell and Simon subsequently formalized this worldview as the \textbf{Physical Symbol System Hypothesis} (1976): \textit{``A physical symbol system has the necessary and sufficient means for general intelligent action.''}~\cite{newell1976computer}
+
+While symbolic deduction excelled in well-defined axiomatic micro-worlds (such as symbolic integration, blocks-world planning, and formal theorem proving), it encountered two structural barriers when confronted with the real world:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Combinatorial Explosion:} As the number of predicates and branching factors grew, exhaustive or heuristic tree search scaled exponentially ($O(b^d)$), a limitation highlighted in Sir James Lighthill's critical 1973 report to the British Science Research Council that precipitated the First AI Winter.
+  \item \textbf{The Commonsense Knowledge Bottleneck (Moravec's Paradox):} High-level abstract tasks like proving theorems or playing chess require minimal state representation, whereas seemingly effortless human tasks---recognizing a coffee mug under varying illumination or disambiguating conversational pronouns---depend on millions of tacit, uncodified sub-symbolic regularities.
+\end{enumerate}
+
+\subsection{ELIZA: Deterministic Symbolic Pattern Matching (1966)}
+
+Between 1964 and 1966 at the MIT Artificial Intelligence Laboratory, Joseph Weizenbaum developed \textbf{\textsc{eliza}}, an early natural language processing program written in the MAD-SLIP list-processing language~\cite{weizenbaum1966eliza}. Its most famous script, \texttt{DOCTOR}, simulated a Rogerian (person-centered) psychotherapist.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{assets/eliza.png}
+  \caption{Transcript of a conversation with Joseph Weizenbaum's \textsc{eliza} program running the \texttt{DOCTOR} script (1966).}
+  \label{fig:eliza}
+\end{figure}
+
+Architecturally, \textsc{eliza} operated as a purely deterministic string-rewriting engine with zero statistical parameters and zero world knowledge:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Keyword Scanning \& Priority Ranking:} Given an input sentence $S$, the engine tokenized $S$ and searched a dictionary of keywords $K = \{k_1, k_2, \dots\}$, each assigned a numerical precedence rank $r(k_i)$ (for example, \texttt{MOTHER} or \texttt{COMPUTER} outranked generic pronouns like \texttt{YOU} or \texttt{I}).
+  \item \textbf{Decomposition Templates:} Associated with the highest-ranking keyword $k^*$ was an ordered list of pattern-matching decomposition rules using wildcard integers ($0$ matching any number of words, $n$ matching exactly $n$ words). For example, the input \textit{``It seems that you hate me''} matched the decomposition pattern:
+  \[
+    \texttt{(0 YOU 0 ME)} \implies \underbrace{\texttt{It seems that}}_{1} \; \underbrace{\texttt{YOU}}_{2} \; \underbrace{\texttt{hate}}_{3} \; \underbrace{\texttt{ME}}_{4}
+  \]
+  \item \textbf{Pronoun Reflection \& Reassembly:} First- and second-person pronouns were deterministically swapped (\texttt{I} $\leftrightarrow$ \texttt{YOU}, \texttt{MY} $\leftrightarrow$ \texttt{YOUR}, \texttt{AM} $\leftrightarrow$ \texttt{ARE}), and the captured wildcard slots were spliced into a reassembly rule:
+  \[
+    \texttt{(WHAT MAKES YOU THINK I 3 YOU?)} \implies \text{\textit{``What makes you think I hate you?''}}
+  \]
+  \item \textbf{Fallback Heuristics:} When no keyword matched, \textsc{eliza} emitted a context-free prompt such as \textit{``Please go on''} or recalled an earlier clause prefixed by \texttt{MY} from a shallow FIFO stack.
+\end{enumerate}
+
+Despite knowing that \textsc{eliza} was a 200-line deterministic script, users rapidly confided intimate personal struggles to the terminal. Weizenbaum coined the term \textbf{the ELIZA Effect} to describe the powerful human propensity to read deep semantic comprehension, empathy, and intentionality into computer outputs that conform to conversational social cues~\cite{weizenbaum1976computer}.
+
+\subsection{Frank Rosenblatt's Perceptron (1958) and the XOR Impasse}
+
+Alongside Symbolic AI, a rival paradigm inspired by neurobiology emerged: \textbf{Connectionism}. Following Warren McCulloch and Walter Pitts's 1943 binary threshold neuron~\cite{mcculloch1943logical} and Donald Hebb's 1949 synaptic plasticity rule~\cite{hebb1949organization}, psychologist \textbf{Frank Rosenblatt} at the Cornell Aeronautical Laboratory introduced the \textbf{Perceptron} in 1958~\cite{rosenblatt1958perceptron}. Built in custom hardware as the Mark~I Perceptron for the U.S.\ Office of Naval Research, it featured a $20 \times 20$ array of cadmium sulfide photocells connected to motor-driven rotary potentiometers that physically updated synaptic weights.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_perceptron.png}
+  \caption{Mathematical architecture of Rosenblatt's 1958 Single-Layer Perceptron (\textit{left}) and Minsky \& Papert's 1969 geometric proof that a single linear hyperplane cannot separate the non-linear XOR parity function (\textit{right}).}
+  \label{fig:perceptron}
+\end{figure}
+
+Mathematically, for an input feature vector $x \in \mathbb{R}^d$, weight vector $w \in \mathbb{R}^d$, and scalar bias $b \in \mathbb{R}$, the Perceptron computes a linear pre-activation $z = w^\top x + b$ followed by a Heaviside step activation (Figure~\ref{fig:perceptron}):
+\begin{equation}
+  \hat{y} = f(w^\top x + b) = \begin{cases}
+    1 & \text{if } \sum_{i=1}^d w_i x_i + b > 0, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+Given a labeled training pair $(x, y)$ with $y \in \{0, 1\}$, the \textbf{Perceptron Learning Rule} updates weights whenever a misclassification occurs:
+\begin{equation}
+  w \leftarrow w + \eta (y - \hat{y}) x, \qquad b \leftarrow b + \eta (y - \hat{y}),
+\end{equation}
+where $\eta > 0$ is the learning rate. Novikoff (1962) proved the \textbf{Perceptron Convergence Theorem}: if the training dataset is \textit{linearly separable} with margin $\gamma > 0$ and bounded norm $\|x\| \le R$, the Perceptron algorithm is guaranteed to converge to a zero-error separating hyperplane in at most $(R / \gamma)^2$ updates.
+
+However, in 1969, Marvin Minsky and Seymour Papert published their influential book \textit{Perceptrons: An Introduction to Computational Geometry}~\cite{minsky1969perceptrons}. They demonstrated that single-layer perceptrons are restricted to half-space linear decision boundaries $\{x \in \mathbb{R}^d : w^\top x + b = 0\}$ and therefore cannot represent fundamental non-linear boolean predicates such as \textbf{Exclusive OR (XOR)}:
+\[
+  \mathrm{XOR}(0,0)=0, \quad \mathrm{XOR}(1,1)=0, \quad \mathrm{XOR}(0,1)=1, \quad \mathrm{XOR}(1,0)=1.
+\]
+To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \le 0$ and $w_1 + w_2 + b \le 0$, whereas $\hat{y}(1,0)=1$ and $\hat{y}(0,1)=1$ require $w_1 + b > 0$ and $w_2 + b > 0$. Summing the latter two inequalities yields $w_1 + w_2 + 2b > 0$, which directly contradicts $w_1 + w_2 + b \le 0$ when $b \le 0$. Because an effective algorithm for training multi-layer networks was not yet widely known, Minsky and Papert's critique dried up neural network funding for over a decade.
+
+%========================================================================================
+\section{Triumphs of Search and Statistical Machine Learning (1990--2011)}
+%========================================================================================
+
+\subsection{Garry Kasparov vs.\ IBM Deep Blue (1997)}
+
+For four decades after Turing and Shannon first formulated computer chess algorithms, chess was hailed as the ``drosophila of artificial intelligence.'' On May 11, 1997, in a six-game regulation rematch in New York City, IBM's \textbf{Deep Blue} defeated reigning World Chess Champion \textbf{Garry Kasparov} by a score of $3.5$--$2.5$~\cite{campbell2002deep}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \includegraphics[height=5.8cm]{assets/kasparov.jpg}\\
+    {\small \textbf{(a)} World Chess Champion Garry Kasparov}
+  \end{minipage}\hspace{0.05\textwidth}
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \includegraphics[height=5.8cm]{assets/deepblue.jpg}\\
+    {\small \textbf{(b)} IBM Deep Blue Supercomputer Tower}
+  \end{minipage}
+  \caption{Protagonists of the historic May 1997 rematch in New York City, where deterministic hardware-accelerated symbolic tree search defeated the reigning human World Chess Champion.}
+  \label{fig:deepblue}
+\end{figure}
+
+Deep Blue (developed by Feng-hsiung Hsu, Murray Campbell, and Joseph Hoane at IBM Research) represented the zenith of **deterministic symbolic heuristic search** (Figure~\ref{fig:deepblue}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Hybrid VLSI Architecture:} Deep Blue ran on a 30-node IBM RS/6000 SP parallel supercomputer augmented with \textbf{480 custom single-chip VLSI chess processors} (16 chips per node). Each custom VLSI chip executed move generation and hardware board evaluation directly in silicon, enabling the system to evaluate \textbf{200 million chess positions per second}.
+  \item \textbf{Selective Alpha-Beta Search:} Deep Blue searched to a baseline depth of 12--14 plies (and up to 40 plies along forcing tactical lines via singular extensions and quiescence search), pruning subtrees via the deterministic minimax Alpha-Beta inequality:
+  \begin{equation}
+    V(s, d) = \begin{cases}
+      \mathrm{Eval}(s) & \text{if } d = 0 \text{ or } s \text{ is terminal},\\
+      \max_{a \in \mathcal{A}(s)} V(\mathrm{Result}(s, a), d-1) & \text{if Player}(s) = \text{MAX},\\
+      \min_{a \in \mathcal{A}(s)} V(\mathrm{Result}(s, a), d-1) & \text{if Player}(s) = \text{MIN}.
+    \end{cases}
+  \end{equation}
+  \item \textbf{Hand-Crafted Evaluation Function:} The static evaluation function $\mathrm{Eval}(s) = \sum_{k=1}^{K} w_k f_k(s)$ comprised roughly 8,000 positional features (king safety, pawn structure, rook on open files, bishop pair mobility) whose weights were meticulously hand-tuned with the help of Grandmaster Joel Benjamin.
+\end{itemize}
+
+Deep Blue's victory demonstrated that brute-force silicon search combined with domain-engineered heuristics could surpass human intuition in a **closed-world, discrete, finite, perfect-information game**. Yet Deep Blue possessed zero capacity for statistical learning or cross-domain generalization: its 480 chess chips could not recognize spoken words, translate sentences, or adapt to a board of size $9 \times 9$.
+
+\subsection{Supervised Statistical Machine Learning (1990s--2000s)}
+
+Throughout the 1990s and 2000s, mainstream AI pivoted away from brittle rule-based expert systems toward **Supervised Statistical Machine Learning**, grounded in Vladimir Vapnik and Alexey Chervonenkis's **Statistical Learning Theory (VC Theory)**~\cite{vapnik1998statistical}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_statistical_ml.png}
+  \caption{The 1990s--2000s Supervised Statistical ML workflow (\textit{left}), requiring human-engineered feature descriptors $\phi(x)$, and the Support Vector Machine maximum-margin separating hyperplane (\textit{right}).}
+  \label{fig:statml}
+\end{figure}
+
+Given a labeled dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ drawn i.i.d.\ from an unknown joint distribution $P(X, Y)$, supervised learning seeks a hypothesis $f \in \mathcal{H}$ minimizing **Regularized Empirical Risk**:
+\begin{equation}
+  \min_{f \in \mathcal{H}} \; \frac{1}{N} \sum_{i=1}^N \mathcal{L}(f(x_i), y_i) + \lambda \Omega(f),
+\end{equation}
+where $\mathcal{L}$ measures prediction error on the training set and $\lambda \Omega(f)$ penalizes model complexity to prevent overfitting (balancing the **Bias-Variance Tradeoff**). Three families of statistical models dominated this era (Figure~\ref{fig:statml}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Support Vector Machines (Cortes \& Vapnik, 1995)~\cite{cortes1995support}:} SVMs construct a maximum-margin hyperplane in a Reproducing Kernel Hilbert Space by solving the convex quadratic program:
+  \begin{equation}
+    \min_{w, b, \xi} \; \frac{1}{2}\|w\|^2 + C \sum_{i=1}^N \xi_i \quad \text{s.t.} \quad y_i (w^\top \phi(x_i) + b) \ge 1 - \xi_i, \;\; \xi_i \ge 0.
+  \end{equation}
+  Using the **Kernel Trick** $K(x_i, x_j) = \langle \phi(x_i), \phi(x_j) \rangle$ (such as the Radial Basis Function kernel $K(x, x') = \exp(-\gamma \|x - x'\|^2)$), SVMs achieved strong non-linear classification with guaranteed global optima.
+  \item \textbf{Random Forests (Breiman, 2001)~\cite{breiman2001random}:} By bootstrap-aggregating (bagging) hundreds of decorrelated decision trees trained on random feature subsets, Random Forests dramatically reduced variance without increasing bias.
+  \item \textbf{Gradient Boosted Decision Trees (Friedman, 2001)~\cite{friedman2001greedy}:} Sequentially fits shallow regression trees to the negative functional gradient of the loss, remaining the gold standard for structured tabular data.
+\end{enumerate}
+
+Crucially, however, all 1990s--2000s statistical classifiers shared a critical limitation: **they could not learn representations from raw sensory inputs**. For computer vision, human researchers had to hand-design **SIFT** (Scale-Invariant Feature Transform) or **HOG** (Histograms of Oriented Gradients) edge descriptors; for speech, **MFCC** cepstral coefficients; and for text, bag-of-words **TF-IDF** matrices.
+
+\subsection{IBM Watson and \textit{Jeopardy!} (2011)}
+
+In February 2011, IBM's \textbf{Watson} system (led by Principal Investigator David Ferrucci) competed on the television quiz show \textit{Jeopardy!} against the two greatest human champions in the show's history: **Ken Jennings** (winner of 74 consecutive games) and **Brad Rutter** (highest all-time money winner). Across two televised matches, Watson triumphed decisively with \$77,147 against Jennings's \$24,000 and Rutter's \$21,600~\cite{ferrucci2010building}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{assets/ibm_watson_jeopardy.png}
+  \caption{The IBM Watson avatar flanked by human podiums during the historic February 2011 \textit{Jeopardy!} exhibition match.}
+  \label{fig:watson}
+\end{figure}
+
+Unlike chess, \textit{Jeopardy!} clues demand open-domain question answering over complex natural language rife with puns, double entendres, rhyming clues, and multi-hop relational constraints. Watson solved this challenge through the **DeepQA architecture** running on a cluster of 90 IBM Power 750 servers equipped with **2,880 POWER7 processor cores and 15 terabytes of RAM** (operating completely offline with 200 million pages of structured and unstructured reference text in memory):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Question Analysis \& Decomposition:} Symbolic dependency parsers, named-entity recognizers, and predicate-argument rules identified the **Focus** of the clue and its **Lexical Answer Type (LAT)**.
+  \item \textbf{Broad Hypothesis Generation:} Dozens of independent search modules (Indri passage retrieval, Lucene, SPARQL queries over DBpedia/YAGO triples, PRISMATIC frames) generated several hundred candidate answers with high recall.
+  \item \textbf{Massive Evidence Scoring:} More than 100 specialized symbolic, taxonomic, geospatial, temporal, and statistical scorers evaluated each candidate-evidence pair across over 500 distinct feature dimensions $x_k(q, c)$.
+  \item \textbf{Statistical Meta-Classification:} Finally, a stack of trained **regularized Logistic Regression models**:
+  \begin{equation}
+    P(\text{Correct} \mid q, c) = \sigma\!\left(\sum_{k=1}^{M} \beta_k x_k(q, c) + \beta_0\right), \quad \sigma(z) = \frac{1}{1 + e^{-z}},
+  \end{equation}
+  merged the feature scores into a calibrated confidence probability used by Watson's game-theoretic wagering and buzzer-timing engine.
+\end{enumerate}
+
+Watson stood as a historic bridge: it proved that statistical machine learning could fuse hundreds of noisy linguistic signals to outperform elite humans in open-domain trivia, yet its reliance on hundreds of hand-engineered linguistic feature extractors made it the last monument of the pre-deep-learning NLP era.
+
+%========================================================================================
+\section{The Deep Learning Revolution (1986--2016)}
+%========================================================================================
+
+\subsection{Gradient Descent and Backpropagation}
+
+Escaping both the Minsky-Papert linear separability limit and the manual feature-engineering bottleneck required training **deep multi-layer neural networks** end-to-end. While control-theoretic precursors were derived by Linnainmaa (1970) and Werbos (1974), the watershed moment arrived in 1986 when **David Rumelhart, Geoffrey Hinton, and Ronald Williams** published \textit{``Learning representations by back-propagating errors''} in \textit{Nature}~\cite{rumelhart1986learning}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_backprop_gd.png}
+  \caption{\textit{Left:} Stochastic Gradient Descent (\textsc{sgd}) traversing a non-convex loss surface $\mathcal{L}(\theta)$. \textit{Right:} Forward activation propagation and reverse-mode automatic differentiation (Backpropagation) across hidden layers.}
+  \label{fig:backprop}
+\end{figure}
+
+Consider an $L$-layer feed-forward network where layer $l \in \{1, \dots, L\}$ transforms activations $a^{(l-1)}$ via weight matrix $W^{(l)}$, bias vector $b^{(l)}$, and a smooth, differentiable non-linear activation function $\sigma(\cdot)$:
+\begin{equation}
+  z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}, \qquad a^{(l)} = \sigma(z^{(l)}), \qquad a^{(0)} = x.
+\end{equation}
+Given a differentiable scalar loss $\mathcal{L}(a^{(L)}, y)$, **Backpropagation** applies the multivariable chain rule in reverse from $l = L$ down to $l = 1$ (Figure~\ref{fig:backprop}). Defining the backpropagated error signal $\delta^{(l)} \equiv \nabla_{z^{(l)}} \mathcal{L}$, we obtain the exact recurrence:
+\begin{align}
+  \delta^{(L)} &= \nabla_{a^{(L)}} \mathcal{L} \odot \sigma'(z^{(L)}), \\
+  \delta^{(l)} &= \left((W^{(l+1)})^\top \delta^{(l+1)}\right) \odot \sigma'(z^{(l)}) \quad \text{for } l = L-1, \dots, 1, \\
+  \frac{\partial \mathcal{L}}{\partial W^{(l)}} &= \delta^{(l)} (a^{(l-1)})^\top, \qquad \frac{\partial \mathcal{L}}{\partial b^{(l)}} = \delta^{(l)}.
+\end{align}
+Once exact gradients are computed in $O(\text{forward pass})$ time, **Stochastic Gradient Descent (SGD)** (or adaptive variants such as **Adam**, Kingma \& Ba 2015~\cite{kingma2014adam}) updates all parameters over mini-batches $\mathcal{B} \subset \mathcal{D}$:
+\begin{equation}
+  \theta_{t+1} = \theta_t - \eta \cdot \frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} \nabla_\theta \mathcal{L}(f_\theta(x_i), y_i).
+\end{equation}
+
+\subsection{AlexNet (2012) and How Unsupervised/Self-Supervised Learning Overtook Supervised Learning}
+
+For twenty-five years after 1986, deep neural networks struggled on large-scale tasks due to vanishing gradients in sigmoid activations, insufficient labeled data, and sequential CPU bottlenecks. All three barriers collapsed in September 2012 when **Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton** entered **AlexNet** into the ImageNet Large Scale Visual Recognition Challenge (ILSVRC-2012, featuring 1.2 million high-resolution images across 1,000 categories curated by Fei-Fei Li et al.~\cite{deng2009imagenet})~\cite{krizhevsky2012imagenet}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_alexnet_shift.png}
+  \caption{\textit{Left:} The 2012 ImageNet breakthrough where AlexNet cut Top-5 error from 25.8\% to 15.3\%, followed by ResNet (2015) surpassing human-level accuracy. \textit{Right:} How Self-Supervised (Unsupervised) pretraining overcame the human-labeling bottleneck of supervised learning to scale to trillions of web tokens.}
+  \label{fig:alexnet}
+\end{figure}
+
+As shown in Figure~\ref{fig:alexnet} (\textit{left}), traditional hand-engineered vision pipelines (SIFT + Fisher Vectors + SVMs) had plateaued near 26\%--28\% Top-5 error. AlexNet---an 8-layer, 60-million-parameter Convolutional Neural Network trained for six days across **two NVIDIA GeForce GTX 580 GPUs (3~GB VRAM each)**---slashed Top-5 error to **15.3\%**. AlexNet introduced three decisive innovations:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Rectified Linear Units (ReLU):} Replacing saturating $\tanh/\text{sigmoid}$ units with $\mathrm{ReLU}(z) = \max(0, z)$ preserved constant unit gradients ($\sigma'(z)=1$ for $z>0$), accelerating training $6\times$.
+  \item \textbf{GPU Parallelism:} Mapping 2D convolutions and matrix multiplications directly onto massively parallel GPU cores turned weeks of CPU training into days.
+  \item \textbf{Dropout Regularization:} Randomly zeroing 50\% of hidden activations during training prevented co-adaptation of features across 60M parameters.
+\end{enumerate}
+
+\subsubsection*{How Unsupervised / Self-Supervised Learning Overtook Supervised Learning}
+Between 2012 and 2016, supervised deep learning dominated AI (culminating in He et al.'s 152-layer **ResNet** in 2015~\cite{he2016deep}, which achieved 3.57\% error on ImageNet). Yet supervised learning harbored a fundamental scaling ceiling: **every training example required a human-annotated label $y_i$**. Annotating bounding boxes, medical scans, or parse trees is slow, expensive, noisy, and bounded at roughly $10^6$ to $10^7$ examples. Moreover, a model trained via supervised cross-entropy on 1,000 ImageNet classes learns a narrow discriminative boundary that fails when transferred to novel open-world tasks.
+
+The paradigm shift that unlocked modern Foundation Models was the transition from supervised learning to **Unsupervised / Self-Supervised Representation Learning** (Figure~\ref{fig:alexnet}, \textit{right}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Data IS the Supervision Signal:} Instead of requiring external human labels $y$, self-supervised learning masks or withholds a portion of the raw input $x$ and trains the network to reconstruct or predict the missing part from context:
+  \begin{equation}
+    \mathcal{L}_{\text{SSL}}(\theta) = -\sum_{t=1}^{T} \log P_\theta(x_t \mid x_1, x_2, \dots, x_{t-1}).
+  \end{equation}
+  \item \textbf{Breaking the Data Ceiling ($10^6 \rightarrow 10^{13}$ Tokens):} Because raw text, code, audio, and video exist in virtually limitless supply across the global internet without human annotation, self-supervised models scaled from millions of labeled examples to **tens of trillions of tokens**.
+  \item \textbf{Rich Generative World Models:} As Ilya Sutskever observed, accurately predicting the next word in a complex mystery novel or software repository requires the neural network to implicitly compress syntax, semantics, causal world knowledge, and reasoning into its hidden weights---allowing a single pretrained foundation model to overtake bespoke supervised models across hundreds of downstream tasks via zero-shot or few-shot prompting.
+\end{itemize}
+
+\subsection{Core Deep Learning Architectures: CNNs, RNNs, and GANs}
+
+During the 2010s, three foundational neural architectures specialized in spatial, sequential, and generative domains (Figure~\ref{fig:cnnrnngan}):
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{assets/fig_cnn_rnn_gan.png}
+  \caption{The three foundational deep architectures of the 2010s: Convolutional Neural Networks (\textsc{cnn}s) for spatial grids, Recurrent Neural Networks (\textsc{rnn}s/\textsc{lstm}s) for sequential streams, and Generative Adversarial Networks (\textsc{gan}s) for adversarial distribution synthesis.}
+  \label{fig:cnnrnngan}
+\end{figure}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Convolutional Neural Networks (CNNs --- LeCun et al., 1989/1998)~\cite{lecun1998gradient}:} Designed for grid-structured signals, a 2D convolutional layer slides a bank of learnable filter kernels $K$ across an input feature map $I$:
+  \begin{equation}
+    S(i, j) = (I * K)(i, j) = \sum_{m} \sum_{n} I(i + m, j + n) K(m, n).
+  \end{equation}
+  Through **local receptive fields**, **spatial weight sharing** (dramatically reducing parameters compared to dense layers), and **pooling/striding**, CNNs enforce translation equivariance and compose low-level edges into high-level semantic objects.
+  \item \textbf{Recurrent Neural Networks (RNNs) and LSTMs (Hochreiter \& Schmidhuber, 1997)~\cite{hochreiter1997long}:} To process variable-length sequences $(x_1, \dots, x_T)$, RNNs maintain an internal hidden state $h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$. Because repeated multiplication by $W_{hh}$ over $T$ steps causes gradients to either explode ($\|W_{hh}\| > 1$) or vanish ($\|W_{hh}\| < 1$), **Long Short-Term Memory (LSTM)** networks introduced an additive cell state $c_t$ regulated by differentiable input ($i_t$), forget ($f_t$), and output ($o_t$) gates:
+  \begin{equation}
+    c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, \qquad h_t = o_t \odot \tanh(c_t).
+  \end{equation}
+  Despite easing vanishing gradients over dozens of tokens, RNNs and LSTMs remained fundamentally bottlenecked by their **$O(T)$ sequential execution dependency**: step $t$ cannot be computed until step $t-1$ completes, preventing parallelization across sequence length on GPUs.
+  \item \textbf{Generative Adversarial Networks (GANs --- Goodfellow et al., 2014)~\cite{goodfellow2014generative}:} To synthesize high-dimensional data distributions without explicit density estimation, Goodfellow et al.\ pitted a **Generator network $G(z; \theta_g)$** (mapping latent noise $z \sim p_z$ to synthetic samples) against an adversarial **Discriminator network $D(x; \theta_d)$** (estimating the probability that $x$ came from real training data $p_{\text{data}}$ rather than $G$) in a two-player minimax game:
+  \begin{equation}
+    \min_G \max_D V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_z(z)}[\log(1 - D(G(z)))].
+  \end{equation}
+  At the global Nash equilibrium ($p_g = p_{\text{data}}$), the discriminator outputs $D^*(x) = \frac{1}{2}$ everywhere, minimizing the Jensen-Shannon divergence between real and synthetic distributions.
+\end{enumerate}
+
+\subsection{Turning Language into Math: Word Vectors and Seq2Seq (2013--2014)}
+
+For neural networks to process human language, discrete words from a vocabulary $V$ had to be mapped into continuous vector spaces. In 2013, **Tomas Mikolov et al.** at Google introduced **Word2Vec** (Skip-gram and Continuous Bag-of-Words)~\cite{mikolov2013efficient}, followed by **GloVe** (Pennington et al., 2014)~\cite{pennington2014glove}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_embeddings_seq2seq.png}
+  \caption{\textit{Left:} Linear semantic structure in Word2Vec continuous embedding space. \textit{Right:} The 2014 Sequence-to-Sequence (Seq2Seq) Encoder-Decoder architecture and its fixed-size context vector bottleneck $c$.}
+  \label{fig:embeddings}
+\end{figure}
+
+In the Skip-gram objective, each word $w$ is associated with a target vector $u_w \in \mathbb{R}^d$ and context vector $v_w \in \mathbb{R}^d$, trained via self-supervision to maximize the log-probability of surrounding words within a sliding context window:
+\begin{equation}
+  P(w_O \mid w_I) = \frac{\exp(v_{w_O}^\top u_{w_I})}{\sum_{w \in V} \exp(v_w^\top u_{w_I})}.
+\end{equation}
+Remarkably, the resulting geometry organized semantic and syntactic relationships as linear vector offsets (Figure~\ref{fig:embeddings}, \textit{left}):
+\[
+  \vec{v}(\text{``king''}) - \vec{v}(\text{``man''}) + \vec{v}(\text{``woman''}) \approx \vec{v}(\text{``queen''}).
+\]
+
+In 2014, **Ilya Sutskever, Oriol Vinyals, and Quoc V.\ Le** combined word embeddings with deep LSTMs to create **Sequence-to-Sequence (Seq2Seq)** learning~\cite{sutskever2014sequence}. An Encoder LSTM read an input sentence token-by-token and compressed its entire meaning into a single final hidden vector $c = h_T^{\text{enc}}$, from which a Decoder LSTM autoregressively generated the translated target sentence (Figure~\ref{fig:embeddings}, \textit{right}).
+
+However, cramming a 50- or 500-word passage into a single fixed-dimensional vector $c \in \mathbb{R}^d$ created a severe **information bottleneck**. In 2015, **Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio** introduced the **Attention Mechanism**~\cite{bahdanau2014neural}, allowing the decoder at each step to dynamically query a soft weighted combination of all encoder hidden states $(h_1, \dots, h_T)$ rather than relying on a single vector $c$.
+
+%========================================================================================
+\section{Transformers, Scaling Laws, and the ChatGPT Inflection (2017--2026+)}
+%========================================================================================
+
+\subsection{The 2017 Transformer Breakthrough: \textit{``Attention Is All You Need''}}
+
+In June 2017, **Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N.\ Gomez, \L{}ukasz Kaiser, and Illia Polosukhin** published \textit{``Attention Is All You Need''} at NeurIPS~\cite{vaswani2017attention}. They posed a radical architectural question: if Bahdanau attention is how tokens route information across a sequence, why do we need recurrent networks at all?
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/fig_transformer.png}
+  \caption{Scaled Dot-Product Self-Attention (\textit{left}) and the modular Transformer Block (\textit{right}) introduced by Vaswani et al.\ (2017)~\cite{vaswani2017attention}.}
+  \label{fig:transformer}
+\end{figure}
+
+The **Transformer** dispensed entirely with recurrence and convolutions, processing all tokens in a sequence simultaneously via **Multi-Head Self-Attention** (Figure~\ref{fig:transformer}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Queries, Keys, and Values:} Given a matrix of packed token representations $X \in \mathbb{R}^{T \times d_{\text{model}}}$ (augmented with positional encodings so the permutation-equivariant network knows word order), the layer projects $X$ via learned matrices $W^Q, W^K \in \mathbb{R}^{d_{\text{model}} \times d_k}$ and $W^V \in \mathbb{R}^{d_{\text{model}} \times d_v}$:
+  \begin{equation}
+    Q = X W^Q, \qquad K = X W^K, \qquad V = X W^V.
+  \end{equation}
+  \item \textbf{Scaled Dot-Product Attention:} All $T \times T$ pairwise token affinities are computed in a single matrix multiplication, scaled by $\frac{1}{\sqrt{d_k}}$ to prevent large dot products from pushing the softmax into regions of vanishingly small gradients:
+  \begin{equation}
+    \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V,
+  \end{equation}
+  where $M_{ij} = 0$ for $j \le i$ and $-\infty$ for $j > i$ in causal (autoregressive decoder) language models to prevent looking at future tokens.
+  \item \textbf{Multi-Head Parallelism:} Instead of computing attention once, the Transformer runs $h$ attention heads in parallel across lower-dimensional subspaces:
+  \begin{equation}
+    \mathrm{MultiHead}(Q, K, V) = \mathrm{Concat}(\mathrm{head}_1, \dots, \mathrm{head}_h) W^O, \quad \mathrm{head}_i = \mathrm{Attention}(X W_i^Q, X W_i^K, X W_i^V),
+  \end{equation}
+  enabling different heads to simultaneously track syntactic dependencies, coreference pronouns, and semantic relations.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Complexity comparison across sequence modeling architectures (Vaswani et al., 2017~\cite{vaswani2017attention}), where $n$ is sequence length, $d$ is representation dimension, and $k$ is convolution kernel width.}
+  \label{tab:complexity}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Layer Type} & \textbf{Complexity per Layer} & \textbf{Sequential Operations} & \textbf{Maximum Path Length} \\
+    \midrule
+    Recurrent (RNN / LSTM) & $O(n \cdot d^2)$ & $O(n)$ & $O(n)$ \\
+    Convolutional (CNN) & $O(k \cdot n \cdot d^2)$ & $O(1)$ & $O(\log_k(n))$ \\
+    \textbf{Self-Attention (Transformer)} & $O(n^2 \cdot d)$ & $\mathbf{O(1)}$ & $\mathbf{O(1)}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+As summarized in Table~\ref{tab:complexity}, the Transformer reduced both **sequential operations** and **maximum information path length between any two tokens** to **$O(1)$**. Because every token in a training sequence is processed simultaneously via dense General Matrix Multiplications (\textsc{gemm}s), Transformers achieved near-ideal hardware utilization on NVIDIA Tensor Core GPUs, unlocking unprecedented training scale.
+
+\subsection{GPU Scaling Laws and Emergent Intelligence in GPT-3+}
+
+With the Transformer architecture in place, OpenAI introduced the Generative Pre-trained Transformer series: **GPT-1** (117M parameters, Radford et al.\ 2018), **GPT-2** (1.5B parameters, 2019), and **GPT-3** (175B parameters, Brown et al.\ 2020~\cite{brown2020language}), alongside Google's bidirectional **BERT** (Devlin et al.\ 2018~\cite{devlin2018bert}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{assets/fig_scaling_emergence.png}
+  \caption{\textit{Left:} Smooth power-law scaling of test cross-entropy loss $L(C) \propto C^{-\alpha}$ across seven orders of magnitude of compute FLOPs (Kaplan et al., 2020~\cite{kaplan2020scaling}; Hoffmann et al., 2022~\cite{hoffmann2022training}). \textit{Right:} Abrupt phase transitions of emergent few-shot reasoning capabilities at the GPT-3 ($10^{23}$ FLOPs) threshold (Wei et al., 2022~\cite{wei2022emergent}).}
+  \label{fig:scaling}
+\end{figure}
+
+In 2020, **Jared Kaplan et al.**~\cite{kaplan2020scaling} demonstrated that autoregressive Transformer test cross-entropy loss $L$ obeys a remarkably precise **power law** with respect to non-embedding parameter count $N$, dataset size $D$ (tokens), and total training compute $C \approx 6 N D$ (FLOPs) across more than seven orders of magnitude (Figure~\ref{fig:scaling}, \textit{left}):
+\begin{equation}
+  L(N) \approx \left(\frac{N_c}{N}\right)^{\alpha_N}, \qquad L(D) \approx \left(\frac{D_c}{D}\right)^{\alpha_D}, \qquad L(C) \approx \left(\frac{C_c}{C}\right)^{\alpha_C}.
+\end{equation}
+In 2022, **Jordan Hoffmann et al.** at DeepMind refined these laws with the **Chinchilla Compute-Optimal Scaling Law**~\cite{hoffmann2022training}:
+\begin{equation}
+  L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \quad (\alpha \approx 0.34, \;\beta \approx 0.28),
+\end{equation}
+proving that for a fixed compute budget $C$, model parameters $N$ and training tokens $D$ should be scaled in roughly equal proportions ($D^* \approx 20 N^*$).
+
+Even more striking than smooth aggregate loss reduction was the phenomenon of **Emergent Abilities** documented by **Jason Wei et al.\ (2022)**~\cite{wei2022emergent} and **Brown et al.\ (2020)**~\cite{brown2020language} (Figure~\ref{fig:scaling}, \textit{right}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Phase Transitions in Capability:} On tasks requiring compositional multi-step reasoning---such as multi-digit arithmetic, International Phonetic Alphabet transliteration, word unscrambling, and program synthesis---models up to $10^{22}$ FLOPs (1B--13B parameters) performed at near-zero random chance. Once compute crossed roughly $10^{23}$ FLOPs (**GPT-3 175B** and subsequent frontier models), accuracy spiked sharply upward.
+  \item \textbf{In-Context Learning (Meta-Learning in the Forward Pass):} Without updating a single weight via gradient descent, GPT-3 could learn a novel task at inference time simply by conditioning on a few input-output demonstrations in its prompt context window.
+\end{itemize}
+
+\subsection{The Release of ChatGPT (Nov 2022) and Alignment via RLHF}
+
+Despite GPT-3's emergent capabilities in 2020, interacting with a raw base pretrained LLM required careful prompt engineering. Because a base model is trained solely to maximize the likelihood of internet text $\sum_t \log P_\theta(x_t \mid x_{<t})$, prompting it with \textit{``How do I fix a segmentation fault in C?''} might yield a continuation of additional unanswered forum questions, toxic internet arguments, or confident fabrications.
+
+On **November 30, 2022**, OpenAI released **ChatGPT**, building directly upon the **InstructGPT** methodology developed by **Long Ouyang et al.\ (2022)**~\cite{ouyang2022training} and the **Reinforcement Learning from Human Feedback (RLHF)** framework introduced by **Paul Christiano et al.\ (2017)**~\cite{christiano2017deep}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{assets/fig_rlhf_chatgpt.png}
+  \caption{The four-stage post-training pipeline that transformed a raw next-token-predicting Transformer into ChatGPT: Base Pretraining, Supervised Fine-Tuning (\textsc{sft}), Bradley-Terry Reward Modeling, and Reinforcement Learning from Human Feedback (\textsc{rlhf} via \textsc{ppo}/\textsc{dpo}).}
+  \label{fig:rlhf}
+\end{figure}
+
+As depicted in Figure~\ref{fig:rlhf}, turning a base Transformer into an aligned conversational assistant proceeds in three post-training stages:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Stage 1 --- Supervised Instruction Fine-Tuning (SFT):} Human annotators write high-quality, helpful, and structured responses to a diverse collection of user instructions $(x, y)$. The base model is fine-tuned via standard cross-entropy loss to imitate these demonstrations, yielding policy $\pi_{\text{SFT}}(y \mid x)$.
+  \item \textbf{Stage 2 --- Reward Model (RM) Training:} Because humans are much better at *comparing* two responses than writing a flawless response from scratch, the model generates $K$ candidate completions $(y_1, \dots, y_K)$ for a prompt $x$. Human raters rank them by helpfulness, truthfulness, and harmlessness. For any preferred pair $y_w \succ y_l$, a scalar **Reward Model** $r_\phi(x, y)$ is trained under the **Bradley-Terry preference objective**:
+  \begin{equation}
+    \mathcal{L}_{\text{RM}}(\phi) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}_{\text{pref}}} \Big[\log \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big)\Big].
+  \end{equation}
+  \item \textbf{Stage 3 --- Reinforcement Learning Optimization (PPO \& DPO):} The LLM policy $\pi_\theta(y \mid x)$ is optimized via **Proximal Policy Optimization (PPO)** (Schulman et al., 2017~\cite{schulman2017proximal}) to maximize the expected reward while applying a Kullback-Leibler (\textsc{kl}) divergence penalty that prevents the model from drifting too far from $\pi_{\text{SFT}}$ (avoiding "reward hacking" or mode collapse):
+  \begin{equation}
+    \max_{\theta} \; \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_\theta(\cdot \mid x)} \Big[ r_\phi(x, y) - \beta D_{\mathrm{KL}}\big(\pi_\theta(y \mid x) \,\big\|\, \pi_{\text{SFT}}(y \mid x)\big) \Big].
+  \end{equation}
+  Subsequently, **Direct Preference Optimization (DPO)** (Rafailov et al., 2023~\cite{rafailov2023direct}) proved that this constrained RL objective admits a closed-form mapping between the optimal policy $\pi^*$ and the reward function, allowing direct policy optimization on preference pairs without training a separate reward network.
+\end{enumerate}
+
+By aligning the vast latent world knowledge of a pretrained Transformer with human conversational intent, ChatGPT became the fastest-adopted technology in human history, reaching 100 million monthly active users within two months of launch.
+
+\subsection{From Chatbots to Autonomous Agentic Workflows (2023--2026+)}
+
+While early ChatGPT popularized single-turn conversational question answering, a passive chat interface remains fundamentally constrained: the model emits tokens in a single open-loop pass ("System 1" fast reflexive generation), cannot inspect external state, cannot execute code to verify its math, and cannot recover if an early token takes a wrong reasoning branch.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{assets/fig_agentic_workflows.png}
+  \caption{Architectural evolution from open-loop single-turn chatbots (2022) to closed-loop autonomous agentic workflows (2024--2026+) integrating planning, tool execution, environment observation, and persistent memory.}
+  \label{fig:agents}
+\end{figure}
+
+From 2023 through 2026, the frontier of AI shifted decisively from **chatbots to autonomous agentic workflows** (Figure~\ref{fig:agents}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Chain-of-Thought \& Test-Time Compute Scaling:} Prompting or reinforcement-training models to emit explicit intermediate reasoning traces (**Chain-of-Thought**, Wei et al., 2022~\cite{wei2022chain}) unlocked **inference-time scaling** ("System 2" deliberation), where allocating additional compute tokens during inference allows models to search, backtrack, and verify complex mathematical and coding proofs.
+  \item \textbf{The ReAct Loop (Reason + Act):} Introduced by **Shunyu Yao et al.\ (2023)**~\cite{yao2022react} alongside **Toolformer** (Schick et al., 2023~\cite{schick2023toolformer}), an LLM agent operates inside a closed control loop over discrete time steps $t$:
+  \[
+    \text{Thought } \tau_t \longrightarrow \text{Action } a_t(\text{Tool, Args}) \longrightarrow \text{Observation } o_t(\text{Env}) \longrightarrow \text{Thought } \tau_{t+1}.
+  \]
+  \item \textbf{Standardized Tool Ecosystems \& Multi-Agent Orchestration:} Through structured function calling and standardized protocols such as the **Model Context Protocol (MCP)**, contemporary agents read and edit multi-file codebases, run bash sandboxes and compiler suites, query live SQL databases, orchestrate sub-agents, and self-correct upon observing unit test failures.
+\end{itemize}
+
+%========================================================================================
+\section{Conclusion: From Deterministic AI to Non-Deterministic LLMs and the Future Ahead}
+%========================================================================================
+
+Standing in November 2026, we can view the 75-year trajectory from Alan Turing's 1950 paper to modern autonomous agents as a profound epistemological transformation in computer science (Figure~\ref{fig:determinism}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{assets/fig_determinism_shift.png}
+  \caption{The paradigm shift from classical deterministic computing $y = f(x)$ (\textit{left}) to non-deterministic conditional sampling $y \sim P_\theta(y \mid x, T)$ in Large Language Models (\textit{right}).}
+  \label{fig:determinism}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Structural comparison between Deterministic Symbolic AI and Non-Deterministic Large Language Models.}
+  \label{tab:determinism}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Dimension} & \textbf{Deterministic AI (1950s--1980s)} & \textbf{Non-Deterministic LLMs (2020s+)} \\
+    \midrule
+    Mathematical Formulation & $y = f(x)$ (Explicit mapping) & $y_t \sim \mathrm{softmax}(z_t / T)$ (Stochastic sampling) \\
+    Knowledge Representation & Discrete symbols, axioms, rules & Distributed continuous weights $\theta \in \mathbb{R}^{10^{11}}$ \\
+    Source of Competence & Human domain programmer & Self-supervised pretraining + RLHF at scale \\
+    Domain Scope & Closed-world, narrow, brittle & Open-world, cross-domain, adaptive \\
+    Failure Mode & Halts / crashes on unhandled edge case & Plausible confabulation (Hallucination) \\
+    Verification Strategy & Formal proof / exhaustive branch test & Neuro-symbolic sandboxes \& verifier harnesses \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The Duality of Non-Determinism}
+
+In an autoregressive Large Language Model, generating a sequence $y = (y_1, \dots, y_M)$ given context $x$ consists of repeatedly sampling from a temperature-scaled categorical distribution:
+\begin{equation}
+  P_\theta(y_t = v \mid x, y_{<t}) = \frac{\exp(z_{t,v} / T)}{\sum_{v' \in V} \exp(z_{t,v'} / T)},
+\end{equation}
+where $T \ge 0$ is sampling temperature (combined with top-$k$ or nucleus top-$p$ truncation). Even when $T \to 0$ (greedy decoding), floating-point non-associativity in parallel GPU reductions (`atomicAdd`) across dynamic batches introduces subtle hardware-level non-determinism.
+
+More fundamentally, because an LLM compresses an intractable open world into a continuous parametric manifold, **its capacity for creative synthesis, analogical reasoning, and zero-shot generalization is mathematically inseparable from its capacity to hallucinate**. In a probabilistic generator, "creativity" and "confabulation" are the exact same operation---sampling a high-likelihood continuation from $P_\theta(y \mid x)$---distinguished only by whether the sampled trajectory happens to align with external ground truth.
+
+\subsection{Implications for the Future of Computing}
+
+Where does this paradigm shift take computer science over the next decade? Three structural implications stand out:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Neuro-Symbolic Synthesis (Stochastic Proposers + Deterministic Verifiers):} The future does not belong to unconstrained probabilistic sampling alone, nor does it return to hand-coded expert systems. Instead, high-reliability engineering wraps **non-deterministic LLM proposers** inside **deterministic verification harnesses**---type systems, compiler checks, formal theorem provers (Lean 4), unit test suites, and database constraints. When the stochastic proposer generates a candidate solution, the deterministic verifier either certifies its correctness or returns a precise error trace for iterative refinement.
+  \item \textbf{Software Engineering as Specification and Verification:} As agentic workflows automate routine implementation, the core discipline of software engineering shifts upward in abstraction: toward rigorous system architecture, formal specification of invariants, evaluation harness design, and security boundary enforcement.
+  \item \textbf{Continual Grounding and Embodied World Models:} Extending beyond static text corpora, future foundation models increasingly ground their probabilistic representations in direct causal interaction with physical, scientific, and computational environments---bridging Alan Turing's 1950 teleprinter with open-ended scientific discovery.
+\end{enumerate}
+
+\newpage
+%========================================================================================
+\begin{thebibliography}{99}
+%========================================================================================
+
+\bibitem{turing1936computable}
+A.~M. Turing, ``On computable numbers, with an application to the Entscheidungsproblem,'' \textit{Proceedings of the London Mathematical Society}, s2-42(1), pp.~230--265, 1936.
+
+\bibitem{mcculloch1943logical}
+W.~S. McCulloch and W.~Pitts, ``A logical calculus of the ideas immanent in nervous activity,'' \textit{The Bulletin of Mathematical Biophysics}, vol.~5, no.~4, pp.~115--133, 1943.
+
+\bibitem{hebb1949organization}
+D.~O. Hebb, \textit{The Organization of Behavior: A Neuropsychological Theory}. New York: Wiley, 1949.
+
+\bibitem{turing1950computing}
+A.~M. Turing, ``Computing machinery and intelligence,'' \textit{Mind}, vol.~59, no.~236, pp.~433--460, Oct. 1950.
+
+\bibitem{mccarthy1955proposal}
+J.~McCarthy, M.~L. Minsky, N.~Rochester, and C.~E. Shannon, ``A proposal for the Dartmouth summer research project on artificial intelligence,'' Aug.~31, 1955; reprinted in \textit{AI Magazine}, vol.~27, no.~4, pp.~12--14, 2006.
+
+\bibitem{newell1956logic}
+A.~Newell and H.~Simon, ``The logic theory machine---A complex information processing system,'' \textit{IRE Transactions on Information Theory}, vol.~2, no.~3, pp.~61--79, 1956.
+
+\bibitem{rosenblatt1958perceptron}
+F.~Rosenblatt, ``The perceptron: A probabilistic model for information storage and organization in the brain,'' \textit{Psychological Review}, vol.~65, no.~6, pp.~386--408, 1958.
+
+\bibitem{weizenbaum1966eliza}
+J.~Weizenbaum, ``ELIZA---A computer program for the study of natural language communication between man and machine,'' \textit{Communications of the ACM}, vol.~9, no.~1, pp.~36--45, Jan. 1966.
+
+\bibitem{minsky1969perceptrons}
+M.~Minsky and S.~Papert, \textit{Perceptrons: An Introduction to Computational Geometry}. Cambridge, MA: MIT Press, 1969.
+
+\bibitem{newell1976computer}
+A.~Newell and H.~A. Simon, ``Computer science as empirical inquiry: Symbols and search,'' \textit{Communications of the ACM} (1975 ACM Turing Award Lecture), vol.~19, no.~3, pp.~113--126, Mar. 1976.
+
+\bibitem{weizenbaum1976computer}
+J.~Weizenbaum, \textit{Computer Power and Human Reason: From Judgment to Calculation}. San Francisco, CA: W.~H. Freeman, 1976.
+
+\bibitem{rumelhart1986learning}
+D.~E. Rumelhart, G.~E. Hinton, and R.~J. Williams, ``Learning representations by back-propagating errors,'' \textit{Nature}, vol.~323, pp.~533--536, Oct. 1986.
+
+\bibitem{cortes1995support}
+C.~Cortes and V.~Vapnik, ``Support-vector networks,'' \textit{Machine Learning}, vol.~20, no.~3, pp.~273--297, 1995.
+
+\bibitem{hochreiter1997long}
+S.~Hochreiter and J.~Schmidhuber, ``Long short-term memory,'' \textit{Neural Computation}, vol.~9, no.~8, pp.~1735--1780, 1997.
+
+\bibitem{lecun1998gradient}
+Y.~LeCun, L.~Bottou, Y.~Bengio, and P.~Haffner, ``Gradient-based learning applied to document recognition,'' \textit{Proceedings of the IEEE}, vol.~86, no.~11, pp.~2278--2324, Nov. 1998.
+
+\bibitem{vapnik1998statistical}
+V.~N. Vapnik, \textit{Statistical Learning Theory}. New York: Wiley-Interscience, 1998.
+
+\bibitem{breiman2001random}
+L.~Breiman, ``Random forests,'' \textit{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001.
+
+\bibitem{friedman2001greedy}
+J.~H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' \textit{The Annals of Statistics}, vol.~29, no.~5, pp.~1189--1232, 2001.
+
+\bibitem{campbell2002deep}
+M.~Campbell, A.~J. Hoane~Jr., and F.-h. Hsu, ``Deep Blue,'' \textit{Artificial Intelligence}, vol.~134, no.~1--2, pp.~57--83, Jan. 2002.
+
+\bibitem{deng2009imagenet}
+J.~Deng, W.~Dong, R.~Socher, L.-J. Li, K.~Li, and L.~Fei-Fei, ``ImageNet: A large-scale hierarchical image database,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2009, pp.~248--255.
+
+\bibitem{ferrucci2010building}
+D.~Ferrucci \textit{et al.}, ``Building Watson: An overview of the DeepQA project,'' \textit{AI Magazine}, vol.~31, no.~3, pp.~59--79, Fall 2010.
+
+\bibitem{krizhevsky2012imagenet}
+A.~Krizhevsky, I.~Sutskever, and G.~E. Hinton, ``ImageNet classification with deep convolutional neural networks,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~25, 2012, pp.~1097--1105.
+
+\bibitem{mikolov2013efficient}
+T.~Mikolov, K.~Chen, G.~Corrado, and J.~Dean, ``Efficient estimation of word representations in vector space,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR) Workshop}, 2013.
+
+\bibitem{goodfellow2014generative}
+I.~Goodfellow \textit{et al.}, ``Generative adversarial nets,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~27, 2014, pp.~2672--2680.
+
+\bibitem{pennington2014glove}
+J.~Pennington, R.~Socher, and C.~D. Manning, ``GloVe: Global vectors for word representation,'' in \textit{Proc. Empirical Methods in Natural Language Processing (EMNLP)}, 2014, pp.~1532--1543.
+
+\bibitem{sutskever2014sequence}
+I.~Sutskever, O.~Vinyals, and Q.~V. Le, ``Sequence to sequence learning with neural networks,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~27, 2014, pp.~3104--3112.
+
+\bibitem{bahdanau2014neural}
+D.~Bahdanau, K.~Cho, and Y.~Bengio, ``Neural machine translation by jointly learning to align and translate,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2015.
+
+\bibitem{kingma2014adam}
+D.~P. Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2015.
+
+\bibitem{he2016deep}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2016, pp.~770--778.
+
+\bibitem{vaswani2017attention}
+A.~Vaswani \textit{et al.}, ``Attention is all you need,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, 2017, pp.~5998--6008.
+
+\bibitem{christiano2017deep}
+P.~F. Christiano \textit{et al.}, ``Deep reinforcement learning from human preferences,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, 2017, pp.~4299--4307.
+
+\bibitem{schulman2017proximal}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov, ``Proximal policy optimization algorithms,'' \textit{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem{devlin2018bert}
+J.~Devlin, M.-W. Chang, K.~Lee, and K.~Toutanova, ``BERT: Pre-training of deep bidirectional transformers for language understanding,'' in \textit{Proc. NAACL-HLT}, 2019, pp.~4171--4186.
+
+\bibitem{brown2020language}
+T.~B. Brown \textit{et al.}, ``Language models are few-shot learners,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020, pp.~1877--1901.
+
+\bibitem{kaplan2020scaling}
+J.~Kaplan \textit{et al.}, ``Scaling laws for neural language models,'' \textit{arXiv preprint arXiv:2001.08361}, 2020.
+
+\bibitem{hoffmann2022training}
+J.~Hoffmann \textit{et al.}, ``Training compute-optimal large language models,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022, pp.~30016--30030.
+
+\bibitem{wei2022emergent}
+J.~Wei \textit{et al.}, ``Emergent abilities of large language models,'' \textit{Transactions on Machine Learning Research (TMLR)}, 2022.
+
+\bibitem{wei2022chain}
+J.~Wei \textit{et al.}, ``Chain-of-thought prompting elicits reasoning in large language models,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022, pp.~24824--24837.
+
+\bibitem{ouyang2022training}
+L.~Ouyang \textit{et al.}, ``Training language models to follow instructions with human feedback,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022, pp.~27730--27744.
+
+\bibitem{yao2022react}
+S.~Yao \textit{et al.}, ``ReAct: Synergizing reasoning and acting in language models,'' in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2023.
+
+\bibitem{schick2023toolformer}
+T.~Schick \textit{et al.}, ``Toolformer: Language models can teach themselves to use tools,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\bibitem{rafailov2023direct}
+R.~Rafailov \textit{et al.}, ``Direct preference optimization: Your language model is secretly a reward model,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\end{thebibliography}
+
+\end{document}
