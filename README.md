@@ -87,13 +87,13 @@ uv run python generate_diagrams.py
 To compile the Beamer presentation or companion monograph from source:
 
 ```bash
-# Compile the Beamer presentation:
-pdflatex slides.tex
-pdflatex slides.tex  # Second pass for page numbers and cross-references
+# Using tectonic (standalone engine installed locally):
+tectonic slides.tex
+tectonic monograph.tex
 
-# Compile the monograph:
-pdflatex monograph.tex
-pdflatex monograph.tex
+# Or using traditional pdflatex:
+pdflatex slides.tex && pdflatex slides.tex
+pdflatex monograph.tex && pdflatex monograph.tex
 ```
 
 ### Rendering Marp Slides (Optional)
