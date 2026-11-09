@@ -4,7 +4,7 @@ theme: default
 paginate: true
 size: 16:9
 title: "The Large Language Model Paradigm Shift: From Determinism to General Intelligence"
-author: "ACM Local Chapter Keynote — November 18, 2026"
+author: "Johnny Lin, PhD — Orange County ACM Chapter"
 style: |
   section {
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
@@ -34,7 +34,8 @@ style: |
 # The Large Language Model Paradigm Shift
 ## From Determinism to General Intelligence
 
-**Local ACM Chapter Keynote**
+**Johnny Lin, PhD**  
+*Orange County ACM Chapter*  
 **November 18, 2026**
 
 *60-Minute Technical Survey: Symbolic Logic $\rightarrow$ Statistical Learning $\rightarrow$ Deep Networks $\rightarrow$ Emergent Agentic AI*
@@ -108,8 +109,7 @@ Trans: (WHAT MAKES YOU THINK I 3 YOU?)
 
 # 6. Garry Kasparov vs. IBM Deep Blue (1997)
 
-![bg right:45% vertical](assets/kasparov.jpg)
-![bg right:45% vertical](assets/deepblue.jpg)
+![bg right:45% fit](assets/kasparov_deepblue_match.png)
 
 - **May 1997:** First computer system to defeat a reigning World Chess Champion (3.5–2.5)
 - **480 custom VLSI chess chips:** Searched **200 million positions/sec**
@@ -143,9 +143,9 @@ Trans: (WHAT MAKES YOU THINK I 3 YOU?)
 
 ![w:960](assets/fig_backprop_gd.png)
 
-- **Rumelhart, Hinton, & Williams (1986):** Reverse-mode automatic differentiation
-- **Chain Rule at Scale:** $\delta^{(l)} = ((W^{(l+1)})^\top \delta^{(l+1)}) \odot \sigma'(z^{(l)})$
-- **Stochastic Gradient Descent (SGD):** Smooth differentiable loss replaces brittle step functions
+- **The Engine of Representation Learning:** Replaces hand-crafted features with end-to-end optimization
+- **Rumelhart, Hinton, & Williams (1986):** Reverse-mode automatic differentiation via the multivariable chain rule
+- **The Core of AlexNet & LLMs:** Computes exact credit assignment $\nabla_\theta \mathcal{L}$ across deep layers in $\mathcal{O}(\text{forward pass})$ time
 
 ---
 

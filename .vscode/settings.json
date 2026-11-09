@@ -1,0 +1,7 @@
+{
+  "workbench.editor.revealIfOpen": true,
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.tab.editorGroup": "current",
+  "latex-workshop.view.pdf.spreadMode": 0,
+  "latex-workshop.view.pdf.scrollMode": 0
+}

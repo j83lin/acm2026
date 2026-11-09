@@ -24,8 +24,8 @@
 \setbeamertemplate{itemize/enumerate subbody begin}{\vspace{-0.05cm}}
 
 \title[The LLM Paradigm Shift]{\textbf{The Large Language Model Paradigm Shift}\\From Determinism to General Intelligence}
-\subtitle{Local ACM Chapter Keynote}
-\author{ACM Distinguished Speaker Series}
+\author{\textbf{Johnny Lin, PhD}}
+\institute{Orange County ACM Chapter}
 \date{November 18, 2026}
 
 \begin{document}
@@ -45,8 +45,8 @@
 % SLIDE 1: 75 YEARS OF AI PARADIGMS
 %----------------------------------------------------------------------------------------
 \begin{frame}{1. Seventy-Five Years of AI Paradigms}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_paradigm_timeline.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_paradigm_timeline.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{1950s--1980s:} Hand-coded rules, symbolic logic \& expert systems
@@ -62,8 +62,8 @@
 \begin{frame}{2. Alan Turing \& The Imitation Game (1950)}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.62\textwidth}
-      {\centering
-        \includegraphics[width=0.92\textwidth,height=3.0cm,keepaspectratio]{assets/fig_turing_test.png}\par}
+  \centering
+        \includegraphics[width=0.92\textwidth,height=3.0cm,keepaspectratio]{assets/fig_turing_test.png}
       \vspace{0.15cm}
       \begin{itemize}\small\setlength{\itemsep}{2pt}
         \item \textit{``Can machines think?''} --- \textbf{Mind (1950)}
@@ -142,8 +142,8 @@
 % SLIDE 5: THE PERCEPTRON (1958)
 %----------------------------------------------------------------------------------------
 \begin{frame}{5. The Rosenblatt Perceptron \& Connectionism (1958)}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_perceptron.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_perceptron.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Frank Rosenblatt (1958):} Linear threshold unit $\hat{y} = \Theta(w^\top x + b)$
@@ -157,7 +157,7 @@
 %----------------------------------------------------------------------------------------
 \begin{frame}{6. Garry Kasparov vs. IBM Deep Blue (1997)}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.54\textwidth}
+    \begin{column}{0.52\textwidth}
       \begin{itemize}\small\setlength{\itemsep}{2pt}
         \item \textbf{May 1997:} Defeated World Champion Garry Kasparov ($3.5 - 2.5$)
         \item \textbf{Hardware Scale:} 30-node RS/6000 SP + \textbf{480 custom VLSI chess chips}
@@ -165,15 +165,10 @@
         \item \textbf{Closed-World Triumph:} Zero statistical learning; zero transfer outside $8 \times 8$ chess
       \end{itemize}
     \end{column}
-    \begin{column}{0.22\textwidth}
+    \begin{column}{0.45\textwidth}
       \centering
-      \includegraphics[height=3.8cm,keepaspectratio]{assets/kasparov.jpg}\\[0.1cm]
-      \scriptsize \textbf{Garry Kasparov}
-    \end{column}
-    \begin{column}{0.22\textwidth}
-      \centering
-      \includegraphics[height=3.8cm,keepaspectratio]{assets/deepblue.jpg}\\[0.1cm]
-      \scriptsize \textbf{IBM Deep Blue}
+      \includegraphics[width=\textwidth,height=3.8cm,keepaspectratio]{assets/kasparov_deepblue_match.png}\\[0.1cm]
+      \scriptsize \textbf{Garry Kasparov vs.\ Deep Blue (May 1997 Match)}
     \end{column}
   \end{columns}
 \end{frame}
@@ -182,8 +177,8 @@
 % SLIDE 7: STATISTICAL MACHINE LEARNING (1990s-2000s)
 %----------------------------------------------------------------------------------------
 \begin{frame}{7. Supervised Statistical Machine Learning (1990s--2000s)}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_statistical_ml.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_statistical_ml.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Mathematical Rigor:} Vapnik's \textbf{SVMs} (Kernel Trick), Breiman's \textbf{Random Forests}, Gradient Boosting
@@ -216,12 +211,13 @@
 % SLIDE 9: GRADIENT DESCENT & BACKPROPAGATION
 %----------------------------------------------------------------------------------------
 \begin{frame}{9. Gradient Descent \& Backpropagation}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_backprop_gd.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_backprop_gd.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Rumelhart, Hinton, \& Williams (1986):} Reverse-mode automatic differentiation
-    \item \textbf{Exact Credit Assignment:} $\delta^{(l)} = ((W^{(l+1)})^\top \delta^{(l+1)}) \odot \sigma'(z^{(l)})$ across deep layers
+    \item \textbf{The Engine of Representation Learning:} Replaces hand-crafted features with end-to-end optimization
+    \item \textbf{Rumelhart, Hinton, \& Williams (1986):} Reverse-mode automatic differentiation via the multivariable chain rule
+    \item \textbf{The Core of AlexNet \& LLMs:} Computes exact credit assignment $\nabla_\theta \mathcal{L}$ across deep layers in $\mathcal{O}(\text{forward pass})$ time
   \end{itemize}
 \end{frame}
 
@@ -229,8 +225,8 @@
 % SLIDE 10: ALEXNET & SHIFT TO SELF-SUPERVISED LEARNING
 %----------------------------------------------------------------------------------------
 \begin{frame}{10. AlexNet (2012) \& Shift to Unsupervised/Self-Supervised Learning}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_alexnet_shift.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_alexnet_shift.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{AlexNet (2012):} Dropped ImageNet error from \textbf{25.8\% $\rightarrow$ 15.3\%} using two GTX 580 GPUs
@@ -242,8 +238,8 @@
 % SLIDE 11: CNNs, RNNs, AND GANs
 %----------------------------------------------------------------------------------------
 \begin{frame}{11. Deep Architectures: CNNs, RNNs \& GANs}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_cnn_rnn_gan.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_cnn_rnn_gan.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{CNNs (LeCun):} Spatial hierarchy \& translation invariance for vision
@@ -256,8 +252,8 @@
 % SLIDE 12: WORD EMBEDDINGS & SEQ2SEQ
 %----------------------------------------------------------------------------------------
 \begin{frame}{12. Word Vectors \& Sequence-to-Sequence Models (2013--2014)}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_embeddings_seq2seq.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_embeddings_seq2seq.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Word2Vec (Mikolov 2013) \& GloVe:} Turning discrete words into continuous vector math
@@ -269,8 +265,8 @@
 % SLIDE 13: TRANSFORMERS & ATTENTION (2017)
 %----------------------------------------------------------------------------------------
 \begin{frame}{13. Transformers: \textit{``Attention Is All You Need''} (2017)}
-  {\centering
-    \includegraphics[width=0.80\textwidth,height=3.3cm,keepaspectratio]{assets/fig_transformer.png}\par}
+  \centering
+    \includegraphics[width=0.80\textwidth,height=3.3cm,keepaspectratio]{assets/fig_transformer.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Vaswani et al. (2017):} Replaces recurrence with parallel \textbf{Multi-Head Self-Attention}:
@@ -283,8 +279,8 @@
 % SLIDE 14: GPU SCALING LAWS & EMERGENCE (GPT-3+)
 %----------------------------------------------------------------------------------------
 \begin{frame}{14. GPU Scaling Laws \& Emergent Intelligence (GPT-3+)}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_scaling_emergence.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_scaling_emergence.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Power-Law Scaling (Kaplan 2020; Chinchilla 2022):} Loss decreases predictably with FLOPs $C$, parameters $N$, and tokens $D$
@@ -296,8 +292,8 @@
 % SLIDE 15: CHATGPT & RLHF (2022)
 %----------------------------------------------------------------------------------------
 \begin{frame}{15. Release of ChatGPT \& Alignment via RLHF (Nov 2022)}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_rlhf_chatgpt.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_rlhf_chatgpt.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Base LLM vs. Assistant:} Raw next-token predictors autocomplete text; they don't follow user intent
@@ -309,8 +305,8 @@
 % SLIDE 16: CHATBOTS TO AGENTIC WORKFLOWS
 %----------------------------------------------------------------------------------------
 \begin{frame}{16. From Chatbots to Autonomous Agentic Workflows}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_agentic_workflows.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_agentic_workflows.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Closed-Loop Agency (ReAct, Toolformer, MCP):} Plan $\rightarrow$ Execute Tools/Code $\rightarrow$ Observe $\rightarrow$ Reflect
@@ -322,8 +318,8 @@
 % SLIDE 17: DETERMINISM TO NON-DETERMINISTIC LLMs
 %----------------------------------------------------------------------------------------
 \begin{frame}{17. Epilogue: From Determinism to Non-Deterministic LLMs}
-  {\centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_determinism_shift.png}\par}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_determinism_shift.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Deterministic Past:} $y = f(x)$ --- Exact rules, formal guarantees, brittle outside closed worlds

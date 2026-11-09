@@ -4,6 +4,8 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
@@ -22,7 +24,7 @@
   citecolor=accentblue,
   urlcolor=accentblue,
   pdftitle={The Large Language Model Paradigm Shift: From Determinism to General Intelligence},
-  pdfauthor={ACM Local Chapter Keynote Companion Monograph}
+  pdfauthor={Johnny Lin, PhD}
 }
 
 \pagestyle{fancy}
@@ -38,11 +40,11 @@
 
 \title{%
   \vspace{-0.8cm}
-  {\normalsize\textsc{Association for Computing Machinery --- Local Chapter Keynote Companion Monograph}}\\[0.4cm]
+  {\normalsize\textsc{Orange County ACM Chapter Companion Monograph}}\\[0.4cm]
   {\LARGE\bfseries\color{acmblue} The Large Language Model Paradigm Shift:\\From Determinism to General Intelligence}\\[0.3cm]
   {\large A Comprehensive Technical Survey of Symbolic Logic, Statistical Learning, Deep Neural Architectures, Scaling Laws, Alignment, and Autonomous Agentic Workflows}
 }
-\author{\textbf{ACM Chapter Keynote Companion Document}}
+\author{\textbf{Johnny Lin, PhD}\\[0.15cm]\normalsize Orange County ACM Chapter}
 \date{November 18, 2026}
 
 \begin{document}
@@ -51,7 +53,7 @@
 
 \begin{abstract}
 \noindent
-The path to modern artificial intelligence is defined by a fundamental shift from hand-coded logic to large-scale emergent systems. This monograph accompanies the 60-minute ACM keynote delivered on November 18, 2026, providing an in-depth mathematical, architectural, and historical treatment of every slide in the presentation. Beginning with Alan Turing's 1950 operational framing of machine intelligence, the 1956 Dartmouth Workshop, Joseph Weizenbaum's symbolic \textsc{eliza} program, and Frank Rosenblatt's 1958 Perceptron, we examine how early deterministic AI culminated in rule-guided search engines such as IBM Deep Blue (1997). We then trace the statistical machine learning revolution of the 1990s and 2000s (Support Vector Machines, Random Forests, and IBM Watson's 2011 \textit{Jeopardy!} triumph) before analyzing the deep learning breakthrough catalyzed by gradient descent, backpropagation, and AlexNet (2012). Particular attention is devoted to why self-supervised (unsupervised) pretraining overtook supervised learning, the mechanics of Convolutional Neural Networks (\textsc{cnn}s), Recurrent Neural Networks (\textsc{rnn}s/\textsc{lstm}s), Generative Adversarial Networks (\textsc{gan}s), and continuous word vector spaces (Word2Vec, Seq2Seq). Finally, we dissect the twin breakthroughs that unlocked contemporary general-purpose AI: the 2017 Transformer architecture (\textit{``Attention Is All You Need''}) paired with GPU power-law scaling and emergent capabilities in GPT-3+, and the November 2022 release of ChatGPT powered by Reinforcement Learning from Human Feedback (\textsc{rlhf}). We conclude by charting the transition from single-turn chatbots to multi-step agentic workflows and examining the enduring software engineering implications of moving from deterministic functions $y = f(x)$ to stochastic conditional distributions $y \sim P_\theta(y \mid x)$.
+The path to modern artificial intelligence is defined by a fundamental shift from hand-coded logic to large-scale emergent systems. This monograph accompanies the 60-minute Orange County ACM Chapter technical presentation delivered on November 18, 2026, providing an in-depth mathematical, architectural, and historical treatment of every slide in the presentation. Beginning with Alan Turing's 1950 operational framing of machine intelligence, the 1956 Dartmouth Workshop, Joseph Weizenbaum's symbolic \textsc{eliza} program, and Frank Rosenblatt's 1958 Perceptron, we examine how early deterministic AI culminated in rule-guided search engines such as IBM Deep Blue (1997). We then trace the statistical machine learning revolution of the 1990s and 2000s (Support Vector Machines, Random Forests, and IBM Watson's 2011 \textit{Jeopardy!} triumph) before analyzing the deep learning breakthrough catalyzed by gradient descent, backpropagation, and AlexNet (2012). Particular attention is devoted to why self-supervised (unsupervised) pretraining overtook supervised learning, the mechanics of Convolutional Neural Networks (\textsc{cnn}s), Recurrent Neural Networks (\textsc{rnn}s/\textsc{lstm}s), Generative Adversarial Networks (\textsc{gan}s), and continuous word vector spaces (Word2Vec, Seq2Seq). Finally, we dissect the twin breakthroughs that unlocked contemporary general-purpose AI: the 2017 Transformer architecture (\textit{``Attention Is All You Need''}) paired with GPU power-law scaling and emergent capabilities in GPT-3+, and the November 2022 release of ChatGPT powered by Reinforcement Learning from Human Feedback (\textsc{rlhf}). We conclude by charting the transition from single-turn chatbots to multi-step agentic workflows and examining the enduring software engineering implications of moving from deterministic functions $y = f(x)$ to stochastic conditional distributions $y \sim P_\theta(y \mid x)$.
 \end{abstract}
 
 \vspace{0.3cm}
@@ -107,7 +109,7 @@ Three insights in Turing's 1950 paper proved remarkably prophetic for the Large 
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Language as the Universal Substrate of Intelligence:} By restricting communication to a text-only teleprinter across an opaque barrier, Turing separated physical morphology and sensory-motor robotics from cognitive competence. Natural language dialogue became the canonical interface where all domains of human reasoning converge.
   \item \textbf{The Learning Machine Conjecture:} In Section~7 of his paper, Turing explicitly anticipated modern machine learning, estimating that instead of hand-coding an adult mind from scratch, it would be far more practical to program a ``child machine'' equipped with rewards and punishments and subject it to an educational training process.
-  \item \textbf{Universality of Digital Computers:} Building on his 1936 Universal Turing Machine~\cite{turing1936computable}, Turing argued that any discrete-state cognitive process can in principle be simulated by a programmable digital computer given sufficient memory Capacity and speed.
+  \item \textbf{Universality of Digital Computers:} Building on his 1936 Universal Turing Machine~\cite{turing1936computable}, Turing argued that any discrete-state cognitive process can in principle be simulated by a programmable digital computer given sufficient memory capacity and speed.
 \end{itemize}
 
 \subsection{The 1956 Dartmouth Workshop: Coining ``Artificial Intelligence''}
@@ -201,17 +203,8 @@ For four decades after Turing and Shannon first formulated computer chess algori
 
 \begin{figure}[htbp]
   \centering
-  \begin{minipage}[c]{0.42\textwidth}
-    \centering
-    \includegraphics[height=5.8cm]{assets/kasparov.jpg}\\
-    {\small \textbf{(a)} World Chess Champion Garry Kasparov}
-  \end{minipage}\hspace{0.05\textwidth}
-  \begin{minipage}[c]{0.42\textwidth}
-    \centering
-    \includegraphics[height=5.8cm]{assets/deepblue.jpg}\\
-    {\small \textbf{(b)} IBM Deep Blue Supercomputer Tower}
-  \end{minipage}
-  \caption{Protagonists of the historic May 1997 rematch in New York City, where deterministic hardware-accelerated symbolic tree search defeated the reigning human World Chess Champion.}
+  \includegraphics[width=0.68\textwidth]{assets/kasparov_deepblue_match.png}
+  \caption{Garry Kasparov competing against IBM Deep Blue (operated by developer Murray Campbell) during their historic May 1997 rematch in New York City, where deterministic hardware-accelerated symbolic tree search defeated the reigning World Chess Champion ($3.5$--$2.5$).}
   \label{fig:deepblue}
 \end{figure}
 
@@ -436,7 +429,7 @@ The \textbf{Transformer} dispensed entirely with recurrence and convolutions, pr
   \small
   \caption{Complexity comparison across sequence modeling architectures (Vaswani et al., 2017~\cite{vaswani2017attention}), where $n$ is sequence length, $d$ is representation dimension, and $k$ is convolution kernel width.}
   \label{tab:complexity}
-  \begin{tabular}{@{}lccc@{}}
+  \begin{tabularx}{\textwidth}{@{}l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X@{}}
     \toprule
     \textbf{Layer Type} & \textbf{Complexity per Layer} & \textbf{Sequential Operations} & \textbf{Maximum Path Length} \\
     \midrule
@@ -444,7 +437,7 @@ The \textbf{Transformer} dispensed entirely with recurrence and convolutions, pr
     Convolutional (CNN) & $O(k \cdot n \cdot d^2)$ & $O(1)$ & $O(\log_k(n))$ \\
     \textbf{Self-Attention (Transformer)} & $O(n^2 \cdot d)$ & $\mathbf{O(1)}$ & $\mathbf{O(1)}$ \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 As summarized in Table~\ref{tab:complexity}, the Transformer reduced both \textbf{sequential operations} and \textbf{maximum information path length between any two tokens} to \textbf{$O(1)$}. Because every token in a training sequence is processed simultaneously via dense General Matrix Multiplications (\textsc{gemm}s), Transformers achieved near-ideal hardware utilization on NVIDIA Tensor Core GPUs, unlocking unprecedented training scale.
@@ -544,7 +537,7 @@ Standing in November 2026, we can view the 75-year trajectory from Alan Turing's
   \small
   \caption{Structural comparison between Deterministic Symbolic AI and Non-Deterministic Large Language Models.}
   \label{tab:determinism}
-  \begin{tabular}{@{}lll@{}}
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}XX@{}}
     \toprule
     \textbf{Dimension} & \textbf{Deterministic AI (1950s--1980s)} & \textbf{Non-Deterministic LLMs (2020s+)} \\
     \midrule
@@ -555,7 +548,7 @@ Standing in November 2026, we can view the 75-year trajectory from Alan Turing's
     Failure Mode & Halts / crashes on unhandled edge case & Plausible confabulation (Hallucination) \\
     Verification Strategy & Formal proof / exhaustive branch test & Neuro-symbolic sandboxes \& verifier harnesses \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 \subsection{The Duality of Non-Determinism}

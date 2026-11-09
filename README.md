@@ -1,9 +1,9 @@
 # The Large Language Model Paradigm Shift: From Determinism to General Intelligence
 
-**ACM Local Chapter Keynote & Monograph Package**  
+**Orange County ACM Chapter Presentation & Monograph Package**  
 *Date:* November 18, 2026
 
-This repository contains the complete presentation materials, companion monograph, speaker delivery guide, and asset generation pipeline for the keynote presentation exploring the 75-year trajectory of Artificial Intelligence—tracing its evolution from symbolic determinism to contemporary Large Language Models and agentic workflows.
+This repository contains the complete presentation materials, companion monograph, speaker delivery guide, and asset generation pipeline for the Orange County ACM Chapter technical presentation exploring the 75-year trajectory of Artificial Intelligence—tracing its evolution from symbolic determinism to contemporary Large Language Models and agentic workflows.
 
 ---
 
@@ -15,10 +15,16 @@ This repository contains the complete presentation materials, companion monograp
 │   ├── dartmouth.jpg        # 1956 Dartmouth Summer Research Project on AI
 │   ├── deepblue.jpg         # IBM Deep Blue hardware
 │   ├── eliza.png            # ELIZA symbolic chatterbot interface (1966)
-│   ├── ibm_watson_jeopardy.png # IBM Watson Jeopardy! broadcast (2011)
-│   ├── kasparov.jpg         # Garry Kasparov vs. Deep Blue (1997)
+│   ├── ibm_watson_jeopardy.png # IBM Watson Jeopardy! broadcast with Ken Jennings (2011)
+│   ├── kasparov.jpg         # Garry Kasparov portrait
+│   ├── kasparov_deepblue_match.png # Garry Kasparov vs. Deep Blue May 1997 rematch
 │   ├── turing.jpg           # Alan Turing portrait
 │   └── fig_*.png            # Programmatically generated conceptual & architectural figures
+│
+├── gemini/                  # Archived reference monograph iterations and imported PDFs
+│   ├── gemini-01.pdf        # Monograph draft iteration 1 (18 pages)
+│   ├── gemini-02.pdf        # Monograph draft iteration 2 (19 pages)
+│   └── gemini-03.pdf        # Comprehensive reference monograph (20 pages, Oct 31, 2026)
 │
 ├── generate_diagrams.py     # Python script to generate all conceptual figures in assets/
 │
@@ -30,6 +36,8 @@ This repository contains the complete presentation materials, companion monograp
 ├── monograph.pdf            # Pre-compiled companion monograph PDF
 │
 ├── speaker_notes.md         # 60-minute delivery guide with slide-by-slide pacing and Q&A prep
+├── speaker_notes.tex        # LaTeX source for printable speaker delivery notes
+├── speaker_notes.pdf        # Ready-to-print speaker delivery guide PDF
 │
 ├── pyproject.toml           # Python project definition and dependency manifest (uv/PEP 621)
 ├── uv.lock                  # Pinned dependency lockfile
@@ -48,9 +56,13 @@ This repository contains the complete presentation materials, companion monograp
 * **`slides.pdf`**: Ready-to-present, pre-compiled PDF export of the slides.
 * **`speaker_notes.md`**: A comprehensive delivery manual for a 60-minute session (50 minutes keynote + 10 minutes Q&A), detailing timing benchmarks, speaker scripts, key points, slide transitions, and anticipated audience questions.
 
-### 2. Companion Monograph
+### 2. Companion Monograph & Reference Iterations
 * **`monograph.tex`**: A publication-grade companion article documenting the historical transitions, mathematical formulations (gradient descent, backpropagation, self-attention, RLHF), and theoretical underpinnings of the paradigm shift.
 * **`monograph.pdf`**: Pre-compiled PDF monograph formatted for distribution or printing.
+* **`gemini/`**: Directory containing previous reference monograph iterations and imported PDFs:
+  * `gemini-01.pdf`: Monograph draft iteration 1 (18 pages)
+  * `gemini-02.pdf`: Monograph draft iteration 2 (19 pages)
+  * `gemini-03.pdf`: Comprehensive reference monograph on the evolution of machine intelligence (20 pages, dated October 31, 2026)
 
 ### 3. Diagram Generation & Visual Assets
 * **`generate_diagrams.py`**: A Python script using `matplotlib` and `numpy` that deterministically renders all architectural diagrams:
@@ -90,10 +102,12 @@ To compile the Beamer presentation or companion monograph from source:
 # Using tectonic (standalone engine installed locally):
 tectonic slides.tex
 tectonic monograph.tex
+tectonic speaker_notes.tex
 
 # Or using traditional pdflatex:
 pdflatex slides.tex && pdflatex slides.tex
 pdflatex monograph.tex && pdflatex monograph.tex
+pdflatex speaker_notes.tex && pdflatex speaker_notes.tex
 ```
 
 ### Rendering Marp Slides (Optional)
