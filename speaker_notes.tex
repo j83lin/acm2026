@@ -38,6 +38,18 @@
 \titleformat{\subsection}{\large\bfseries\color{accentblue}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\color{slate}}{\thesubsubsection}{0.5em}{}
 
+\newtcolorbox{qabox}{
+  colback=boxbg,
+  colframe=acmblue!85!black,
+  arc=2.5mm,
+  left=4mm,
+  right=4mm,
+  top=3mm,
+  bottom=3mm,
+  boxrule=0.8pt,
+  fontupper=\small
+}
+
 \newtcolorbox{scriptbox}{
   colback=boxbg,
   colframe=scriptborder,
@@ -117,6 +129,13 @@
 \end{scriptbox}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Why do you characterize the transition to Large Language Models as a fundamental paradigm shift in computer science rather than merely another iterative milestone in software engineering?}\\[0.15cm]
+  \textbf{Answer:}\ In classical software engineering across all prior computing paradigms---from Turing machines to relational databases and early ML classifiers---the underlying execution semantics remained deterministic: $y = f(x)$. System verification relied on asserting explicit invariants, preconditions, and postconditions. LLMs fundamentally alter the computational model to conditional probabilistic sampling: $y \sim P_\theta(y \mid x)$. The system's behavior is parameterized across hundreds of billions of continuous weights rather than explicit code branches, requiring a completely new discipline of probabilistic testing, continuous evaluations, and runtime neuro-symbolic guardrails.
+\end{qabox}
+
 \subsection*{Slide 1 --- Seventy-Five Years of AI Paradigms \hfill \normalfont\small\texttt{02:30 -- 05:00}}
 
 \subsubsection*{Key Talking Points}
@@ -134,6 +153,13 @@
 \end{scriptbox}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Looking across the four epochs on your timeline, did deep learning and transformers completely displace symbolic AI, or are we witnessing a convergence back toward neuro-symbolic methods?}\\[0.15cm]
+  \textbf{Answer:}\ Rather than displacing symbolic reasoning, modern architectures are subsuming it into a higher-order hierarchy. Pure symbolic AI failed because discrete rules cannot perceive continuous, ambiguous real-world data (Moravec's Paradox). Deep neural networks excel at perception and high-dimensional representation, but raw LLMs suffer from non-deterministic hallucination in formal domains. Modern agentic workflows (LLMs interacting with compilers, SQL engines, and Python execution environments via protocols like MCP) represent a neuro-symbolic synthesis: a continuous neural proposer generates candidate logic, while a discrete symbolic runtime strictly verifies correctness.
+\end{qabox}
+
 \subsection*{Slide 2 --- Alan Turing \& The Imitation Game (1950) \hfill \normalfont\small\texttt{05:00 -- 08:00}}
 
 \subsubsection*{Key Talking Points}
@@ -150,6 +176,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{scriptbox}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Turing formulated the Imitation Game using a text-only teleprinter. Given that modern LLMs pass conversational Turing Tests, does passing the test prove machine intelligence, or was the test fundamentally inadequate?}\\[0.15cm]
+  \textbf{Answer:}\ Turing's primary contribution in 1950 was an operational maneuver. He recognized that asking \textit{``Can machines think?''} was trapped in unverifiable metaphysical debates about internal subjective consciousness (qualia). By restricting the interface to an opaque, text-only teleprinter, Turing established two core principles: (1) \textbf{Substrate Independence}, severing cognitive evaluation from physical embodiment; and (2) \textbf{Language as the Universal Cognitive Substrate}, identifying unrestricted natural dialogue as the canonical interface where all domains of human reasoning converge. However, because conversational fluency can deceive human psychology (the ELIZA effect), the modern community has moved beyond conversational imitation to formalized benchmarks (MMLU, SWE-bench, GSM8K, ARC-AGI) evaluating multi-step verifiable problem solving.
+\end{qabox}
+
 \subsection*{Slide 3 --- Dartmouth Workshop: Coining ``Artificial Intelligence'' (1956) \hfill \normalfont\small\texttt{08:00 -- 11:00}}
 
 \subsubsection*{Key Talking Points}
@@ -162,6 +195,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{The 1956 Dartmouth proposal asserted that `every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?}\\[0.15cm]
+  \textbf{Answer:}\ The Dartmouth founders made a profound philosophical bet but a flawed epistemological assumption: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code. This ran directly into Moravec's Paradox and the Knowledge Acquisition Bottleneck: high-level deliberative tasks like chess require few symbolic rules, but low-level unconscious tasks like vision, speech, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into \texttt{if/else} branches. Deep learning did not disprove that intelligence can be simulated; it demonstrated that the simulation cannot be constructed by manual curation, but must be learned via continuous numerical optimization over high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
+\end{qabox}
+
 \subsection*{Slide 4 --- ELIZA: Symbolic Pattern Matching (1966) \hfill \normalfont\small\texttt{11:00 -- 14:00}}
 
 \subsubsection*{Key Talking Points}
@@ -178,6 +218,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{How does the `ELIZA Effect' manifest in modern enterprise engineering with Large Language Models, and how can engineers guard against it?}\\[0.15cm]
+  \textbf{Answer:}\ The ELIZA effect---attributing human empathy, intentionality, and deep reasoning to syntactic pattern matching---is amplified orders of magnitude by LLMs because their output is grammatically flawless, semantically rich, and persuasive. Engineers frequently make the mistake of trusting an LLM's confident tone or self-explanations. Guarding against this requires treating the LLM as an untrusted probabilistic component: never trust its raw natural language output in production without automated syntactic validation (JSON Schema/pydantic), deterministic unit tests, compiler checks, or adversarial evaluation harnesses.
+\end{qabox}
+
 \subsection*{Slide 5 --- The Rosenblatt Perceptron \& Connectionism (1958) \hfill \normalfont\small\texttt{14:00 -- 17:00}}
 
 \subsubsection*{Key Talking Points}
@@ -190,6 +237,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Minsky and Papert proved that single-layer perceptrons could not solve XOR in 1969. Why did it take until 1986 with Rumelhart, Hinton, and Williams for multi-layer networks to gain traction?}\\[0.15cm]
+  \textbf{Answer:}\ Rosenblatt and his contemporaries already hypothesized that multi-layer perceptrons with intermediate layers could compute non-linear separations. The missing piece was not architectural representation, but an efficient credit-assignment algorithm. Early perceptrons utilized the discontinuous Heaviside step activation $\Theta(z)$, which has a derivative of zero almost everywhere, making gradient-based credit assignment through hidden layers impossible. The breakthrough required two developments: substituting smooth, differentiable activation functions (such as the sigmoid $\sigma(z) = 1/(1+e^{-z})$) and applying the multivariable chain rule in reverse mode (backpropagation), enabling exact gradient computation across all layers in time proportional to the forward pass.
+\end{qabox}
+
 \subsection*{Slide 6 --- Garry Kasparov vs. IBM Deep Blue (1997) \hfill \normalfont\small\texttt{17:00 -- 20:00}}
 
 \subsubsection*{Key Talking Points}
@@ -206,6 +260,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{How do Deep Blue's victory over Kasparov in 1997 and AlphaZero's mastery of chess in 2017 illustrate the fundamental divide between symbolic search and deep learning?}\\[0.15cm]
+  \textbf{Answer:}\ Deep Blue represented the pinnacle of hardware-accelerated symbolic minimax search: 480 custom VLSI chess chips evaluating 200 million positions per second, guided by 8,000 hand-crafted evaluation heuristics tuned with grandmasters. It had zero neural weights, learned nothing from playing, and possessed zero transferability outside 64-square chess. In contrast, AlphaZero used tabula rasa deep reinforcement learning: starting from only the rules of the game, it played millions of self-play games using Monte Carlo Tree Search guided by a deep convolutional ResNet that learned positional evaluation and move probabilities end-to-end, discovering positional pawn sacrifices and attacking motifs that human chess theory had missed for centuries.
+\end{qabox}
+
 \subsection*{Slide 7 --- Statistical Machine Learning (1990s--2000s) \hfill \normalfont\small\texttt{20:00 -- 23:00}}
 
 \subsubsection*{Key Talking Points}
@@ -220,6 +281,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Why did Support Vector Machines and ensemble methods dominate the 1990s and 2000s, and why did they hit an empirical performance ceiling that only deep learning could break?}\\[0.15cm]
+  \textbf{Answer:}\ SVMs (Cortes \& Vapnik 1995) offered convex optimization guarantees---meaning a globally optimal separating hyperplane with no local minima---and strong theoretical bounds via VC dimension theory. In an era of limited CPU compute and modest dataset sizes, kernelized SVMs and Random Forests consistently outperformed unregularized multi-layer neural networks. However, they hit a hard wall because they depended entirely on human feature engineering: domain experts had to hand-design feature extraction functions $\phi(x)$ (SIFT for vision, TF-IDF for text). As data scale exploded, human feature design became the rate-limiting bottleneck, making end-to-end representation learning necessary.
+\end{qabox}
+
 \subsection*{Slide 8 --- IBM Watson Wins \textit{Jeopardy!} (2011) \hfill \normalfont\small\texttt{23:00 -- 26:00}}
 
 \subsubsection*{Key Talking Points}
@@ -235,6 +303,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Watson's DeepQA defeated the greatest Jeopardy! champions in 2011. Why couldn't that architecture evolve into a general conversational assistant like ChatGPT?}\\[0.15cm]
+  \textbf{Answer:}\ Watson's DeepQA was an intricate pipeline of over 100 specialized symbolic and statistical modules: separate algorithms for question parsing, named-entity recognition, relation extraction, geographic reasoning, and candidate scoring, whose outputs were combined via regularized Logistic Regression. It had no unified generative language model; it was purely an extractive information retrieval and scoring engine. It could not generate novel text, write code, or conduct multi-turn dialogue. Large Language Models rendered this heterogeneous pipeline obsolete by consolidating syntactic parsing, semantic extraction, factual knowledge, and reasoning into a single homogeneous Transformer trained end-to-end.
+\end{qabox}
+
 \subsection*{Slide 9 --- Gradient Descent \& Backpropagation \hfill \normalfont\small\texttt{26:00 -- 29:00}}
 
 \subsubsection*{Key Talking Points}
@@ -248,6 +323,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Since backpropagation and gradient descent were mathematically established in the 1980s, why did it take until the 2010s to successfully train deep networks?}\\[0.15cm]
+  \textbf{Answer:}\ Training deep architectures historically failed due to the vanishing and exploding gradient problem: repeatedly multiplying Jacobians through saturating sigmoid activations caused gradients to decay exponentially toward zero in early layers. The 2010s resolved this through four converging innovations: (1) non-saturating activation functions (ReLU: $\max(0, x)$), which preserve unit gradient flow for positive activations; (2) principled weight initialization schemes (Glorot/He); (3) residual skip connections (ResNets), allowing identity gradient highways; and (4) massively parallel NVIDIA GPUs, which allowed computing gradients over mini-batches large enough to stabilize stochastic gradient descent across millions of parameters.
+\end{qabox}
+
 \subsection*{Slide 10 --- AlexNet (2012) \& Shift to Self-Supervised Learning \hfill \normalfont\small\texttt{29:00 -- 32:30}}
 
 \subsubsection*{Key Talking Points}
@@ -269,6 +351,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Why did the AI research community transition its primary focus from supervised learning on labeled datasets like ImageNet to self-supervised pretraining on unlabeled text?}\\[0.15cm]
+  \textbf{Answer:}\ Supervised learning suffers from an inescapable scaling bottleneck: human labeling cost. Curating ImageNet required years of crowd-sourcing across Amazon Mechanical Turk to label 1.4 million images across 1,000 categories. In contrast, self-supervised learning turns raw, unlabeled data into its own supervisory signal: by masking tokens or predicting the next token $x_{t+1}$ given $x_{\le t}$, the training objective uses the entire public internet (trillions of tokens) as training data without human annotation. As Richard Sutton formulated in 'The Bitter Lesson', computational methods that leverage raw scaling and general learning principles systematically outperform methods reliant on human domain knowledge and manual annotation.
+\end{qabox}
+
 \subsection*{Slide 11 --- Deep Learning Architectures: CNNs, RNNs \& GANs \hfill \normalfont\small\texttt{32:30 -- 35:30}}
 
 \subsubsection*{Key Talking Points}
@@ -282,6 +371,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Why did Recurrent Neural Networks (RNNs and LSTMs) lose out to Transformers for processing sequential natural language?}\\[0.15cm]
+  \textbf{Answer:}\ The recurrence relation $h_t = f(h_{t-1}, x_t)$ enforces strict sequential execution: step $t$ cannot be computed until step $t-1$ finishes. This sequential dependency fundamentally prevents parallelization across time during training on modern GPU clusters. Furthermore, despite gating mechanisms in LSTMs and GRUs, recurrent hidden states act as an informational bottleneck, leading to catastrophic forgetting over long context windows. Transformers completely eliminated recurrence, processing entire sequences simultaneously in parallel via self-attention and replacing sequential memory with pairwise position-aware dot-product attention.
+\end{qabox}
+
 \subsection*{Slide 12 --- Word Vectors \& Sequence-to-Sequence Models (2013--2014) \hfill \normalfont\small\texttt{35:30 -- 38:00}}
 
 \subsubsection*{Key Talking Points}
@@ -294,6 +390,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{How did Mikolov's Word2Vec (2013) lay the theoretical groundwork for modern Large Language Models?}\\[0.15cm]
+  \textbf{Answer:}\ Prior to Word2Vec, NLP treated words as discrete, orthogonal atomic indices (one-hot vectors), meaning the mathematical dot product between 'cat' and 'feline' was identical to that between 'cat' and 'refrigerator' (zero). Word2Vec proved that optimizing continuous distributed representations over local context windows (Skip-gram/CBOW) mapped semantic and syntactic relationships into a low-dimensional manifold where vector arithmetic captured analogical reasoning ($\vec{v}_{\text{King}} - \vec{v}_{\text{Man}} + \vec{v}_{\text{Woman}} \approx \vec{v}_{\text{Queen}}$). Modern LLMs extend this insight dynamically: instead of static word vectors, self-attention computes contextualized embeddings whose vector representation shifts depending on the full input sequence.
+\end{qabox}
+
 \subsection*{Slide 13 --- Transformers: \textit{``Attention Is All You Need''} (2017) \hfill \normalfont\small\texttt{38:00 -- 41:30}}
 
 \subsubsection*{Key Talking Points}
@@ -313,6 +416,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Self-attention scales with $\mathcal{O}(N^2)$ computational complexity in sequence length $N$. If quadratic complexity is expensive, why is the Transformer still the dominant architecture for foundation models?}\\[0.15cm]
+  \textbf{Answer:}\ Although quadratic in sequence length, self-attention consists of dense matrix multiplications ($\mathbf{Q}\mathbf{K}^T$ and $\mathbf{A}\mathbf{V}$), which map with peak operational intensity onto GPU systolic tensor cores. Furthermore, all tokens in the sequence attend to all others in $\mathcal{O}(1)$ path length, enabling instant gradient backpropagation across the entire context window without degradation. For practical context scaling, techniques like FlashAttention optimize GPU SRAM memory hierarchy, and sparse/linear variants or hybrid models handle extreme contexts, preserving the Transformer's status as the compute-optimal architecture for pretraining.
+\end{qabox}
+
 \subsection*{Slide 14 --- GPU Scaling Laws \& Emergent Intelligence (GPT-3+) \hfill \normalfont\small\texttt{41:30 -- 44:30}}
 
 \subsubsection*{Key Talking Points}
@@ -327,6 +437,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{Kaplan et al. and Chinchilla demonstrated smooth power-law scaling in cross-entropy loss, yet downstream capabilities appear suddenly as `emergent.' How do we reconcile smooth loss with sharp emergence?}\\[0.15cm]
+  \textbf{Answer:}\ As demonstrated by Schaeffer et al. (2023), emergence is largely an artifact of non-linear evaluation metrics rather than sudden discontinuous leaps in model representation. When evaluating tasks with discontinuous step metrics (such as exact-string match, code pass@1, or multi-step math where 4 correct steps and 1 error scores 0), a smooth, continuous improvement in token-level per-step accuracy translates mathematically into a sharp sigmoid curve on downstream task accuracy. The underlying loss and representation scale with predictable power-law precision ($L \propto C^{-\alpha}$), but downstream capabilities cross usability thresholds at critical compute scale.
+\end{qabox}
+
 \subsection*{Slide 15 --- ChatGPT \& Alignment via RLHF (November 2022) \hfill \normalfont\small\texttt{44:30 -- 47:00}}
 
 \subsubsection*{Key Talking Points}
@@ -344,6 +461,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{GPT-3 was released in 2020 with 175 billion parameters, but ChatGPT ignited a global revolution in late 2022. What made RLHF alignment so transformative compared to raw pretraining?}\\[0.15cm]
+  \textbf{Answer:}\ Raw base models like GPT-3 are internet document autocompleters trained on maximum likelihood: $\max_\theta \sum_t \log P(x_t \mid x_{<t})$. If prompted with a question, a base model might respond with another question, repeat the prompt, or generate toxic forum text, because those are statistically valid continuations of web documents. RLHF (Ouyang et al., 2022) aligned model objectives with user intent through supervised fine-tuning (SFT) and Proximal Policy Optimization (PPO) against a human preference reward model. RLHF transformed the base model from a completion engine into a compliant, instruction-following assistant.
+\end{qabox}
+
 \subsection*{Slide 16 --- From Chatbots to Autonomous Agentic Workflows \hfill \normalfont\small\texttt{47:00 -- 49:30}}
 
 \subsubsection*{Key Talking Points}
@@ -359,6 +483,13 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{What architectural components elevate an LLM from a passive conversational chatbot to an active, autonomous engineering agent?}\\[0.15cm]
+  \textbf{Answer:}\ A conversational chatbot operates in an open-loop, single-turn regime: input in, text out. An autonomous agent operates in a closed perception-action loop characterized by four components: (1) \textbf{Environment Tool Access} via protocols like Model Context Protocol (MCP) or function calling to query databases, edit files, and execute bash terminals; (2) \textbf{Structured State \& Memory} to maintain context across multi-step plans; (3) \textbf{Grounding \& Perception} to parse execution errors, compiler outputs, and test results; and (4) \textbf{Iterative Self-Correction}, allowing the agent to diagnose failure traces and refine code autonomously before reporting completion.
+\end{qabox}
+
 \subsection*{Slide 17 --- Epilogue: From Determinism to Probabilistic Intelligence \hfill \normalfont\small\texttt{49:30 -- 52:00}}
 
 \subsubsection*{Key Talking Points}
@@ -371,7 +502,135 @@ Turing didn't just propose a benchmark; he identified \textbf{natural language d
     \begin{itemize}
       \item The future of computer science is \textbf{not} abandoning deterministic engineering; it is \textbf{Neuro-Symbolic Systems Engineering}---wrapping non-deterministic foundation models inside deterministic type checkers, formal verifiers, unit test harnesses, and sandboxed runtime guardrails.
     \end{itemize}
-  \item Thank the chapter and open the floor for Q\&A!
+  \item Thank the chapter and open the floor for Q\&A.
 \end{itemize}
+
+%----------------------------------------------------------------------------------------
+\newpage
+
+\subsubsection*{Anticipated Slide Q\&A}
+\begin{qabox}
+  \textbf{Question:}\ \textit{How must enterprise software architecture evolve when moving from deterministic functions $y = f(x)$ to non-deterministic conditional distributions $y \sim P_\theta(y \mid x)$?}\\[0.15cm]
+  \textbf{Answer:}\ Enterprises should adopt \textbf{Neuro-Symbolic Sandboxing}: treat the LLM as an unvalidated, stochastic proposer wrapped inside deterministic verification harnesses. Software engineers design the contracts: JSON Schema constraints, type systems, compiler checks, formal verifiers, and unit test suites. When the model proposes a code diff or database migration, the deterministic harness validates invariants before committing state. As implementation becomes automated, the discipline of software engineering shifts upward to system specification, invariant definition, and verification harness architecture.
+\end{qabox}
+
+\section*{Audience Q\&A Preparation Guide \hfill \normalfont\small\texttt{52:00 -- 60:00}}
+
+Anticipated questions from an ACM audience of software engineers, computer scientists, and students, organized into foundational historical questions and contemporary paradigm questions:
+
+\subsection*{Part I: Foundational Content Questions}
+
+\begin{enumerate}[label=\textbf{Q\arabic*:},leftmargin=*]
+  \item \textbf{On Alan Turing and The Imitation Game (1950)}\\
+  \textit{``Turing formulated the Imitation Game using a text-only teleprinter. Given that modern LLMs pass conversational Turing Tests, does passing the test prove machine intelligence, or was the test fundamentally inadequate?''}
+  \begin{scriptbox}
+    Turing's primary contribution in 1950 was an \textbf{operational maneuver}. He recognized that asking \textit{``Can machines think?''} was trapped in unverifiable metaphysical debates about internal subjective consciousness (qualia).
+
+    By restricting the interface to an opaque, text-only teleprinter, Turing established two core principles:
+    \begin{itemize}[itemsep=1pt]
+      \item \textbf{Substrate Independence:} Cognitive performance was severed from physical embodiment, morphology, and robotics.
+      \item \textbf{Language as the Universal Cognitive Substrate:} If an entity can conduct unrestricted natural language dialogue spanning humor, math, law, and counterfactuals, it must possess a generalized model of human reasoning.
+    \end{itemize}
+    However, as Weizenbaum demonstrated in 1966 with ELIZA, superficial syntactic pattern-matching can easily deceive human psychology (the \textbf{ELIZA Effect}). Modern AI evaluation has therefore moved beyond purely conversational imitation to formalized benchmarks (MMLU, GSM8K, ARC-AGI, SWE-bench) that evaluate multi-step reasoning, mathematical proof, and verifiable code execution.
+  \end{scriptbox}
+
+  \item \textbf{On the Dartmouth Workshop and The Symbolic Conjecture (1956)}\\
+  \textit{``The 1956 Dartmouth proposal asserted that `every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise fail for 50 years, and did deep learning disprove it?''}
+  \begin{scriptbox}
+    The Dartmouth founders made a profound philosophical bet but a flawed \textbf{epistemological assumption}: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code.
+
+    This ran directly into \textbf{Moravec's Paradox} and the \textbf{Knowledge Acquisition Bottleneck}:
+    \begin{itemize}[itemsep=1pt]
+      \item High-level deliberative tasks like formal logic and chess require few symbolic rules and were solved early (Deep Blue, 1997).
+      \item Low-level unconscious tasks like vision, speech, linguistic nuance, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into `if/else' branches.
+    \end{itemize}
+    Deep learning did not disprove the premise that intelligence can be precisely simulated; rather, it demonstrated that the simulation cannot be constructed by manual human curation. It must be learned via continuous numerical optimization across high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
+  \end{scriptbox}
+
+  \item \textbf{On Rosenblatt's Perceptron and The Minsky-Papert XOR Critique (1958--1969)}\\
+  \textit{``Frank Rosenblatt was heavily criticized by Minsky and Papert in 1969 over the single-layer perceptron's inability to solve XOR, triggering the first AI Winter. Was Minsky and Papert's critique an unfair setback, or was it mathematically necessary?''}
+  \begin{scriptbox}
+    Mathematically, Minsky and Papert's geometric proof in \textit{Perceptrons} (1969) was flawless: a single-layer perceptron computes a single linear decision hyperplane:
+    $$\hat{y} = \Theta\left(\sum_{i=1}^d w_i x_i + b\right)$$
+    Because XOR is non-linearly separable (inputs $(0,1)$ and $(1,0)$ evaluate to $1$, while $(0,0)$ and $(1,1)$ evaluate to $0$), no single linear hyperplane can separate the classes.
+
+    However, the sociological fallout was disproportionately damaging:
+    \begin{itemize}[itemsep=1pt]
+      \item Rosenblatt had already hypothesized that multi-layer perceptrons with intermediate layers could solve non-linear separations.
+      \item The missing piece in 1969 was not multi-layer architecture, but an \textbf{efficient training algorithm}: the Heaviside step activation $\Theta(z)$ has a zero derivative almost everywhere, making gradient-based credit assignment through multiple layers impossible.
+      \item It was not until the 1986 rediscovery of Backpropagation (Rumelhart, Hinton, and Williams)---substituting smooth differentiable activations like sigmoid $\sigma(z)$ and applying the multivariable chain rule in reverse mode---that multi-layer networks became trainable in polynomial time.
+    \end{itemize}
+  \end{scriptbox}
+
+  \item \textbf{On Deep Blue (1997) vs. Watson (2011) vs. AlphaZero (2017)}\\
+  \textit{``How do Deep Blue's victory over Kasparov and Watson's victory on Jeopardy illustrate the progression from symbolic logic to statistical machine learning?''}
+  \begin{scriptbox}
+    \begin{itemize}[itemsep=1pt]
+      \item \textbf{IBM Deep Blue (1997) --- Peak Hardware Symbolic Search:} Chess is a closed, deterministic game with full observability. Deep Blue evaluated 200 million positions per second using specialized VLSI chips, alpha-beta minimax search, and hand-tuned evaluation heuristics. It had no learning and no statistical weights.
+      \item \textbf{IBM Watson (2011) --- Peak Feature-Engineered Statistical ML:} \textit{Jeopardy!} clues feature open-domain puns, metaphors, and cultural context. DeepQA ran 100+ parallel feature engines and scored candidates using regularized Logistic Regression. It proved statistical models could fuse thousands of noisy linguistic signals, but its hand-crafted feature extractors were brittle.
+      \item \textbf{AlphaZero and Transformers (2017+) --- End-to-End Deep Learning:} AlphaZero replaced 40 years of chess heuristics with deep neural networks and Monte Carlo Tree Search trained tabula rasa via self-play, while Transformers replaced Watson's hand-crafted NLP pipelines with end-to-end self-attention.
+    \end{itemize}
+  \end{scriptbox}
+\end{enumerate}
+
+\subsection*{Part II: Contemporary Paradigm Questions}
+
+\begin{enumerate}[label=\textbf{Q\arabic* :},leftmargin=*,resume]
+  \item \textbf{On Hallucinations and Inherent Non-Determinism}\\
+  \textit{``You highlighted that non-determinism is the mathematical twin of hallucination. Is hallucination an inevitable artifact of next-token prediction, or can modern reasoning architectures eliminate it?''}
+  \begin{scriptbox}
+    Next-token pretraining optimizes maximum likelihood over arbitrary text distributions: $\max_\theta \sum_t \log P_\theta(x_t \mid x_{<t})$. The model lacks an intrinsic truth condition; it generates statistically plausible completions. In high-entropy domains where factual density is low or training corpora conflict, hallucinations are mathematically expected.
+
+    However, hallucinations can be mitigated architecturally through three complementary layers:
+    \begin{itemize}[itemsep=1pt]
+      \item \textbf{Retrieval Grounding (RAG):} Constraining context with verified external documents turns generation into structured synthesis rather than ungrounded parametric recall.
+      \item \textbf{Inference-Time Verification:} In reasoning architectures, sampling multiple rollouts paired with automated verifiers (compilers, math provers, unit tests) filters out invalid candidate paths before surfacing output to users.
+      \item \textbf{Uncertainty Calibration:} Training models to output calibrated log-probabilities or explicit refusal tokens rather than confabulating when certainty falls below a threshold.
+    \end{itemize}
+  \end{scriptbox}
+
+  \item \textbf{On Pretraining Scaling Limits and Data Walls}\\
+  \textit{``Are we hitting a data wall with pretraining? If high-quality human text is largely exhausted, can synthetic data and post-training compute sustain scaling laws?''}
+  \begin{scriptbox}
+    Public estimates indicate high-quality human text across the open web is on the order of tens of trillions of tokens, which frontier models have largely consumed. The scaling frontier is shifting in three directions:
+    \begin{itemize}[itemsep=1pt]
+      \item \textbf{Inference-Time (Test-Time) Compute Scaling:} Spending compute during generation via Monte Carlo tree search, self-refinement, and extended chain-of-thought verification achieves accuracy gains independent of pretraining data size.
+      \item \textbf{Verified Synthetic Data:} Ungrounded synthetic text causes model collapse, but synthetic data paired with programmatic verifiers (code execution engines, formal math provers, simulation sandboxes) provides high-quality training signals with verified correctness.
+      \item \textbf{Multimodal Expansion:} Large frontiers remain in video, audio, robotic sensory traces, and interactive software execution environments.
+    \end{itemize}
+  \end{scriptbox}
+
+  \item \textbf{On Determinism vs. Non-Determinism in Production Systems}\\
+  \textit{``In enterprise systems (finance, medical, avionics), reproducible deterministic behavior is mandatory. How do software engineers reconcile that with foundation models where temperature zero still exhibits floating-point variance?''}
+  \begin{scriptbox}
+    Even at temperature $T=0$, GPU non-determinism persists due to dynamic thread scheduling, parallel floating-point non-associativity in reduction kernels, and speculative decoding. The industry pattern is \textbf{Neuro-Symbolic Sandboxing}:
+    \begin{itemize}[itemsep=1pt]
+      \item \textbf{Treat the LLM as an Untrusted Component:} Never execute unvalidated model outputs directly in mission-critical state machines.
+      \item \textbf{Constrained Structured Decoding:} Enforce strict JSON Schema or grammar-constrained sampling using finite-state automata on token logits to guarantee syntactic and type validity.
+      \item \textbf{Deterministic Validation Harnesses:} Run outputs through deterministic type checkers, property-based tests, and database transaction checks before committing state. If verification fails, feed the error trace back into the agent loop for automated self-repair.
+    \end{itemize}
+  \end{scriptbox}
+
+  \item \textbf{On Open-Source vs. Proprietary Frontier Models}\\
+  \textit{``Given the enormous capital expenditures required to train frontier models, will academia and independent developers be permanently locked out of cutting-edge AI research?''}
+  \begin{scriptbox}
+    While pretraining frontier foundation models costs tens to hundreds of millions of dollars, the open-weights ecosystem (such as LLaMA, Mistral, and DeepSeek) demonstrates that open models consistently catch up to prior-generation frontier baselines within 6 to 18 months at a fraction of the cost.
+
+    Furthermore, foundational algorithmic breakthroughs routinely originate in academia and open research before industry scales them: LoRA and parameter-efficient fine-tuning (PEFT), Direct Preference Optimization (DPO), 4-bit quantization (AWQ, bitsandbytes), speculative decoding, and flash attention. Frontier labs train broad generalist engines, but efficient inference, domain specialization, and neuro-symbolic agent frameworks remain wide open for independent innovation.
+  \end{scriptbox}
+
+  \item \textbf{On Career Impact for Software Engineers}\\
+  \textit{``If autonomous agents can write, debug, and execute code in closed loops, how does the role of the software engineer change over the next five to ten years?''}
+  \begin{scriptbox}
+    This shift mirrors historical abstraction transitions in computing: from assembly to high-level compiled languages (C, Fortran), and from manual memory management to garbage-collected runtimes and cloud platforms. Each transition eliminated boilerplate mechanics and substantially increased total software demand and human developer leverage.
+
+    The fundamental unit of software engineering is moving from \textbf{writing syntax line-by-line} to:
+    \begin{itemize}[itemsep=1pt]
+      \item \textbf{System Architecture and Invariant Design:} Defining domain boundaries, interface contracts, state schemas, and communication protocols.
+      \item \textbf{Specification and Evaluation Engineering:} Crafting rigorous evaluation suites, property tests, and boundary assertions that guide autonomous agents.
+      \item \textbf{Verification and Auditability:} Inspecting agent-synthesized code, assessing security postures, and resolving complex distributed failure modes.
+    \end{itemize}
+  \end{scriptbox}
+\end{enumerate}
 
 \end{document}
