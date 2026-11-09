@@ -3,7 +3,7 @@ marp: true
 theme: default
 paginate: true
 size: 16:9
-title: "The Large Language Model Paradigm Shift: From Determinism to General Intelligence"
+title: "The Large Language Model Paradigm Shift: From Determinism to ~~General~~ Probabilistic Intelligence"
 author: "Johnny Lin, PhD — Orange County ACM Chapter"
 style: |
   section {
@@ -32,13 +32,11 @@ style: |
 ---
 
 # The Large Language Model Paradigm Shift
-## From Determinism to General Intelligence
+## From Determinism to ~~General~~ Probabilistic Intelligence
 
 **Johnny Lin, PhD**  
 *Orange County ACM Chapter*  
 **November 18, 2026**
-
-*60-Minute Technical Survey: Symbolic Logic $\rightarrow$ Statistical Learning $\rightarrow$ Deep Networks $\rightarrow$ Emergent Agentic AI*
 
 ---
 

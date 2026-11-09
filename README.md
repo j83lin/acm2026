@@ -1,4 +1,4 @@
-# The Large Language Model Paradigm Shift: From Determinism to General Intelligence
+# The Large Language Model Paradigm Shift: From Determinism to ~~General~~ Probabilistic Intelligence
 
 **Orange County ACM Chapter Presentation & Monograph Package**  
 *Date:* November 18, 2026

@@ -1,6 +1,6 @@
 # Speaker Notes & 60-Minute Delivery Guide
-## The Large Language Model Paradigm Shift: From Determinism to General Intelligence
-**Event:** Local ACM Chapter Keynote
+## The Large Language Model Paradigm Shift: From Determinism to ~~General~~ Probabilistic Intelligence
+**Event:** Orange County ACM Chapter Presentation
 **Date:** November 18, 2026
 **Duration:** 60 Minutes (50 minutes presentation + 10 minutes Q&A)
 
@@ -10,7 +10,7 @@
 
 | Slide | Topic | Target Clock | Duration |
 | :--- | :--- | :--- | :--- |
-| ** Title ** | Welcome & Framing the Paradigm Shift | `00:00 – 02:30` | 2.5 min |
+| ** Title ** | Welcome & Framing: From Determinism to ~~General~~ Probabilistic Intelligence | `00:00 – 02:30` | 2.5 min |
 | ** Slide 1 ** | Seventy-Five Years of AI Paradigms | `02:30 – 05:00` | 2.5 min |
 | ** Slide 2 ** | Alan Turing & The Imitation Game (1950) | `05:00 – 08:00` | 3.0 min |
 | ** Slide 3 ** | Dartmouth Workshop: Coining "Artificial Intelligence" (1956) | `08:00 – 11:00` | 3.0 min |
@@ -32,18 +32,21 @@
 
 ---
 
-## Title Slide — The Large Language Model Paradigm Shift (`00:00 – 02:30`)
+## Title Slide — The Large Language Model Paradigm Shift: From Determinism to ~~General~~ Probabilistic Intelligence (`00:00 – 02:30`)
 
 ### Key Talking Points
 - Thank the ACM chapter organizers and welcome members.
+- **Deconstruct the Visual Subtitle:** Draw attention to the deliberate rhetorical strikeout on the opening slide (*"From Determinism to ~~General~~ Probabilistic Intelligence"*). Clarify that while the popular press fixates on speculative "Artificial General Intelligence" (AGI), our community's true technical revolution is not a mystical general mind, but a massive architectural transition from deterministic, symbolic rule-execution to continuous, high-dimensional probabilistic inference: $y \sim P_\theta(y \mid x)$.
 - Frame the overarching thesis: For the first 70 years of computer science, writing software meant writing **deterministic rules**. A programmer understood a domain, codified its invariants into `if/else` branches, logic trees, or hand-crafted mathematical features, and guaranteed that input $x$ always yielded output $y$.
 - Over the last decade—and especially since 2017 and late 2022—we have lived through the most consequential paradigm shift in computing history: moving from **explicit, deterministic logic** to **implicit, high-dimensional probabilistic representation** trained at planetary scale.
 
 ### Verbatim Delivery Script
-> "Good evening everyone, and thank you for having me at our local ACM chapter tonight, November 18, 2026. Over the next hour, we are going to trace a 75-year arc across computer science. If you grew up writing C, Java, SQL, or Prolog, you grew up in a deterministic universe: you write the rules, the compiler translates them, and the machine executes them faithfully. Today, we interface with systems containing hundreds of billions of floating-point weights where no human wrote the rules for syntax, reasoning, or code synthesis—Instead, those capabilities emerged from self-supervised next-token prediction at scale. How did we get from Alan Turing's 1950 paper to autonomous agentic workflows? Let's dive in."
+> "Good evening everyone, and thank you for having me at our local ACM chapter tonight, November 18, 2026. Over the next hour, we are going to trace a 75-year arc across computer science. Notice the deliberate rhetorical choice on our title slide: we have crossed out 'General' and replaced it with 'Probabilistic' Intelligence. In industry discussions today, there is endless speculation about Artificial General Intelligence. But as systems builders and computer scientists, our actual technical paradigm shift is far more concrete: moving from 70 years of deterministic rule execution to high-dimensional probabilistic representation. If you grew up writing C, Java, SQL, or Prolog, you operated in a deterministic universe: you write the rules, the compiler translates them, and the machine executes them faithfully. Today, we interface with systems containing hundreds of billions of floating-point weights where no human wrote the rules for syntax, reasoning, or code synthesis—instead, those capabilities emerged from self-supervised next-token prediction at scale. How did we get from Alan Turing's 1950 paper to autonomous agentic workflows? Let's dive in."
 
 ### Anticipated Slide Q&A
-- **Question:** *"Why do you characterize the transition to Large Language Models as a fundamental paradigm shift in computer science rather than merely another iterative milestone in software engineering?"*
+- **Question 1:** *"Why did you cross out 'General' and replace it with 'Probabilistic' on the title slide? Are you rejecting the possibility of AGI?"*
+- **Answer:** Striking out 'General' is a deliberate epistemological distinction for this technical survey. The term 'Artificial General Intelligence' carries speculative anthropomorphic baggage that often obscures the concrete mathematical transformation underway. What has actually disrupted computer science is not a generalized sentient agent, but the shift from deterministic functions $y = f(x)$ to parameterized conditional probability distributions $y \sim P_\theta(y \mid x)$. By framing the shift as probabilistic rather than general, we ground our discussion in statistical learning, high-dimensional manifolds, self-attention, and neuro-symbolic execution rather than science fiction.
+- **Question 2:** *"Why do you characterize the transition to Large Language Models as a fundamental paradigm shift in computer science rather than merely another iterative milestone in software engineering?"*
 - **Answer:** In classical software engineering across all prior computing paradigms—from Turing machines to relational databases and early ML classifiers—the underlying execution semantics remained deterministic: $y = f(x)$. System verification relied on asserting explicit invariants, preconditions, and postconditions. LLMs fundamentally alter the computational model to conditional probabilistic sampling: $y \sim P_\theta(y \mid x)$. The system's behavior is parameterized across hundreds of billions of continuous weights rather than explicit code branches, requiring a completely new discipline of probabilistic testing, continuous evaluations, and runtime neuro-symbolic guardrails.
 
 ---
@@ -85,16 +88,60 @@ Turing didn't just propose a benchmark; he identified **natural language dialogu
 
 ## Slide 3 — Dartmouth Workshop: Coining "Artificial Intelligence" (1956) (`08:00 – 11:00`)
 
-### Key Talking Points
-- In the summer of 1956, **John McCarthy** (pictured on slide), **Marvin Minsky**, **Claude Shannon**, and **Nathaniel Rochester** organized the 8-week Dartmouth Summer Research Project on Artificial Intelligence.
-- Read the famous conjecture from their 1955 proposal: *"Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it."*
-- Allen Newell and Herbert Simon debuted the **Logic Theorist**, which proved 38 of the first 52 theorems in Whitehead and Russell's *Principia Mathematica*.
-- This birthed the **Physical Symbol System Hypothesis**: intelligence is the manipulation of discrete symbols according to formal syntactic rules.
-- **Why did early optimism crash into the First AI Winter (1974)?** Because proving formal theorems is easy for machines, whereas commonsense perception and open-world ambiguity trigger a **combinatorial explosion** (Lighthill Report, 1973).
+### Executive Mental Model (The 30-Second Anchor)
+The Dartmouth Workshop made the foundational bet of classical computer science: **thinking is calculating**. If human cognition is simply the manipulation of formal tokens according to discrete syntactic rules, then a programmable digital computer can emulate any aspect of human reasoning—provided we write down the axioms. This bet triumphed in closed, formal micro-worlds (theorem proving, chess), but failed completely when confronted with noisy, ambiguous, open-world reality—forcing the eventual pivot from deterministic symbols to continuous probabilistic learning.
+
+### Step-by-Step Flowchart Walkthrough (How to Present the 4 Boxes)
+- **Box 1 — 1956 Dartmouth Workshop (McCarthy, Minsky, Shannon, Rochester):**
+  - Point to the top box and photograph of John McCarthy. In summer 1956, 28-year-old John McCarthy gathered roughly 20 mathematicians at Dartmouth College with a $7,500 Rockefeller grant.
+  - **Why coin "Artificial Intelligence"?** McCarthy deliberately avoided Norbert Wiener's dominant term *"Cybernetics"*. Cybernetics was obsessed with analog feedback control, servo-mechanisms, and biological brain wetware. McCarthy wanted a clean break: studying digital computers manipulating discrete mathematical symbols and formal propositional logic.
+  - Read their bold charter: *"Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it."*
+- **Box 2 — Physical Symbol System Hypothesis (PSSH — Newell & Simon):**
+  - Point to the second box. Allen Newell and Herbert Simon formalized the core philosophical dogma of classical AI: *"A physical symbol system has the necessary and sufficient means for general intelligent action."*
+  - **Plain-English Translation:** Intelligence is substrate-independent. Whether running on carbon neurons or silicon transistors, any physical machine that can store, modify, copy, and transform discrete symbols according to rules can achieve general intelligence.
+- **Box 3 — Logic Theorist & General Problem Solver (GPS):**
+  - Point to the third box. Newell, Shaw, and Simon arrived with the only working AI program at the workshop: the **Logic Theorist** (LT), running on the JOHNNIAC vacuum-tube computer.
+  - LT proved 38 of the first 52 theorems in Whitehead and Russell's *Principia Mathematica*. For Theorem 2.85, it found a proof more elegant and concise than the authors' own manual derivation! Herbert Simon famously boasted: *"Cliff Shaw and I invented a thinking machine."*
+  - They followed this with the **General Problem Solver (GPS)** in 1957, introducing **Means-Ends Analysis (MEA)**: measure the difference between current state and goal state, search a table of operators to reduce the difference, and recurse on sub-goals.
+- **Box 4 — Combinatorial Explosion $\longrightarrow$ First AI Winter (1974):**
+  - Point to the red bottom box. Why did early euphoria crash into the First AI Winter?
+  - **Combinatorial Explosion ($\mathcal{O}(b^d)$):** In formal logic proofs, branching factors are small ($b \approx 3, d \approx 8 \implies 6{,}500$ nodes). But in the open world, branching factors explode ($b > 50, d > 20 \implies 10^{34}$ states). Without perfect heuristics, deterministic search freezes computers solid.
+  - **The Knowledge Acquisition Bottleneck:** You cannot write down the rules for things humans do subconsciously (vision, speech, nuance).
+  - **Moravec's Paradox:** Logic is easy for computers; common-sense perception is astronomically hard.
+  - In 1973, Sir James Lighthill published his devastating report in the UK proving AI could not solve combinatorial explosion, and the US Mansfield Amendment restricted DARPA funds. Funding collapsed globally from 1974 to 1980.
+
+### Key Concept to Highlight: John McCarthy & The Invention of Lisp (1958)
+- To implement symbolic AI, McCarthy realized Fortran was inadequate for dynamic trees. In 1958 at MIT, he invented **Lisp** (*LISt Processor*), introducing:
+  1. **Homoiconicity (Code as Data):** Programs are written as nested lists (S-expressions) and can inspect and write other programs—the precursor to modern metaprogramming and agent tool calling.
+  2. **Conditionals (`if-then-else`):** McCarthy invented the conditional expression (`cond`), which did not exist in Fortran.
+  3. **Automatic Garbage Collection:** McCarthy invented mark-and-sweep GC because recursive symbolic list traversal made manual memory deallocation impossible.
+
+### Verbatim Spoken Delivery Script
+> "If you want to understand why artificial intelligence took 70 years to reach ChatGPT, you have to look at Slide 3: the 1956 Dartmouth Summer Research Project on Artificial Intelligence.
+>
+> In the summer of 1956, 28-year-old mathematician John McCarthy gathered Marvin Minsky, Claude Shannon, and Nathaniel Rochester in Hanover, New Hampshire. McCarthy coined the term 'Artificial Intelligence' specifically to distinguish their work from Norbert Wiener's 'Cybernetics.' Cybernetics was all about analog feedback loops and brain hardware; McCarthy and Minsky wanted to make a radical, purist bet on digital computers manipulating formal mathematical symbols.
+>
+> Their proposal contained the most famous sentence in AI history: 'Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' Notice the underlying premise: thinking is calculating. If you can write down the formal rules and axioms of an adult mind, a programmable computer can execute them deterministically.
+>
+> At that conference, Allen Newell and Herbert Simon unveiled the Logic Theorist, which proved 38 theorems of Whitehead and Russell's Principia Mathematica, finding a proof for Theorem 2.85 that was cleaner than Russell's own derivation! Newell and Simon formalized this as the Physical Symbol System Hypothesis: that manipulating discrete symbols according to rules is both necessary and sufficient for general intelligence.
+>
+> So why did this brilliant vision crash into the red box on your slide—the First AI Winter of 1974? Because proving formal theorems on a blackboard is easy; the real world is messy. As soon as you step out of axiomatic toy puzzles into conversational speech, vision, or robotic navigation, you hit the Combinatorial Explosion: the tree of possibilities explodes exponentially to ten to the fortieth states.
+>
+> Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to process sensory-motor perception unconsciously, but formal logic is a thin veneer invented yesterday. You cannot write down the if-else rules for recognizing a cat or understanding sarcasm. By 1973, the Lighthill Report in Britain and DARPA in the United States pulled funding, and AI froze for a decade. The dream wasn't dead, but hand-coding discrete rules had hit an evolutionary dead end."
 
 ### Anticipated Slide Q&A
-- **Question:** *"The 1956 Dartmouth proposal asserted that `every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?"*
-- **Answer:** The Dartmouth founders made a profound philosophical bet but a flawed epistemological assumption: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code. This ran directly into Moravec's Paradox and the Knowledge Acquisition Bottleneck: high-level deliberative tasks like chess require few symbolic rules, but low-level unconscious tasks like vision, speech, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into `if/else* branches. Deep learning did not disprove that intelligence can be simulated; it demonstrated that the simulation cannot be constructed by manual curation, but must be learned via continuous numerical optimization over high-dimensional parameter spaces ($\theta \in \mathbb{R*^d$).
+- **Question:** *"The 1956 Dartmouth proposal asserted that 'every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?"*
+- **Answer:** The Dartmouth founders made a profound philosophical bet but a flawed epistemological assumption: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code. This ran directly into Moravec's Paradox and the Knowledge Acquisition Bottleneck: high-level deliberative tasks like chess require few symbolic rules, but low-level unconscious tasks like vision, speech, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into `if/else` branches. Deep learning did not disprove that intelligence can be simulated; it demonstrated that the simulation cannot be constructed by manual curation, but must be learned via continuous numerical optimization over high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
+
+- **Question:** *"Why did John McCarthy coin the term 'Artificial Intelligence' rather than adopting Norbert Wiener's established discipline of 'Cybernetics'?"*
+- **Answer:** In 1955, Norbert Wiener's cybernetics was the dominant paradigm for studying complex systems, but it focused heavily on analog feedback control, servomechanisms, homeostasis, and electro-physiological brain hardware. McCarthy and Minsky wanted to establish an autonomous discipline focused squarely on digital computers, propositional logic, and discrete symbol manipulation without being constrained by analog control theory or biological wetware analogies. McCarthy later acknowledged that coining the term was an intentional political and academic maneuver to secure independent funding from the Rockefeller Foundation and establish a distinct research community.
+
+- **Question:** *"What was the algorithmic breakthrough of Newell and Simon's Logic Theorist and General Problem Solver?"*
+- **Answer:** Prior to the Logic Theorist (1956), computing was purely numerical arithmetic. Newell, Shaw, and Simon introduced **heuristic search** and **Means-Ends Analysis (MEA)**. Rather than blindly calculating all possible proofs or states via exhaustive search, MEA measures a difference vector between the current state and goal state, selects operators from a pre-compiled table to reduce that difference, and recursively generates sub-goals when operator preconditions are unsatisfied. This was the first formal demonstration that machines could perform non-numeric heuristic deduction.
+
+- **Question:** *"How does the failure of Dartmouth's symbolic paradigm explain why modern Large Language Models succeeded?"*
+- **Answer:** Dartmouth attempted to construct intelligence from the top down: starting with human-curated symbols and applying rigid deterministic rules. This failed because human language and perception are fundamentally ambiguous, noisy, and high-dimensional. LLMs inverted Dartmouth's direction entirely: they start from raw, uncurated data at planetary scale and learn continuous statistical distributions ($P_\theta(y \mid x)$) via gradient descent. High-level symbolic capabilities—such as grammar, deductive reasoning, and code synthesis—emerge as functional abstractions on top of continuous embedding manifolds rather than brittle hand-coded axioms.
+
 
 ---
 

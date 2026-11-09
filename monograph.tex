@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage[normalem]{ulem}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{hyperref}
@@ -23,7 +24,7 @@
   linkcolor=acmblue,
   citecolor=accentblue,
   urlcolor=accentblue,
-  pdftitle={The Large Language Model Paradigm Shift: From Determinism to General Intelligence},
+  pdftitle={The Large Language Model Paradigm Shift: From Determinism to Probabilistic Intelligence},
   pdfauthor={Google Gemini, edited by Johnny Lin, PhD}
 }
 
@@ -41,7 +42,7 @@
 \title{%
   \vspace{-0.8cm}
   {\normalsize\textsc{Orange County ACM Chapter Companion Monograph}}\\[0.4cm]
-  {\LARGE\bfseries\color{acmblue} The Large Language Model Paradigm Shift:\\From Determinism to General Intelligence}\\[0.3cm]
+  {\LARGE\bfseries\color{acmblue} The Large Language Model Paradigm Shift:\\From Determinism to \sout{General} Probabilistic Intelligence}\\[0.3cm]
   {\large A High-Level Survey of Symbolic Logic, Statistical Learning, Deep Neural Architectures, Scaling Laws, Alignment, and Autonomous Agentic Workflows}
 }
 \author{\textbf{Authored by Google Gemini}\\[0.1cm]\textbf{Edited by Johnny Lin, PhD}\\[0.15cm]\normalsize Orange County ACM Chapter}
@@ -112,9 +113,11 @@ Three insights in Turing's 1950 paper proved remarkably prophetic for the Large 
   \item \textbf{Universality of Digital Computers:} Building on his 1936 Universal Turing Machine~\cite{turing1936computable}, Turing argued that any discrete-state cognitive process can in principle be simulated by a programmable digital computer given sufficient memory capacity and speed.
 \end{itemize}
 
-\subsection{The 1956 Dartmouth Workshop: Coining ``Artificial Intelligence''}
+\subsection{The 1956 Dartmouth Workshop: The Dawn of Symbolic AI}
 
-In the summer of 1956, John McCarthy (then at Dartmouth College), Marvin Minsky (Harvard), Claude Shannon (Bell Labs), and Nathaniel Rochester (IBM) organized an eight-week workshop at Dartmouth College in Hanover, New Hampshire~\cite{mccarthy1955proposal}. In their September 1955 proposal to the Rockefeller Foundation, McCarthy introduced the term \textbf{``Artificial Intelligence''} to distinguish the nascent discipline from cybernetics and automata theory.
+\subsubsection{The Rockefeller Proposal and the Coining of ``Artificial Intelligence''}
+
+In the summer of 1956, twenty-eight-year-old mathematician John McCarthy (then an Assistant Professor of Mathematics at Dartmouth College), Marvin Minsky (Harvard Junior Fellow in mathematics and neurology), Claude Shannon (Bell Telephone Laboratories, the father of information theory), and Nathaniel Rochester (manager of information research at IBM, lead architect of the IBM 701) organized an eight-week research project in Hanover, New Hampshire~\cite{mccarthy1955proposal}. Supported by a \$7,500 grant from the Rockefeller Foundation, the gathering brought together roughly twenty mathematicians, engineers, and cognitive psychologists for what is celebrated as the foundational charter of artificial intelligence as an autonomous academic discipline.
 
 \begin{figure}[htbp]
   \centering
@@ -123,18 +126,101 @@ In the summer of 1956, John McCarthy (then at Dartmouth College), Marvin Minsky 
   \label{fig:dartmouth}
 \end{figure}
 
-The Dartmouth proposal articulated the foundational charter of \textbf{Symbolic AI}:
+McCarthy deliberately introduced the phrase \textbf{``Artificial Intelligence''} to differentiate the nascent field from Norbert Wiener's dominant paradigm of \textit{Cybernetics}~\cite{wiener1948cybernetics}. While cybernetics focused on continuous analog feedback control, homeostasis, and physiological brain analogies, McCarthy and Minsky insisted on a clean break: investigating whether digital programmable computers manipulating discrete symbolic expressions could emulate human rational thought.
+
+Their August 1955 proposal formulated the core conjecture of classical AI:
 \begin{quote}
 \textit{``The study is to proceed on the basis of the conjecture that every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it. An attempt will be made to find how to make machines use language, form abstractions and concepts, solve kinds of problems now reserved for humans, and improve themselves.''}~\cite{mccarthy1955proposal}
 \end{quote}
 
-At the workshop, Allen Newell, J.C.\ Shaw, and Herbert A.\ Simon demonstrated the \textbf{Logic Theorist}---widely considered the first working artificial intelligence program---which proved 38 of the first 52 theorems in Chapter~2 of Whitehead and Russell's \textit{Principia Mathematica}~\cite{newell1956logic}. Newell and Simon subsequently formalized this worldview as the \textbf{Physical Symbol System Hypothesis} (1976): \textit{``A physical symbol system has the necessary and sufficient means for general intelligent action.''}~\cite{newell1976computer}
-
-While symbolic deduction excelled in well-defined axiomatic micro-worlds (such as symbolic integration, blocks-world planning, and formal theorem proving), it encountered two structural barriers when confronted with the real world:
+This declaration established two foundational premises that governed the next three decades of computer science:
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Combinatorial Explosion:} As the number of predicates and branching factors grew, exhaustive or heuristic tree search scaled exponentially ($O(b^d)$), a limitation highlighted in Sir James Lighthill's critical 1973 report to the British Science Research Council that precipitated the First AI Winter.
-  \item \textbf{The Commonsense Knowledge Bottleneck (Moravec's Paradox):} High-level abstract tasks like proving theorems or playing chess require minimal state representation, whereas seemingly effortless human tasks---recognizing a coffee mug under varying illumination or disambiguating conversational pronouns---depend on millions of tacit, uncodified sub-symbolic regularities.
+  \item \textbf{Cognition as Formal Computation:} Mental processes are not fundamentally mystical or uncomputable; they consist of discrete syntactic manipulations over formal symbolic representations.
+  \item \textbf{The Reducibility Hypothesis:} Complex cognitive behaviors---from natural language comprehension to abstract mathematical deduction---can be decomposed hierarchically into explicit, inspectable, and deterministic rules.
 \end{enumerate}
+
+\subsubsection{The Logic Theorist and Automated Theorem Proving}
+
+While the workshop generated wide-ranging theoretical debate, only one team arrived with a fully operational program: Allen Newell, J.C.\ Shaw, and Herbert A.\ Simon from Carnegie Mellon University and the RAND Corporation. Running on the vacuum-tube JOHNNIAC computer at RAND, their demonstration of the \textbf{Logic Theorist} (LT) is widely regarded as the first functional artificial intelligence program~\cite{newell1956logic}.
+
+Unlike numerical algorithms that solved differential equations through brute-force arithmetic, the Logic Theorist performed \textbf{heuristic search} across symbolic logic trees. Given the axioms of propositional calculus from Chapter~2 of Whitehead and Russell's monumental \textit{Principia Mathematica} (1910), LT attempted to derive candidate theorems through forward and backward substitution. Crucially, LT demonstrated that non-numerical intelligence was computationally tractable: it proved 38 of the first 52 theorems in Chapter~2. In the case of Theorem~2.85:
+\begin{equation}
+  (p \lor q) \to \neg(\neg p \land \neg q),
+\end{equation}
+LT synthesized a formal deductive proof substantially shorter and more elegant than Whitehead and Russell's original manual derivation. When Simon wrote to Bertrand Russell detailing the machine's proof, Russell famously replied that he wished he and Whitehead had known of the program fifty years earlier. Herbert Simon returned to Pittsburgh and famously declared to his seminar students: \textit{``Over Christmas, Cliff Shaw and I invented a thinking machine.''}
+
+\subsubsection{The General Problem Solver and Means-Ends Analysis}
+
+Encouraged by LT's success, Newell, Shaw, and Simon developed the \textbf{General Problem Solver} (GPS) in 1957~\cite{newell1959report}. GPS sought to decouple domain-independent problem-solving heuristics from domain-specific axiomatic descriptions. At its algorithmic core was \textbf{Means-Ends Analysis} (MEA):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{State Difference Quantification:} Given an initial world state $s_0 \in \mathcal{S}$ and a designated goal state $s_{\text{goal}} \in \mathcal{S}$, compute an ordered difference vector:
+  \begin{equation}
+    \Delta(s_t, s_{\text{goal}}) = \big( \delta_1, \delta_2, \dots, \delta_k \big).
+  \end{equation}
+  \item \textbf{Operator Selection:} Query a pre-compiled \textit{table of connections} to identify an admissible transition operator $o \in \mathcal{O}$ whose application is known to reduce the highest-priority non-zero difference $\delta_i$.
+  \item \textbf{Sub-goaling and Precondition Satisfaction:} If the preconditions $\text{Pre}(o)$ are not satisfied in current state $s_t$, establish $\text{Pre}(o)$ as an intermediate sub-goal state $s_{\text{sub}}$ and invoke MEA recursively.
+  \item \textbf{Transition Execution:} Once $\text{Pre}(o) \subseteq s_t$, execute the state transition $s_{t+1} = \text{apply}(o, s_t)$ and iterate until $\Delta(s_T, s_{\text{goal}}) = \mathbf{0}$.
+\end{enumerate}
+Means-Ends Analysis became the conceptual archetype for deterministic automated planning, robot motion control (STRIPS), and classical search for the next three decades.
+
+\subsubsection{The Physical Symbol System Hypothesis}
+
+In their 1975 ACM A.M.\ Turing Award lecture, Newell and Simon codified the philosophical architecture underlying Dartmouth and early GOFAI (``Good Old-Fashioned AI'') as the \textbf{Physical Symbol System Hypothesis} (PSSH)~\cite{newell1976computer}:
+\begin{quote}
+\textit{``A physical symbol system has the necessary and sufficient means for general intelligent action.''}
+\end{quote}
+A physical symbol system is defined formally as a physical mechanism (such as a digital computer or biological brain) possessing:
+\begin{itemize}[leftmargin=1.5em]
+  \item A set of arbitrary physical tokens (\textbf{symbols}) that denote objects, concepts, or operations.
+  \item \textbf{Symbol structures} (expressions) formed by syntactic relations among symbols.
+  \item A set of processes (creation, modification, copying, and destruction) that operate over expressions according to deterministic rules.
+\end{itemize}
+Under the PSSH, intelligence is fundamentally \textit{substrate-independent}: whether realized in biological neurons or silicon logic gates, any physical system capable of processing symbolic expressions can achieve general intelligence. This hypothesis established symbolic logic as the undisputed orthodoxy of academic computer science throughout the 1960s and 1970s.
+
+\subsubsection{John McCarthy and the Invention of Lisp (1958)}
+
+To provide the computational infrastructure demanded by symbolic AI, John McCarthy developed \textbf{Lisp} (\textit{LISt Processor}) at MIT between 1958 and 1960~\cite{mccarthy1960recursive}. Realizing that Fortran was fundamentally unsuited for processing dynamic tree structures and propositional logic formulas, McCarthy introduced foundational programming language abstractions that shaped modern software engineering:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Homoiconicity (Code as Data):} In Lisp, both program code and data structures are represented identically as nested linked lists (S-expressions):
+  \begin{equation}
+    \texttt{(operator operand\_1 operand\_2 \dots operand\_k)}.
+  \end{equation}
+  This property allowed programs to inspect, construct, transform, and execute code dynamically at runtime---laying the conceptual groundwork for modern computational reflection, meta-programming, and LLM tool execution.
+  \item \textbf{Conditional Expressions:} McCarthy invented the modern conditional expression (\texttt{if}-\texttt{then}-\texttt{else}), formalized in Lisp as the \texttt{cond} macro, which did not exist in contemporary algebraic languages like Fortran.
+  \item \textbf{Automatic Garbage Collection:} Because recursive symbolic manipulation dynamically allocated millions of transient tree nodes on the heap, manual memory tracking was impossible. McCarthy invented the first automatic \textbf{mark-and-sweep garbage collector} in 1959.
+  \item \textbf{Higher-Order Functions and Lambda Calculus:} Grounded in Alonzo Church's $\lambda$-calculus, Lisp treated functions as first-class citizens, introducing lexical closures, \texttt{map}, and \texttt{reduce}.
+\end{itemize}
+
+\subsubsection{The Structural Breakdown: Combinatorial Explosion and Moravec's Paradox}
+
+Despite rapid early successes in restricted micro-worlds, the symbolic paradigm suffered a catastrophic collapse when applied to real-world tasks. Three structural limitations proved insurmountable for purely hand-coded deterministic rules:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Combinatorial Explosion ($\mathcal{O}(b^d)$):} In formal logic search, an agent exploring a decision tree of average branching factor $b$ over a solution path of depth $d$ must evaluate a search space of size $\mathcal{O}(b^d)$. While toy micro-worlds (such as the 8-puzzle or symbolic propositional proofs) maintain small branching factors ($b \approx 3, d \approx 8 \implies 3^8 \approx 6{,}561$ nodes), open-world tasks like natural language translation or real-world robotic navigation exhibit $b > 100$ and $d > 20$, yielding state spaces exceeding $10^{40}$ states. Without exact heuristic pruning functions, deterministic search guarantees exponential paralysis.
+  \item \textbf{The Knowledge Acquisition Bottleneck and the Frame Problem:} In first-order predicate calculus, an agent attempting to model the physical world faces the \textbf{Frame Problem} (McCarthy and Hayes, 1969)~\cite{mccarthy1969some}: how to formally represent what remains \textit{unchanged} when an action occurs. For every action, an axiomatic system requires an astronomical number of non-change frame axioms (e.g., picking up an object does not alter the color of the walls or the temperature in Tokyo). Furthermore, the \textbf{Qualification Problem} proved that human experts cannot enumerate all the tacit preconditions required for a rule to hold (e.g., turning an ignition key starts an engine \textit{unless} the battery is dead, or the tailpipe is clogged, or the fuel tank is empty, or there is no oxygen).
+  \item \textbf{Moravec's Paradox (1988):} As roboticist Hans Moravec, Marvin Minsky, and Rodney Brooks observed, artificial intelligence encountered an evolutionary paradox~\cite{moravec1988mind}:
+  \begin{quote}
+  \textit{``It is comparatively easy to make computers exhibit adult-level performance on intelligence tests or playing checkers, and difficult or impossible to give them the skills of a one-year-old when it comes to perception and mobility.''}
+  \end{quote}
+  High-level abstract deduction (chess, logic) requires negligible sensory bandwidth and can be defined in a few thousand rules. Conversely, low-level perception (vision, audio, motor manipulation) evolved over 500 million years of biological natural selection, embedding millions of subtle, continuous statistical correlations into neural wetware. Classical symbolic AI attempted to build high-level logic without the continuous perceptual foundations beneath it.
+\end{enumerate}
+
+\subsubsection{The Lighthill Report (1973) and the First AI Winter}
+
+By the early 1970s, the divergence between academic promises and engineering reality triggered institutional backlash. In 1973, mathematician Sir James Lighthill submitted a comprehensive independent assessment to the British Science Research Council: \textit{``Artificial Intelligence: A General Survey''}~\cite{lighthill1973artificial}. Lighthill categorized AI research into three domains:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Category A (Advanced Automation):} Building specialized industrial control systems (which had succeeded).
+  \item \textbf{Category C (Computer and Central Nervous System):} Neurobiology and brain simulation (which had clear scientific merit).
+  \item \textbf{Category B (Bridge):} General AI, robotics, and natural language understanding attempting to unite automation and brain research.
+\end{itemize}
+Lighthill concluded that Category B was an abject failure, observing that nowhere in the world had symbolic AI programs solved the combinatorial explosion when scaled outside laboratory micro-worlds. The report resulted in the immediate termination of government funding for AI research across all British universities.
+
+Simultaneously in the United States, the passage of the 1969 Mansfield Amendment required DARPA (Defense Advanced Research Projects Agency) to fund only research with direct military application. Frustrated by unfulfilled claims of automated Russian translation and universal language understanding, DARPA sharply curtailed basic AI funding. The period from 1974 to 1980 became known as the \textbf{First AI Winter}: laboratories closed, academic tenure lines disappeared, and the term ``artificial intelligence'' became so toxic that researchers adopted alternative labels like ``informatics'' or ``applied pattern recognition.''
+
+\subsubsection{Modern Retrospective: The Symbolic Dream Reborn through Probabilistic Manifolds}
+
+Looking back from the foundation model era, the 1956 Dartmouth Workshop made a profound philosophical bet that was vindicated in spirit but fundamentally inverted in architecture. McCarthy, Minsky, Newell, and Simon correctly anticipated that intelligence involves natural language, abstraction, problem solving, and tool manipulation. 
+
+Their fatal error was assuming that these high-level capabilities could be hand-coded from the top down as discrete symbolic rules. The Large Language Model revolution inverted Dartmouth's blueprint: rather than hardcoding symbols, modern systems train continuous, differentiable neural networks on trillions of tokens through self-supervised next-token prediction. From these high-dimensional statistical representations ($\theta \in \mathbb{R}^d$), discrete symbolic reasoning, syntactic grammar, and multi-step logic emerge from the bottom up.
 
 \subsection{ELIZA: Deterministic Symbolic Pattern Matching (1966)}
 
@@ -700,6 +786,24 @@ T.~Schick \textit{et al.}, ``Toolformer: Language models can teach themselves to
 
 \bibitem{rafailov2023direct}
 R.~Rafailov \textit{et al.}, ``Direct preference optimization: Your language model is secretly a reward model,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\bibitem{wiener1948cybernetics}
+N.~Wiener, \textit{Cybernetics: or Control and Communication in the Animal and the Machine}. New York: Wiley, 1948.
+
+\bibitem{newell1959report}
+A.~Newell, J.~C. Shaw, and H.~A. Simon, ``Report on a general problem-solving program,'' in \textit{Proceedings of the International Conference on Information Processing}, UNESCO, Paris, pp.~256--264, 1959.
+
+\bibitem{mccarthy1960recursive}
+J.~McCarthy, ``Recursive functions of symbolic expressions and their computation by machine, Part I,'' \textit{Communications of the ACM}, vol.~3, no.~4, pp.~184--195, Apr. 1960.
+
+\bibitem{mccarthy1969some}
+J.~McCarthy and P.~J. Hayes, ``Some philosophical problems from the standpoint of artificial intelligence,'' \textit{Machine Intelligence}, vol.~4, pp.~463--502, 1969.
+
+\bibitem{lighthill1973artificial}
+J.~Lighthill, ``Artificial Intelligence: A General Survey,'' in \textit{Artificial Intelligence: a paper symposium}, Science Research Council, London, pp.~1--21, 1973.
+
+\bibitem{moravec1988mind}
+H.~Moravec, \textit{Mind Children: The Future of Robot and Human Intelligence}. Cambridge, MA: Harvard University Press, 1988.
 
 \end{thebibliography}
 
