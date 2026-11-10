@@ -17,7 +17,7 @@
 | ** Slide 4 ** | ELIZA: Symbolic Pattern Matching (1966) | `11:00 – 14:00` | 3.0 min |
 | ** Slide 5 ** | The Rosenblatt Perceptron & Connectionism (1958) | `14:00 – 17:00` | 3.0 min |
 | ** Slide 6 ** | Garry Kasparov vs. IBM Deep Blue (1997) | `17:00 – 20:00` | 3.0 min |
-| ** Slide 7 ** | Statistical Machine Learning (1990s–2000s) | `20:00 – 23:00` | 3.0 min |
+| ** Slide 7 ** | Supervised Statistical Machine Learning (1990s–2000s) | `20:00 – 23:00` | 3.0 min |
 | ** Slide 8 ** | IBM Watson Wins *Jeopardy!* (2011) | `23:00 – 26:00` | 3.0 min |
 | ** Slide 9 ** | Gradient Descent & Backpropagation | `26:00 – 29:00` | 3.0 min |
 | ** Slide 10 ** | AlexNet (2012) & The Shift to Self-Supervised Learning | `29:00 – 32:30` | 3.5 min |
@@ -43,6 +43,9 @@
 ### Verbatim Delivery Script
 > "Good evening everyone, and thank you for having me at our local ACM chapter tonight, November 18, 2026. Over the next hour, we are going to trace a 75-year arc across computer science. Notice the deliberate rhetorical choice on our title slide: we have crossed out 'General' and replaced it with 'Probabilistic' Intelligence. In industry discussions today, there is endless speculation about Artificial General Intelligence. But as systems builders and computer scientists, our actual technical paradigm shift is far more concrete: moving from 70 years of deterministic rule execution to high-dimensional probabilistic representation. If you grew up writing C, Java, SQL, or Prolog, you operated in a deterministic universe: you write the rules, the compiler translates them, and the machine executes them faithfully. Today, we interface with systems containing hundreds of billions of floating-point weights where no human wrote the rules for syntax, reasoning, or code synthesis—instead, those capabilities emerged from self-supervised next-token prediction at scale. How did we get from Alan Turing's 1950 paper to autonomous agentic workflows? Let's dive in."
 
+### Transition Cue
+> "Before we examine the individual breakthroughs, let's zoom out on Slide 1 and look at the four macro-epochs that structure our 75-year roadmap tonight."
+
 ### Anticipated Slide Q&A
 - **Question 1:** *"Why did you cross out 'General' and replace it with 'Probabilistic' on the title slide? Are you rejecting the possibility of AGI?"*
 - **Answer:** Striking out 'General' is a deliberate epistemological distinction for this technical survey. The term 'Artificial General Intelligence' carries speculative anthropomorphic baggage that often obscures the concrete mathematical transformation underway. What has actually disrupted computer science is not a generalized sentient agent, but the shift from deterministic functions $y = f(x)$ to parameterized conditional probability distributions $y \sim P_\theta(y \mid x)$. By framing the shift as probabilistic rather than general, we ground our discussion in statistical learning, high-dimensional manifolds, self-attention, and neuro-symbolic execution rather than science fiction.
@@ -61,7 +64,7 @@
 - **Epoch 4 (2017–2026+):** The Transformer & Foundation Model Era. Self-attention unlocked massive parallel pretraining, leading to scaling laws, RLHF alignment, and multi-step agentic reasoning.
 
 ### Transition Cue
-> "Every paradigm shift starts with a foundational question. In 1950, Alan Turing asked the question that launched our field."
+> "Let's enter Epoch 1—Symbolic and Deterministic AI. Every paradigm shift starts with a foundational question, and in 1950, Alan Turing asked the question that launched our field."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Looking across the four epochs on your timeline, did deep learning and transformers completely displace symbolic AI, or are we witnessing a convergence back toward neuro-symbolic methods?"*
@@ -77,12 +80,13 @@
 - Walk through the diagram (`fig_turing_test.png`): Interrogator $C$ communicates via a text-only teleprinter through an opaque wall with $A$ (a machine) and $B$ (a human).
 - **Crucial insight for the LLM era:** Why did Turing choose a **text-only teleprinter**? Because it strips away physical appearance, voice synthesis, and motor robotics, isolating **natural language interaction** as the ultimate proxy for general intelligence. Seventy-two years later, ChatGPT conquered the public imagination through that exact same text-only teleprinter interface.
 
-### Audience Takeaway
-Turing didn't just propose a benchmark; he identified **natural language dialogue** as the universal substrate where all human knowledge, reasoning, and deception intersect.
+### Audience Takeaway & Transition Cue
+- **Takeaway:** Turing didn't just propose a benchmark; he identified **natural language dialogue** as the universal substrate where all human knowledge, reasoning, and deception intersect.
+- **Transition to Slide 3:** *"Turing gave us the operational target in 1950: pass the text-only teleprinter test. Six years later, a small group of mathematicians at Dartmouth College gave the field its name—and placed a decisive bet on how to build that machine using formal symbolic logic."*
 
 ### Anticipated Slide Q&A
 - **Question:** *"Turing formulated the Imitation Game using a text-only teleprinter. Given that modern LLMs pass conversational Turing Tests, does passing the test prove machine intelligence, or was the test fundamentally inadequate?"*
-- **Answer:** Turing's primary contribution in 1950 was an operational maneuver. He recognized that asking *``Can machines think?''* was trapped in unverifiable metaphysical debates about internal subjective consciousness (qualia). By restricting the interface to an opaque, text-only teleprinter, Turing established two core principles: (1) **Substrate Independence*, severing cognitive evaluation from physical embodiment; and (2) **Language as the Universal Cognitive Substrate*, identifying unrestricted natural dialogue as the canonical interface where all domains of human reasoning converge. However, because conversational fluency can deceive human psychology (the ELIZA effect), the modern community has moved beyond conversational imitation to formalized benchmarks (MMLU, SWE-bench, GSM8K, ARC-AGI) evaluating multi-step verifiable problem solving.
+- **Answer:** Turing's primary contribution in 1950 was an operational maneuver. He recognized that asking *"Can machines think?"* was trapped in unverifiable metaphysical debates about internal subjective consciousness (qualia). By restricting the interface to an opaque, text-only teleprinter, Turing established two core principles: (1) **Substrate Independence**, severing cognitive evaluation from physical embodiment; and (2) **Language as the Universal Cognitive Substrate**, identifying unrestricted natural dialogue as the canonical interface where all domains of human reasoning converge. However, because conversational fluency can deceive human psychology (the ELIZA effect), the modern community has moved beyond conversational imitation to formalized benchmarks (MMLU, SWE-bench, GSM8K, ARC-AGI) evaluating multi-step verifiable problem solving.
 
 ---
 
@@ -129,6 +133,9 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 >
 > Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to process sensory-motor perception unconsciously, but formal logic is a thin veneer invented yesterday. You cannot write down the if-else rules for recognizing a cat or understanding sarcasm. By 1973, the Lighthill Report in Britain and DARPA in the United States pulled funding, and AI froze for a decade. The dream wasn't dead, but hand-coding discrete rules had hit an evolutionary dead end."
 
+### Transition Cue
+> "Before we leave the 1960s symbolic era, what happened when researchers took Dartmouth's deterministic rule-manipulation paradigm and applied it directly to Alan Turing's 1950 conversational teleprinter test? In 1966 at MIT, Joseph Weizenbaum built ELIZA."
+
 ### Anticipated Slide Q&A
 - **Question:** *"The 1956 Dartmouth proposal asserted that 'every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?"*
 - **Answer:** The Dartmouth founders made a profound philosophical bet but a flawed epistemological assumption: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code. This ran directly into Moravec's Paradox and the Knowledge Acquisition Bottleneck: high-level deliberative tasks like chess require few symbolic rules, but low-level unconscious tasks like vision, speech, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into `if/else` branches. Deep learning did not disprove that intelligence can be simulated; it demonstrated that the simulation cannot be constructed by manual curation, but must be learned via continuous numerical optimization over high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
@@ -156,8 +163,11 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - Emphasize that ELIZA had **zero semantic memory, zero world model, and zero statistical weights**. It was pure deterministic string manipulation.
 - Yet Weizenbaum's own secretary asked him to leave the room so she could talk to ELIZA in private! This revealed the **ELIZA Effect**: our cognitive bias to attribute deep intentionality and empathy to any system that produces grammatically coherent natural language.
 
+### Transition Cue
+> "While symbolic logic and string-rewriting rules dominated MIT and CMU from 1956 to 1966, a rival paradigm inspired by biological neurons had emerged in parallel in 1958. Why didn't neural networks overtake symbolic AI right then? Let's look at Slide 5."
+
 ### Anticipated Slide Q&A
-- **Question:** *"How does the `ELIZA Effect' manifest in modern enterprise engineering with Large Language Models, and how can engineers guard against it?"*
+- **Question:** *"How does the 'ELIZA Effect' manifest in modern enterprise engineering with Large Language Models, and how can engineers guard against it?"*
 - **Answer:** The ELIZA effect—attributing human empathy, intentionality, and deep reasoning to syntactic pattern matching—is amplified orders of magnitude by LLMs because their output is grammatically flawless, semantically rich, and persuasive. Engineers frequently make the mistake of trusting an LLM's confident tone or self-explanations. Guarding against this requires treating the LLM as an untrusted probabilistic component: never trust its raw natural language output in production without automated syntactic validation (JSON Schema/pydantic), deterministic unit tests, compiler checks, or adversarial evaluation harnesses.
 
 ---
@@ -171,9 +181,12 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - Walk through the right inset of the diagram: In 1969, **Marvin Minsky and Seymour Papert** published *Perceptrons*. They proved mathematically that a single-layer perceptron can only draw a single linear hyperplane—meaning it cannot even compute the 2-bit **XOR (Exclusive OR)** function!
 - Because nobody yet knew how to train multi-layer networks reliably, connectionism was sidelined for nearly twenty years.
 
+### Transition Cue
+> "With neural networks sidelined by Minsky and Papert's 1969 XOR proof, deterministic symbolic search marched forward unchallenged in formal closed-world domains—reaching its ultimate hardware-accelerated triumph in May 1997 on Slide 6."
+
 ### Anticipated Slide Q&A
 - **Question:** *"Minsky and Papert proved that single-layer perceptrons could not solve XOR in 1969. Why did it take until 1986 with Rumelhart, Hinton, and Williams for multi-layer networks to gain traction?"*
-- **Answer:** Rosenblatt and his contemporaries already hypothesized that multi-layer perceptrons with intermediate layers could compute non-linear separations. The missing piece was not architectural representation, but an efficient credit-assignment algorithm. Early perceptrons utilized the discontinuous Heaviside step activation $\Theta(z)$, which has a derivative of zero almost everywhere, making gradient-based credit assignment through hidden layers impossible. The breakthrough required two developments: substituting smooth, differentiable activation functions (such as the sigmoid $\sigma(z) = 1/(1+e^{-z*)$) and applying the multivariable chain rule in reverse mode (backpropagation), enabling exact gradient computation across all layers in time proportional to the forward pass.
+- **Answer:** Rosenblatt and his contemporaries already hypothesized that multi-layer perceptrons with intermediate layers could compute non-linear separations. The missing piece was not architectural representation, but an efficient credit-assignment algorithm. Early perceptrons utilized the discontinuous Heaviside step activation $\Theta(z)$, which has a derivative of zero almost everywhere, making gradient-based credit assignment through hidden layers impossible. The breakthrough required two developments: substituting smooth, differentiable activation functions (such as the sigmoid $\sigma(z) = 1/(1+e^{-z})$) and applying the multivariable chain rule in reverse mode (backpropagation), enabling exact gradient computation across all layers in time proportional to the forward pass.
 
 ---
 
@@ -188,13 +201,16 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
   - Its evaluation function had ~8,000 hand-designed features tuned with grandmaster consultation.
 - **Why wasn't Deep Blue the path to General Intelligence?** Because chess is a **finite, discrete, perfect-information, closed-world game**. Deep Blue had zero neural networks, did not learn from self-play during the match, and could not generalize a single bit of its hardware to reading a paragraph of text or recognizing a face.
 
+### Transition Cue
+> "Deep Blue proved that deterministic search could conquer a closed $8\times 8$ board game, yet its 480 custom chess chips had zero capacity to learn from noisy real-world data. To handle the ambiguous open world, AI had to pivot into Epoch 2 on our outline: Supervised Statistical Machine Learning."
+
 ### Anticipated Slide Q&A
 - **Question:** *"How do Deep Blue's victory over Kasparov in 1997 and AlphaZero's mastery of chess in 2017 illustrate the fundamental divide between symbolic search and deep learning?"*
 - **Answer:** Deep Blue represented the pinnacle of hardware-accelerated symbolic minimax search: 480 custom VLSI chess chips evaluating 200 million positions per second, guided by 8,000 hand-crafted evaluation heuristics tuned with grandmasters. It had zero neural weights, learned nothing from playing, and possessed zero transferability outside 64-square chess. In contrast, AlphaZero used tabula rasa deep reinforcement learning: starting from only the rules of the game, it played millions of self-play games using Monte Carlo Tree Search guided by a deep convolutional ResNet that learned positional evaluation and move probabilities end-to-end, discovering positional pawn sacrifices and attacking motifs that human chess theory had missed for centuries.
 
 ---
 
-## Slide 7 — Statistical Machine Learning (1990s–2000s) (`20:00 – 23:00`)
+## Slide 7 — Supervised Statistical Machine Learning (1990s–2000s) (`20:00 – 23:00`)
 
 ### Key Talking Points
 - In the 1990s, AI researchers realized that hand-coding deterministic rules for noisy real-world data (spam filtering, optical character recognition, credit fraud, speech) was impossible.
@@ -202,6 +218,9 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
   - **Support Vector Machines (Cortes & Vapnik, 1995):** Projected data into high-dimensional space via the **Kernel Trick** $K(x, x') = \langle \phi(x), \phi(x') \rangle$ and found the maximum-margin separating hyperplane.
   - **Ensemble Methods:** Leo Breiman's **Random Forests (2001)** and **Gradient Boosted Decision Trees (Friedman, 2001)** mastered tabular data by balancing the **Bias-Variance Tradeoff**.
 - **Point out the pipeline bottleneck on the left of the diagram:** Every statistical ML model still required a human domain expert to hand-craft the feature extractor $\phi(x)$—SIFT or HOG descriptors for computer vision, MFCCs for audio, and TF-IDF or $n$-grams for text.
+
+### Transition Cue
+> "Notice the historical symmetry: just as Epoch 1 (Symbolic Search) culminated in IBM Deep Blue on the chessboard, Epoch 2 (Feature-Engineered Statistical ML) culminated in a second iconic IBM showdown on Slide 8—this time in open-domain natural language on the *Jeopardy!* stage."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Why did Support Vector Machines and ensemble methods dominate the 1990s and 2000s, and why did they hit an empirical performance ceiling that only deep learning could break?"*
@@ -216,8 +235,11 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - Why was *Jeopardy!* vastly harder than chess? Because clues rely on **puns, metaphors, irony, riddles, and open-domain natural language**.
 - **How did David Ferrucci's DeepQA architecture work?**
   - Watson was a massive hybrid ensemble running on **90 IBM Power 750 servers (2,880 POWER7 processor cores and 15 TB of RAM)**—storing 200 million pages of encyclopedias, dictionaries, and Wikipedia in memory without internet access.
-  - When a clue arrived, over **100 independentsymbolic and statistical modules** generated hundreds of candidate hypotheses in parallel, scored them across 500+ evidence dimensions (taxonomic match, temporal alignment, passage Term-Frequency), and fed those scores into a trained **regularized Logistic Regression meta-classifier**.
+  - When a clue arrived, over **100 independent symbolic and statistical modules** generated hundreds of candidate hypotheses in parallel, scored them across 500+ evidence dimensions (taxonomic match, temporal alignment, passage Term-Frequency), and fed those scores into a trained **regularized Logistic Regression meta-classifier**.
 - **Historical significance:** Watson was the crowning monument of **feature-engineered statistical NLP**. Just 18 months after Watson's victory, deep neural networks rendered its entire hand-engineered pipeline obsolete.
+
+### Transition Cue
+> "How did computer science break through both Minsky and Papert's 1969 XOR impasse and IBM Watson's 2011 manual feature-engineering bottleneck? That brings us to Epoch 3 on our outline: Deep Representation Learning. On Slide 9, let's inspect the mathematical engine that made end-to-end learning possible."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Watson's DeepQA defeated the greatest Jeopardy! champions in 2011. Why couldn't that architecture evolve into a general conversational assistant like ChatGPT?"*
@@ -232,6 +254,9 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - Walk through `fig_backprop_gd.png`:
   - **Left Panel — Stochastic Gradient Descent (SGD):** Instead of a discontinuous step function, we define a smooth loss landscape $\mathcal{L}(\theta)$ (e.g., cross-entropy) and iteratively step downhill opposite the gradient: $\theta_{t+1} = \theta_t - \eta \nabla_\theta \mathcal{L}(\theta_t)$.
   - **Right Panel — Backpropagation (Rumelhart, Hinton, & Williams, 1986):** By applying the multivariable calculus **Chain Rule** in reverse from the output loss back through every hidden layer, we compute exact credit assignment $\frac{\partial \mathcal{L}}{\partial W^{(l)}}$ for millions—or trillions—of weights in a single backward pass whose cost is proportional to the forward pass.
+
+### Transition Cue
+> "If backpropagation was derived in 1986, why did it wait 26 years to overtake statistical machine learning? Because backprop needed two catalysts: massive data and massively parallel GPU hardware. On Slide 10, those catalysts collided in September 2012."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Since backpropagation and gradient descent were mathematically established in the 1980s, why did it take until the 2010s to successfully train deep networks?"*

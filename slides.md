@@ -116,7 +116,7 @@ Trans: (WHAT MAKES YOU THINK I 3 YOU?)
 
 ---
 
-# 7. Statistical Machine Learning (1990s–2000s)
+# 7. Supervised Statistical Machine Learning (1990s–2000s)
 
 ![w:960](assets/fig_statistical_ml.png)
 
@@ -221,6 +221,6 @@ Trans: (WHAT MAKES YOU THINK I 3 YOU?)
 
 ![w:970](assets/fig_determinism_shift.png)
 
-- **Then (1950s–1980s):** $y = f(x)$ — Deterministic, verifiable, but brittle in the open world
-- **Now (2020s+):** $y \sim P_\theta(y \mid x)$ — Non-deterministic, adaptive, general-purpose intelligence
+- **Then (1950s–1980s):** $y = f(x)$ — Deterministic, verifiable, but brittle outside closed worlds
+- **Now (2020s+):** $y \sim P_\theta(y \mid x)$ — Open-world probabilistic synthesis paired with stochastic variance
 - **The Future Ahead:** Neuro-symbolic verification harnesses wrapping stochastic foundation models

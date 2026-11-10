@@ -94,7 +94,7 @@
 \textbf{Slide 4} & ELIZA: Symbolic Pattern Matching (1966) & \texttt{11:00 -- 14:00} & 3.0 min \\
 \textbf{Slide 5} & The Rosenblatt Perceptron \& Connectionism (1958) & \texttt{14:00 -- 17:00} & 3.0 min \\
 \textbf{Slide 6} & Garry Kasparov vs. IBM Deep Blue (1997) & \texttt{17:00 -- 20:00} & 3.0 min \\
-\textbf{Slide 7} & Statistical Machine Learning (1990s--2000s) & \texttt{20:00 -- 23:00} & 3.0 min \\
+\textbf{Slide 7} & Supervised Statistical Machine Learning (1990s--2000s) & \texttt{20:00 -- 23:00} & 3.0 min \\
 \textbf{Slide 8} & IBM Watson Wins \textit{Jeopardy!} (2011) & \texttt{23:00 -- 26:00} & 3.0 min \\
 \textbf{Slide 9} & Gradient Descent \& Backpropagation & \texttt{26:00 -- 29:00} & 3.0 min \\
 \textbf{Slide 10} & AlexNet (2012) \& Shift to Self-Supervised Learning & \texttt{29:00 -- 32:30} & 3.5 min \\
@@ -130,6 +130,11 @@
 ``Good evening everyone, and thank you for having me at our local ACM chapter tonight, November 18, 2026. Over the next hour, we are going to trace a 75-year arc across computer science. Notice the deliberate rhetorical choice on our title slide: we have crossed out `General' and replaced it with `Probabilistic' Intelligence. In industry discussions today, there is endless speculation about Artificial General Intelligence. But as systems builders and computer scientists, our actual technical paradigm shift is far more concrete: moving from 70 years of deterministic rule execution to high-dimensional probabilistic representation. If you grew up writing C, Java, SQL, or Prolog, you operated in a deterministic universe: you write the rules, the compiler translates them, and the machine executes them faithfully. Today, we interface with systems containing hundreds of billions of floating-point weights where no human wrote the rules for syntax, reasoning, or code synthesis---instead, those capabilities emerged from self-supervised next-token prediction at scale. How did we get from Alan Turing's 1950 paper to autonomous agentic workflows? Let's dive in.''
 \end{scriptbox}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Before we examine the individual breakthroughs, let's zoom out on Slide 1 and look at the four macro-epochs that structure our 75-year roadmap tonight.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -153,7 +158,7 @@
 
 \subsubsection*{Transition Cue}
 \begin{scriptbox}
-``Every paradigm shift starts with a foundational question. In 1950, Alan Turing asked the question that launched our field.''
+``Let's enter Epoch 1---Symbolic and Deterministic AI. Every paradigm shift starts with a foundational question, and in 1950, Alan Turing asked the question that launched our field.''
 \end{scriptbox}
 
 %----------------------------------------------------------------------------------------
@@ -174,9 +179,10 @@
   \item \textbf{Crucial insight for the LLM era:} Why did Turing choose a \textbf{text-only teleprinter}? Because it strips away physical appearance, voice synthesis, and motor robotics, isolating \textbf{natural language interaction} as the ultimate proxy for general intelligence. Seventy-two years later, ChatGPT conquered the public imagination through that exact same text-only teleprinter interface.
 \end{itemize}
 
-\subsubsection*{Audience Takeaway}
+\subsubsection*{Audience Takeaway \& Transition Cue}
 \begin{scriptbox}
-Turing didn't just propose a benchmark; he identified \textbf{natural language dialogue} as the universal substrate where all human knowledge, reasoning, and deception intersect.
+\textbf{Takeaway:} Turing didn't just propose a benchmark; he identified \textbf{natural language dialogue} as the universal substrate where all human knowledge, reasoning, and deception intersect.\\[0.1cm]
+\textbf{Transition to Slide 3:} ``Turing gave us the operational target in 1950: pass the text-only teleprinter test. Six years later, a small group of mathematicians at Dartmouth College gave the field its name---and placed a decisive bet on how to build that machine using formal symbolic logic.''
 \end{scriptbox}
 
 %----------------------------------------------------------------------------------------
@@ -248,6 +254,11 @@ So why did this brilliant vision crash into the red box on your slide---the Firs
 Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to process sensory-motor perception unconsciously, but formal logic is a thin veneer invented yesterday. You cannot write down the if-else rules for recognizing a cat or understanding sarcasm. By 1973, the Lighthill Report in Britain and DARPA in the United States pulled funding, and AI froze for a decade. The dream wasn't dead, but hand-coding discrete rules had hit an evolutionary dead end.''
 \end{scriptbox}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Before we leave the 1960s symbolic era, what happened when researchers took Dartmouth's deterministic rule-manipulation paradigm and applied it directly to Alan Turing's 1950 conversational teleprinter test? In 1966 at MIT, Joseph Weizenbaum built ELIZA.''
+\end{scriptbox}
+
 \subsubsection*{Anticipated Slide Q\&A}
 \begin{qabox}
   \textbf{Question:}\ \textit{The 1956 Dartmouth proposal asserted that `every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?}\\[0.15cm]
@@ -285,6 +296,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item Yet Weizenbaum's own secretary asked him to leave the room so she could talk to ELIZA in private! This revealed the \textbf{ELIZA Effect}: our cognitive bias to attribute deep intentionality and empathy to any system that produces grammatically coherent natural language.
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``While symbolic logic and string-rewriting rules dominated MIT and CMU from 1956 to 1966, a rival paradigm inspired by biological neurons had emerged in parallel in 1958. Why didn't neural networks overtake symbolic AI right then? Let's look at Slide 5.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -303,6 +319,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item Walk through the right inset of the diagram: In 1969, \textbf{Marvin Minsky and Seymour Papert} published \textit{Perceptrons}. They proved mathematically that a single-layer perceptron can only draw a single linear hyperplane---meaning it cannot even compute the 2-bit \textbf{XOR (Exclusive OR)} function!
   \item Because nobody yet knew how to train multi-layer networks reliably, connectionism was sidelined for nearly twenty years.
 \end{itemize}
+
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``With neural networks sidelined by Minsky and Papert's 1969 XOR proof, deterministic symbolic search marched forward unchallenged in formal closed-world domains---reaching its ultimate hardware-accelerated triumph in May 1997 on Slide 6.''
+\end{scriptbox}
 
 %----------------------------------------------------------------------------------------
 
@@ -327,6 +348,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item \textbf{Why wasn't Deep Blue the path to General Intelligence?} Because chess is a \textbf{finite, discrete, perfect-information, closed-world game}. Deep Blue had zero neural networks, did not learn from self-play during the match, and could not generalize a single bit of its hardware to reading a paragraph of text or recognizing a face.
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Deep Blue proved that deterministic search could conquer a closed $8\times 8$ board game, yet its 480 custom chess chips had zero capacity to learn from noisy real-world data. To handle the ambiguous open world, AI had to pivot into Epoch 2 on our outline: Supervised Statistical Machine Learning.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -335,7 +361,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \textbf{Answer:}\ Deep Blue represented the pinnacle of hardware-accelerated symbolic minimax search: 480 custom VLSI chess chips evaluating 200 million positions per second, guided by 8,000 hand-crafted evaluation heuristics tuned with grandmasters. It had zero neural weights, learned nothing from playing, and possessed zero transferability outside 64-square chess. In contrast, AlphaZero used tabula rasa deep reinforcement learning: starting from only the rules of the game, it played millions of self-play games using Monte Carlo Tree Search guided by a deep convolutional ResNet that learned positional evaluation and move probabilities end-to-end, discovering positional pawn sacrifices and attacking motifs that human chess theory had missed for centuries.
 \end{qabox}
 
-\subsection*{Slide 7 --- Statistical Machine Learning (1990s--2000s) \hfill \normalfont\small\texttt{20:00 -- 23:00}}
+\subsection*{Slide 7 --- Supervised Statistical Machine Learning (1990s--2000s) \hfill \normalfont\small\texttt{20:00 -- 23:00}}
 
 \subsubsection*{Key Talking Points}
 \begin{itemize}
@@ -347,6 +373,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
     \end{itemize}
   \item \textbf{Point out the pipeline bottleneck on the left of the diagram:} Every statistical ML model still required a human domain expert to hand-craft the feature extractor $\phi(x)$---SIFT or HOG descriptors for computer vision, MFCCs for audio, and TF-IDF or $n$-grams for text.
 \end{itemize}
+
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Notice the historical symmetry: just as Epoch 1 (Symbolic Search) culminated in IBM Deep Blue on the chessboard, Epoch 2 (Feature-Engineered Statistical ML) culminated in a second iconic IBM showdown on Slide 8---this time in open-domain natural language on the Jeopardy! stage.''
+\end{scriptbox}
 
 %----------------------------------------------------------------------------------------
 
@@ -370,6 +401,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item \textbf{Historical significance:} Watson was the crowning monument of \textbf{feature-engineered statistical NLP}. Just 18 months after Watson's victory, deep neural networks rendered its entire hand-engineered pipeline obsolete.
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``How did computer science break through both Minsky and Papert's 1969 XOR impasse and IBM Watson's 2011 manual feature-engineering bottleneck? That brings us to Epoch 3 on our outline: Deep Representation Learning. On Slide 9, let's inspect the mathematical engine that made end-to-end learning possible.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -389,6 +425,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
       \item \textbf{Right Panel --- Backpropagation (Rumelhart, Hinton, \& Williams, 1986):} By applying the multivariable calculus \textbf{Chain Rule} in reverse from the output loss back through every hidden layer, we compute exact credit assignment $\frac{\partial \mathcal{L}}{\partial W^{(l)}}$ for millions---or trillions---of weights in a single backward pass whose cost is proportional to the forward pass.
     \end{itemize}
 \end{itemize}
+
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``If backpropagation was derived in 1986, why did it wait 26 years to overtake statistical machine learning? Because backprop needed two catalysts: massive data and massively parallel GPU hardware. On Slide 10, those catalysts collided in September 2012.''
+\end{scriptbox}
 
 %----------------------------------------------------------------------------------------
 
@@ -418,6 +459,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
     \end{itemize}
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Before we see how self-supervision scaled to trillions of web tokens, let's look on Slide 11 at the three specialized neural architectures that powered the 2010s deep learning wave---and identify why sequential language models hit a severe bottleneck on GPUs.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -438,6 +484,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
     \end{enumerate}
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Having seen the core 2010s architectures---and specifically that $O(T)$ sequential bottleneck in RNNs and LSTMs---let's zoom directly into Natural Language Processing on Slide 12: how did we turn discrete words into continuous vector math?''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -456,6 +507,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item Walk through the right panel: In 2014, \textbf{Sutskever, Vinyals, and Le} introduced \textbf{Sequence-to-Sequence (Seq2Seq)} translation using an Encoder LSTM and a Decoder LSTM.
   \item \textbf{The Information Bottleneck:} Compressing a 100-word sentence into a single fixed-dimensional vector $c$ caused accuracy to collapse on long sequences---motivating \textbf{Bahdanau Attention (2015)} and setting the stage for 2017.
 \end{itemize}
+
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Seq2Seq LSTMs had two fatal flaws: cramming whole sentences into a single vector $c$, and processing words one-by-one in $O(T)$ serial steps that starved parallel GPUs. In June 2017, eight researchers asked: what if we throw away recurrence entirely? Welcome to Epoch 4 on Slide 13.''
+\end{scriptbox}
 
 %----------------------------------------------------------------------------------------
 
@@ -483,6 +539,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
     \end{enumerate}
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Once the Transformer replaced serial recurrence with $O(1)$ parallel matrix multiplications on GPU Tensor Cores, what happened when OpenAI and DeepMind scaled self-supervised Transformers across seven orders of magnitude of compute? Let's turn to Slide 14.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -503,6 +564,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
     \end{itemize}
   \item Emphasize P.W. Anderson's famous physics maxim: \textit{``More is different.''} Quantitative scaling of next-token prediction produced qualitative cognitive phase transitions.
 \end{itemize}
+
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``GPT-3 proved in 2020 that scaling unlocks emergent reasoning and in-context learning. Yet if GPT-3 arrived in May 2020, why didn't the general public experience the AI revolution until November 2022? Slide 15 shows the missing piece: Alignment via RLHF.''
+\end{scriptbox}
 
 %----------------------------------------------------------------------------------------
 
@@ -528,6 +594,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item \textbf{Result:} RLHF unlocked the latent knowledge of the base Transformer behind an intuitive conversational interface---reaching 100 million users in 60 days.
 \end{itemize}
 
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``RLHF turned raw pretrained Transformers into helpful chatbots. But a single-turn chatbot is still trapped in an open-loop pass---it cannot run code, inspect compiler errors, or verify its answers. From 2023 to 2026, the frontier moved to Slide 16: Autonomous Agentic Workflows.''
+\end{scriptbox}
+
 %----------------------------------------------------------------------------------------
 
 \subsubsection*{Anticipated Slide Q\&A}
@@ -549,6 +620,11 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
       \item Inference-time compute scaling (``System 2'' deliberative reasoning) allows agents to trade wall-clock time and token budget for dramatically higher reliability on complex software engineering and scientific research tasks.
     \end{itemize}
 \end{itemize}
+
+\subsubsection*{Transition Cue}
+\begin{scriptbox}
+``Notice what an agentic workflow really is: a probabilistic neural network proposing actions inside a deterministic runtime environment of compilers, databases, and test suites. That brings our 75-year journey full circle to our Epilogue on Slide 17.''
+\end{scriptbox}
 
 %----------------------------------------------------------------------------------------
 

@@ -82,8 +82,11 @@ As illustrated in Figure~\ref{fig:timeline}, the trajectory of artificial intell
   \item \textbf{Self-Supervised Transformers, Scaling, and Agentic Systems (2017--2026+):} Self-attention removes sequential bottlenecks, enabling pretraining over trillions of internet tokens, emergent in-context reasoning (GPT-3+), alignment via \textsc{rlhf} (ChatGPT), and autonomous tool-using agents.
 \end{enumerate}
 
+The remainder of this monograph follows the exact structural progression of the seventeen presentation slides across these four macro-epochs---beginning in Section~\ref{sec:epoch1} with the foundational 1950--1969 clash between deterministic symbolic logic and early neural connectionism.
+
 %========================================================================================
 \section{The Foundations of Symbolic \& Connectionist AI (1950--1969)}
+\label{sec:epoch1}
 %========================================================================================
 
 \subsection{Alan Turing and the Imitation Game (1950)}
@@ -112,6 +115,8 @@ Three insights in Turing's 1950 paper proved remarkably prophetic for the Large 
   \item \textbf{The Learning Machine Conjecture:} In Section~7 of his paper, Turing explicitly anticipated modern machine learning, estimating that instead of hand-coding an adult mind from scratch, it would be far more practical to program a ``child machine'' equipped with rewards and punishments and subject it to an educational training process.
   \item \textbf{Universality of Digital Computers:} Building on his 1936 Universal Turing Machine~\cite{turing1936computable}, Turing argued that any discrete-state cognitive process can in principle be simulated by a programmable digital computer given sufficient memory capacity and speed.
 \end{itemize}
+
+Turing's 1950 paper established the operational target for machine intelligence, leaving open the architectural question of \textit{how} to construct such a thinking machine. Six years later, a small gathering of mathematicians and engineers at Dartmouth College answered Turing's challenge by placing a decisive bet on formal symbolic logic.
 
 \subsection{The 1956 Dartmouth Workshop: The Dawn of Symbolic AI}
 
@@ -222,6 +227,8 @@ Looking back from the foundation model era, the 1956 Dartmouth Workshop made a p
 
 Their fatal error was assuming that these high-level capabilities could be hand-coded from the top down as discrete symbolic rules. The Large Language Model revolution inverted Dartmouth's blueprint: rather than hardcoding symbols, modern systems train continuous, differentiable neural networks on trillions of tokens through self-supervised next-token prediction. From these high-dimensional statistical representations ($\theta \in \mathbb{R}^d$), discrete symbolic reasoning, syntactic grammar, and multi-step logic emerge from the bottom up.
 
+Before leaving the classical symbolic era, however, we must examine what happened when 1960s researchers applied Dartmouth's deterministic rule-manipulation paradigm directly to Alan Turing's 1950 natural language teleprinter interface.
+
 \subsection{ELIZA: Deterministic Symbolic Pattern Matching (1966)}
 
 Between 1964 and 1966 at the MIT Artificial Intelligence Laboratory, Joseph Weizenbaum developed \textbf{\textsc{eliza}}, an early natural language processing program written in the MAD-SLIP list-processing language~\cite{weizenbaum1966eliza}. Its most famous script, \texttt{DOCTOR}, simulated a Rogerian (person-centered) psychotherapist.
@@ -248,6 +255,8 @@ Architecturally, \textsc{eliza} operated as a purely deterministic string-rewrit
 \end{enumerate}
 
 Despite knowing that \textsc{eliza} was a 200-line deterministic script, users rapidly confided intimate personal struggles to the terminal. Weizenbaum coined the term \textbf{the ELIZA Effect} to describe the powerful human propensity to read deep semantic comprehension, empathy, and intentionality into computer outputs that conform to conversational social cues~\cite{weizenbaum1976computer}.
+
+While symbolic logic and deterministic string rewriting dominated MIT, Carnegie Mellon, and Stanford throughout the 1960s, a rival paradigm inspired by biological neurons had emerged in parallel---raising the question of why neural networks did not overtake symbolic AI during this founding epoch.
 
 \subsection{Frank Rosenblatt's Perceptron (1958) and the XOR Impasse}
 
@@ -277,7 +286,7 @@ However, in 1969, Marvin Minsky and Seymour Papert published their influential b
 \[
   \mathrm{XOR}(0,0)=0, \quad \mathrm{XOR}(1,1)=0, \quad \mathrm{XOR}(0,1)=1, \quad \mathrm{XOR}(1,0)=1.
 \]
-To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \le 0$ and $w_1 + w_2 + b \le 0$, whereas $\hat{y}(1,0)=1$ and $\hat{y}(0,1)=1$ require $w_1 + b > 0$ and $w_2 + b > 0$. Summing the latter two inequalities yields $w_1 + w_2 + 2b > 0$, which directly contradicts $w_1 + w_2 + b \le 0$ when $b \le 0$. Because an effective algorithm for training multi-layer networks was not yet widely known, Minsky and Papert's critique dried up neural network funding for over a decade.
+To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \le 0$ and $w_1 + w_2 + b \le 0$, whereas $\hat{y}(1,0)=1$ and $\hat{y}(0,1)=1$ require $w_1 + b > 0$ and $w_2 + b > 0$. Summing the latter two inequalities yields $w_1 + w_2 + 2b > 0$, which directly contradicts $w_1 + w_2 + b \le 0$ when $b \le 0$. Because an effective algorithm for training multi-layer networks was not yet widely known, Minsky and Papert's critique dried up neural network funding for over a decade---leaving deterministic symbolic search unchallenged as the reigning orthodoxy of artificial intelligence.
 
 %========================================================================================
 \section{Triumphs of Search and Statistical Machine Learning (1990--2011)}
@@ -285,7 +294,7 @@ To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \
 
 \subsection{Garry Kasparov vs.\ IBM Deep Blue (1997)}
 
-For four decades after Turing and Shannon first formulated computer chess algorithms, chess was hailed as the ``drosophila of artificial intelligence.'' On May 11, 1997, in a six-game regulation rematch in New York City, IBM's \textbf{Deep Blue} defeated reigning World Chess Champion \textbf{Garry Kasparov} by a score of $3.5$--$2.5$~\cite{campbell2002deep}.
+With connectionism sidelined by the 1969 XOR impasse, deterministic symbolic AI and hardware-accelerated tree search continued to advance across formal, closed-world domains. For four decades after Turing and Shannon first formulated computer chess algorithms, chess was hailed as the ``drosophila of artificial intelligence.'' On May 11, 1997, in a six-game regulation rematch in New York City, IBM's \textbf{Deep Blue} defeated reigning World Chess Champion \textbf{Garry Kasparov} by a score of $3.5$--$2.5$~\cite{campbell2002deep}.
 
 \begin{figure}[htbp]
   \centering
@@ -308,7 +317,7 @@ Deep Blue (developed by Feng-hsiung Hsu, Murray Campbell, and Joseph Hoane at IB
   \item \textbf{Hand-Crafted Evaluation Function:} The static evaluation function $\mathrm{Eval}(s) = \sum_{k=1}^{K} w_k f_k(s)$ comprised roughly 8,000 positional features (king safety, pawn structure, rook on open files, bishop pair mobility) whose weights were meticulously hand-tuned with the help of Grandmaster Joel Benjamin.
 \end{itemize}
 
-Deep Blue's victory demonstrated that brute-force silicon search combined with domain-engineered heuristics could surpass human intuition in a \textbf{closed-world, discrete, finite, perfect-information game}. Yet Deep Blue possessed zero capacity for statistical learning or cross-domain generalization: its 480 chess chips could not recognize spoken words, translate sentences, or adapt to a board of size $9 \times 9$.
+Deep Blue's victory demonstrated that brute-force silicon search combined with domain-engineered heuristics could surpass human intuition in a \textbf{closed-world, discrete, finite, perfect-information game}. Yet Deep Blue possessed zero capacity for statistical learning or cross-domain generalization: its 480 chess chips could not recognize spoken words, translate sentences, or adapt to a board of size $9 \times 9$. To handle the noisy, ambiguous open world, artificial intelligence had to pivot from deterministic tree search to statistical inference.
 
 \subsection{Supervised Statistical Machine Learning (1990s--2000s)}
 
@@ -336,7 +345,7 @@ where $\mathcal{L}$ measures prediction error on the training set and $\lambda \
   \item \textbf{Gradient Boosted Decision Trees (Friedman, 2001)~\cite{friedman2001greedy}:} Sequentially fits shallow regression trees to the negative functional gradient of the loss, remaining the gold standard for structured tabular data.
 \end{enumerate}
 
-Crucially, however, all 1990s--2000s statistical classifiers shared a critical limitation: \textbf{they could not learn representations from raw sensory inputs}. For computer vision, human researchers had to hand-design \textbf{SIFT} (Scale-Invariant Feature Transform) or \textbf{HOG} (Histograms of Oriented Gradients) edge descriptors; for speech, \textbf{MFCC} cepstral coefficients; and for text, bag-of-words \textbf{TF-IDF} matrices.
+Crucially, however, all 1990s--2000s statistical classifiers shared a critical limitation: \textbf{they could not learn representations from raw sensory inputs}. For computer vision, human researchers had to hand-design \textbf{SIFT} (Scale-Invariant Feature Transform) or \textbf{HOG} (Histograms of Oriented Gradients) edge descriptors; for speech, \textbf{MFCC} cepstral coefficients; and for text, bag-of-words \textbf{TF-IDF} matrices. Just as deterministic search reached its zenith with IBM Deep Blue on the chessboard, this feature-engineered statistical paradigm culminated in a second historic televised showdown in 2011.
 
 \subsection{IBM Watson and \textit{Jeopardy!} (2011)}
 
@@ -392,6 +401,7 @@ Once exact gradients are computed in $O(\text{forward pass})$ time, \textbf{Stoc
 \begin{equation}
   \theta_{t+1} = \theta_t - \eta \cdot \frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} \nabla_\theta \mathcal{L}(f_\theta(x_i), y_i).
 \end{equation}
+With the mathematical engine of backpropagation established in 1986, the remaining question was why deep networks required another twenty-six years to overtake feature-engineered statistical models.
 
 \subsection{AlexNet (2012) and How Unsupervised/Self-Supervised Learning Overtook Supervised Learning}
 
@@ -424,6 +434,8 @@ The paradigm shift that unlocked modern Foundation Models was the transition fro
   \item \textbf{Rich Generative World Models:} As Ilya Sutskever observed, accurately predicting the next word in a complex mystery novel or software repository requires the neural network to implicitly compress syntax, semantics, causal world knowledge, and reasoning into its hidden weights---allowing a single pretrained foundation model to overtake bespoke supervised models across hundreds of downstream tasks via zero-shot or few-shot prompting.
 \end{itemize}
 
+Before examining how the 2017 Transformer unlocked planetary-scale self-supervision, we first survey the three specialized neural architectures that powered the 2010s deep learning wave---and identify why recurrent sequence models became a hardware bottleneck on GPUs.
+
 \subsection{Core Deep Learning Architectures: CNNs, RNNs, and GANs}
 
 During the 2010s, three foundational neural architectures specialized in spatial, sequential, and generative domains (Figure~\ref{fig:cnnrnngan}):
@@ -452,6 +464,8 @@ During the 2010s, three foundational neural architectures specialized in spatial
   \end{equation}
   At the global Nash equilibrium ($p_g = p_{\text{data}}$), the discriminator outputs $D^*(x) = \frac{1}{2}$ everywhere, minimizing the Jensen-Shannon divergence between real and synthetic distributions.
 \end{enumerate}
+
+Applying these deep recurrent architectures to human language required solving two domain-specific challenges: mapping discrete vocabulary tokens into continuous geometric spaces and translating variable-length sequences without losing long-range context.
 
 \subsection{Turning Language into Math: Word Vectors and Seq2Seq (2013--2014)}
 
@@ -605,8 +619,10 @@ From 2023 through 2026, the frontier of AI shifted decisively from \textbf{chatb
   \item \textbf{Standardized Tool Ecosystems \& Multi-Agent Orchestration:} Through structured function calling and standardized protocols such as the \textbf{Model Context Protocol (MCP)}, contemporary agents read and edit multi-file codebases, run bash sandboxes and compiler suites, query live SQL databases, orchestrate sub-agents, and self-correct upon observing unit test failures.
 \end{itemize}
 
+By coupling stochastic neural reasoning with deterministic external execution environments (compilers, interpreters, and formal verifiers), autonomous agents bring our seventy-five-year survey full circle---motivating a concluding synthesis of the shift from determinism to probabilistic intelligence.
+
 %========================================================================================
-\section{Conclusion: From Deterministic AI to Non-Deterministic LLMs and the Future Ahead}
+\section{Conclusion: From Determinism to Probabilistic Intelligence and the Future Ahead}
 %========================================================================================
 
 Standing in November 2026, we can view the 75-year trajectory from Alan Turing's 1950 paper to modern autonomous agents as a profound epistemological transformation in computer science (Figure~\ref{fig:determinism}).
