@@ -11,8 +11,9 @@
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\usepackage{caption}
+\usepackage[font={footnotesize,color=slate},labelfont={bf,color=acmblue},margin=0.5cm,skip=8pt]{caption}
 \usepackage{subcaption}
+\usepackage{float}
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
@@ -37,6 +38,8 @@
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{14.5pt}
 \setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{14pt plus 4pt minus 4pt}
+\setlength{\textfloatsep}{16pt plus 4pt minus 4pt}
 
 \titleformat{\section}{\Large\bfseries\color{acmblue}\raggedright}{\thesection}{1em}{}
 \titleformat{\subsection}{\large\bfseries\color{accentblue}\raggedright}{\thesubsection}{0.8em}{}
@@ -70,7 +73,7 @@ The path to modern artificial intelligence is defined by a fundamental shift fro
 
 For the first four decades of modern computing, software engineering and artificial intelligence shared a foundational axiom: \textbf{determinism}. Under the classical paradigm, a human domain expert analyzed a problem space, extracted its governing invariants, and encoded those invariants into explicit symbolic rules, logical predicates, or procedural branches. Given an input state $x$, the program executed a deterministic transition function $y = f(x)$ whose intermediate steps were inspectable, repeatable, and formally verifiable.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_paradigm_timeline.png}
   \caption{The four macro-epochs of Artificial Intelligence from the 1950s to 2026+: Symbolic Logic, Statistical Machine Learning, Deep Representation Learning, and Foundation Models / Agentic Workflows.}
@@ -96,7 +99,7 @@ The remainder of this monograph follows the exact structural progression of the 
 
 In October 1950, Alan M.\ Turing published his seminal paper \textit{``Computing Machinery and Intelligence''} in the philosophical journal \textit{Mind}~\cite{turing1950computing}. Turing opened with the famous declaration: \textit{``I propose to consider the question, `Can machines think?'\,''} Recognizing that everyday definitions of ``machine'' and ``think'' invited circular metaphysical debate, Turing replaced the question with an operational behavioral criterion he called the \textbf{Imitation Game}---now universally known as the \textbf{Turing Test}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{minipage}[c]{0.60\textwidth}
     \centering
@@ -134,7 +137,7 @@ At the same time, Turing's behavioral teleprinter benchmark proved vulnerable to
 
 In the summer of 1956, twenty-eight-year-old mathematician John McCarthy (then an Assistant Professor of Mathematics at Dartmouth College), Marvin Minsky (Harvard Junior Fellow in mathematics and neurology), Claude Shannon (Bell Telephone Laboratories, the father of information theory), and Nathaniel Rochester (manager of information research at IBM, lead architect of the IBM 701) organized an eight-week research project in Hanover, New Hampshire~\cite{mccarthy1955proposal}. Supported by a \$7,500 grant from the Rockefeller Foundation, the gathering brought together roughly twenty mathematicians, engineers, and cognitive psychologists for what is celebrated as the foundational charter of artificial intelligence as an autonomous academic discipline.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{minipage}[c]{0.62\textwidth}
     \centering
@@ -217,33 +220,33 @@ Encouraged by LT's success, Newell, Shaw, and Simon developed the \textbf{Genera
   \end{itemize}
 \end{enumerate}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[
     >=Stealth,
-    scale=0.88,
+    scale=0.84,
     transform shape,
-    proc/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!6, thick, minimum width=5.5cm, minimum height=0.66cm, align=center, font=\scriptsize\bfseries\sffamily},
-    sideproc/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!4, dashed, thick, minimum width=3.5cm, minimum height=0.72cm, align=center, font=\scriptsize\bfseries\sffamily},
-    term/.style={rectangle, rounded corners=4pt, draw=green!55!black, fill=green!8, thick, minimum width=3.5cm, minimum height=0.66cm, align=center, font=\scriptsize\bfseries\sffamily},
+    proc/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!6, thick, minimum width=5.4cm, minimum height=0.66cm, align=center, font=\scriptsize\bfseries\sffamily},
+    sideproc/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!4, dashed, thick, minimum width=3.5cm, minimum height=0.70cm, align=center, font=\scriptsize\bfseries\sffamily},
+    term/.style={rectangle, rounded corners=4pt, draw=green!55!black, fill=green!8, thick, minimum width=3.4cm, minimum height=0.66cm, align=center, font=\scriptsize\bfseries\sffamily},
     failbox/.style={rectangle, rounded corners=4pt, draw=red!70!black, fill=red!8, thick, minimum width=2.8cm, minimum height=0.66cm, align=center, font=\scriptsize\bfseries\sffamily},
-    dec/.style={diamond, aspect=2.6, draw=slate, fill=gray!8, thick, inner sep=1.2pt, align=center, font=\scriptsize\bfseries\sffamily},
+    dec/.style={diamond, aspect=2.5, draw=slate, fill=gray!8, thick, inner sep=1.2pt, align=center, font=\scriptsize\bfseries\sffamily},
     lbl/.style={font=\scriptsize\bfseries\sffamily, text=slate}
   ]
-    % Main vertical spine
+    % Main vertical spine (relative vertical spacing prevents diamond-arrow overlap)
     \node[proc] (start) at (0, 0) {Compare Current Object vs.\ Goal\\(\textit{Transform} Goal)};
-    \node[dec] (d1) at (0, -1.35) {Differences\\remain?};
-    \node[proc] (pick) at (0, -2.75) {Select Hardest Difference\\(Domain Priority Order)};
-    \node[proc] (lookup) at (0, -3.95) {Look Up Candidate Operator in\\Table of Connections (\textit{Reduce} Goal)};
-    \node[dec] (d2) at (0, -5.20) {Untried operator\\available?};
-    \node[dec] (d3) at (0, -7.05) {Preconditions met?\\(\textit{Apply} Goal)};
-    \node[proc, minimum width=4.5cm] (exec) at (0, -8.70) {Execute Operator\\(Yields Updated Object)};
+    \node[dec, below=0.45cm of start] (d1) {Differences\\remain?};
+    \node[proc, below=0.50cm of d1] (pick) {Select Hardest Difference\\(Domain Priority Order)};
+    \node[proc, below=0.45cm of pick] (lookup) {Look Up Candidate Operator in\\Table of Connections (\textit{Reduce} Goal)};
+    \node[dec, below=0.50cm of lookup] (d2) {Untried operator\\available?};
+    \node[dec, below=0.55cm of d2] (d3) {Preconditions met?\\(\textit{Apply} Goal)};
+    \node[proc, minimum width=4.5cm, below=0.55cm of d3] (exec) {Execute Operator\\(Yields Updated Object)};
 
-    % Side branches
-    \node[term] (done) at (5.4, -1.35) {Goal Achieved\\Return Current Object};
-    \node[failbox] (fail) at (-4.7, -5.20) {Backtrack / Fail\\Parent Goal};
-    \node[dec] (d4) at (5.4, -7.05) {Mismatch easier\\than parent?};
-    \node[sideproc] (subgoal) at (5.4, -8.70) {Recursive Sub-goal:\\Reshape Object for Inputs};
+    % Side branches aligned cleanly to spine coordinates
+    \node[dec, right=1.35cm of d3] (d4) {Mismatch easier\\than parent?};
+    \node[term] (done) at (d4 |- d1) {Goal Achieved\\Return Current Object};
+    \node[sideproc] (subgoal) at (d4 |- exec) {Recursive Sub-goal:\\Reshape Object for Inputs};
+    \node[failbox, left=1.25cm of d2] (fail) {Backtrack / Fail\\Parent Goal};
 
     % Primary arrows
     \draw[->, thick, accentblue] (start) -- (d1);
@@ -257,12 +260,12 @@ Encouraged by LT's success, Newell, Shaw, and Simon developed the \textbf{Genera
 
     % Precondition failure and sub-goal arrows
     \draw[->, thick, slate] (d3) -- node[lbl, above] {No} (d4);
-    \draw[->, thick, red!70!black] (d4.north) |- node[lbl, pos=0.75, above] {No (Prune)} (lookup.east);
+    \draw[->, thick, red!70!black] (d4.north) |- node[lbl, pos=0.72, above] {No (Prune)} (lookup.east);
     \draw[->, thick, accentblue] (d4) -- node[lbl, right] {Yes} (subgoal);
     \draw[->, thick, accentblue] (subgoal.west) -- node[lbl, above] {Met} (exec.east);
 
     % Outer return loop to Transform
-    \draw[->, thick, accentblue] (exec.south) -- (0, -9.45) -- (-6.6, -9.45) -- (-6.6, 0) -- node[lbl, pos=0.5, above] {Loop} (start.west);
+    \draw[->, thick, accentblue] (exec.south) -- ++(0, -0.50) -| ([xshift=-0.75cm]fail.west) |- (start.west) node[lbl, pos=0.78, above] {Loop};
   \end{tikzpicture}
   \caption{Control flow of Newell, Shaw, and Simon's Means-Ends Analysis in the General Problem Solver (GPS), illustrating the recursive interplay among the \textit{Transform}, \textit{Reduce}, and \textit{Apply} goals, table-of-connections lookup, backtracking, and difficulty-based pruning.}
   \label{fig:gps_mea}
@@ -273,19 +276,108 @@ Means-Ends Analysis became the conceptual archetype for deterministic automated 
 
 While Newell, Shaw, and Simon had built the Logic Theorist and GPS in their low-level IPL list-processing notation, John McCarthy developed \textbf{Lisp} (\textit{LISt Processor}) at the Massachusetts Institute of Technology (MIT) between 1958 and 1960~\cite{mccarthy1960recursive} to provide a higher-level, machine-independent programming foundation for subsequent symbolic AI research. Realizing that Fortran was fundamentally unsuited for processing dynamic tree structures and propositional logic formulas---and seeking a cleaner mathematical formalism than IPL's assembly-style instructions---McCarthy introduced foundational programming language abstractions that shaped modern software engineering:
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Homoiconicity (Code as Data):} In Lisp, both program code and data structures are represented identically as nested linked lists (S-expressions):
-  \begin{equation}
-    \texttt{(operator operand\_1 operand\_2 \dots operand\_k)}.
-  \end{equation}
-  This property allowed programs to inspect, construct, transform, and execute code dynamically at runtime---laying the conceptual groundwork for modern computational reflection, meta-programming, and LLM tool execution.
+  \item \textbf{S-Expressions and Homoiconicity (Code as Data):} McCarthy encoded both programs and data as nested linked trees called \textbf{S-expressions} (\textit{Symbolic Expressions}), using the exact same list representation for executable syntax and runtime data structures---a property called \textbf{homoiconicity}, explained in detail below.
   \item \textbf{Conditional Expressions:} Unlike contemporary Fortran's jump-based arithmetic \texttt{IF} statement (which branched to labels on negative, zero, or positive values), McCarthy invented the value-returning \textbf{conditional expression}---formalized in Lisp as the \texttt{cond} special form and adapted into ALGOL~60 as \texttt{if}-\texttt{then}-\texttt{else}---enabling nested, recursive function definitions without \texttt{GOTO} jumps.
   \item \textbf{Automatic Garbage Collection:} Because recursive symbolic manipulation dynamically allocated millions of transient tree nodes on the heap, manual memory tracking was impossible. McCarthy invented the first automatic \textbf{mark-and-sweep garbage collector} in 1959.
   \item \textbf{Higher-Order Functions and Lambda Calculus:} Grounded in Alonzo Church's $\lambda$-calculus, Lisp treated functions as first-class citizens, introducing lexical closures, \texttt{map}, and \texttt{reduce}.
 \end{itemize}
 
+\paragraph{Anatomy of an S-Expression: Atoms, Pairs, Lists, and Parse Trees.}
+Formally, an S-expression is defined recursively from only two primitives (Figure~\ref{fig:sexpr}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Atoms (Indivisible Leaves):} Atomic primitives that cannot be subdivided further---including numbers (\texttt{42}), symbolic identifiers (\texttt{+}, \texttt{MOTHER}, \texttt{x}), character strings, and the empty list sentinel \texttt{()} (written \texttt{nil}).
+  \item \textbf{Dotted Pairs (\textit{Cons} Cells) and Lists:} Any two S-expressions $a$ and $b$ can be joined into an ordered pair \texttt{(a .\ b)}, stored in memory as a two-pointer \textit{cons cell} whose head pointer (\texttt{car}) addresses $a$ and whose tail pointer (\texttt{cdr}) addresses $b$. A standard parenthesized list such as \texttt{(A B C)} is simply syntactic shorthand for a right-nested chain of dotted pairs terminated by the empty list:
+  \begin{equation}
+    \texttt{(A B C)} \;\equiv\; \texttt{(A .\ (B .\ (C .\ ())))}.
+  \end{equation}
+  \item \textbf{Prefix Trees Without Precedence Ambiguity:} Because any element inside a list may itself be another list, S-expressions encode arbitrary trees directly in flat text. Putting the operator first in prefix notation,
+  \begin{equation}
+    \texttt{(operator operand\_1 operand\_2 \dots\ operand\_k)} \quad\text{--- e.g.,}\quad \texttt{(+ 1 (* 2 3))},
+  \end{equation}
+  eliminates infix operator-precedence rules: whereas $1 + 2 \times 3$ requires grammar rules to decide whether $+$ or $\times$ binds tighter, \texttt{(+ 1 (* 2 3))} \textit{already is} the Abstract Syntax Tree (AST).
+  \item \textbf{Homoiconicity in Practice and Modern Descendants:} Because Lisp code and runtime data share this single pair-and-list representation, a program can quote a list (\texttt{'(+ 1 2)}) to manipulate it as data, traverse or rewrite its branches symbolically, and pass the modified list directly to \texttt{eval} for execution---enabling macros, metaprogramming, and rule-rewriting scripts such as ELIZA's \texttt{(0 YOU 0 ME)} templates. Contemporary descendants inherit pieces of this idea: \textbf{JSON} serializes arbitrary nested data trees without code evaluation, compilers parse languages such as Python (\texttt{ast}) into internal syntax trees, and WebAssembly's human-readable text format (\texttt{.wat}, e.g., \texttt{(i32.add (local.get \$x) (i32.const 1))}) uses S-expressions directly.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    >=Stealth,
+    scale=0.90,
+    transform shape,
+    cell/.style={rectangle, draw=accentblue, fill=blue!5, thick, minimum width=0.72cm, minimum height=0.60cm, outer sep=0pt},
+    atom/.style={rectangle, rounded corners=3pt, draw=slate, fill=gray!8, thick, minimum width=0.76cm, minimum height=0.56cm, align=center, font=\scriptsize\bfseries\ttfamily},
+    nilbox/.style={rectangle, rounded corners=3pt, draw=slate, dashed, fill=gray!5, thick, minimum width=0.90cm, minimum height=0.56cm, align=center, font=\scriptsize\bfseries\ttfamily, text=slate},
+    opnode/.style={circle, draw=accentblue, fill=blue!8, thick, minimum size=0.66cm, align=center, font=\small\bfseries\ttfamily, text=acmblue},
+    leafnode/.style={rectangle, rounded corners=3pt, draw=green!55!black, fill=green!7, thick, minimum width=0.62cm, minimum height=0.56cm, align=center, font=\scriptsize\bfseries\ttfamily},
+    dot/.style={circle, fill=accentblue, inner sep=1.5pt},
+    ptitle/.style={font=\scriptsize\bfseries\sffamily, text=acmblue},
+    plbl/.style={font=\tiny\sffamily, text=slate}
+  ]
+    % Left panel: Cons cells
+    \node[ptitle] at (3.25, 0.95) {Memory Structure: \texttt{(A B C) $\equiv$ (A .\ (B .\ (C .\ ())))}};
+
+    % Cell 1
+    \node[cell] (c1a) at (0.0, 0) {};
+    \node[cell, anchor=west] (c1b) at (c1a.east) {};
+    \node[dot] at (c1a.center) {};
+    \node[dot] at (c1b.center) {};
+    \node[plbl, above=1pt of c1a] {\texttt{car}};
+    \node[plbl, above=1pt of c1b] {\texttt{cdr}};
+    \node[atom] (a1) at (0.0, -1.45) {A};
+
+    % Cell 2
+    \node[cell] (c2a) at (2.25, 0) {};
+    \node[cell, anchor=west] (c2b) at (c2a.east) {};
+    \node[dot] at (c2a.center) {};
+    \node[dot] at (c2b.center) {};
+    \node[plbl, above=1pt of c2a] {\texttt{car}};
+    \node[plbl, above=1pt of c2b] {\texttt{cdr}};
+    \node[atom] (a2) at (2.25, -1.45) {B};
+
+    % Cell 3
+    \node[cell] (c3a) at (4.50, 0) {};
+    \node[cell, anchor=west] (c3b) at (c3a.east) {};
+    \node[dot] at (c3a.center) {};
+    \node[dot] at (c3b.center) {};
+    \node[plbl, above=1pt of c3a] {\texttt{car}};
+    \node[plbl, above=1pt of c3b] {\texttt{cdr}};
+    \node[atom] (a3) at (4.50, -1.45) {C};
+
+    % nil terminator
+    \node[nilbox] (niln) at (6.65, 0) {nil ()};
+
+    % Cons arrows
+    \draw[->, thick, accentblue] (c1a.center) -- (a1.north);
+    \draw[->, thick, accentblue] (c1b.center) -- (c2a.west);
+    \draw[->, thick, accentblue] (c2a.center) -- (a2.north);
+    \draw[->, thick, accentblue] (c2b.center) -- (c3a.west);
+    \draw[->, thick, accentblue] (c3a.center) -- (a3.north);
+    \draw[->, thick, slate] (c3b.center) -- (niln.west);
+
+    % Divider
+    \draw[dashed, gray!55, thick] (7.85, 1.15) -- (7.85, -2.55);
+
+    % Right panel: Prefix AST
+    \node[ptitle] at (10.55, 0.95) {Prefix AST: \texttt{(+ 1 (* 2 3))}};
+
+    \node[opnode] (plus) at (10.35, 0.05) {+};
+    \node[leafnode] (n1) at (9.15, -1.15) {1};
+    \node[opnode] (mul) at (11.55, -1.15) {*};
+    \node[leafnode] (n2) at (10.60, -2.30) {2};
+    \node[leafnode] (n3) at (12.50, -2.30) {3};
+
+    \draw[->, thick, slate] (plus) -- (n1);
+    \draw[->, thick, accentblue] (plus) -- (mul);
+    \draw[->, thick, slate] (mul) -- (n2);
+    \draw[->, thick, slate] (mul) -- (n3);
+  \end{tikzpicture}
+  \caption{\textit{Left:} Linked cons-cell pair representation showing how every flat Lisp list \texttt{(A B C)} is constructed from indivisible atoms and chained \texttt{car}/\texttt{cdr} pairs ending in \texttt{nil}. \textit{Right:} Prefix S-expression \texttt{(+ 1 (* 2 3))} directly encoding the Abstract Syntax Tree (AST) for $1 + 2 \times 3$ without infix precedence rules.}
+  \label{fig:sexpr}
+\end{figure}
+
 Although modern machine learning and AI engineering are written primarily in Python rather than Lisp, McCarthy's 1958--1960 abstractions laid the direct conceptual groundwork for Python's runtime model and expressive style (Table~\ref{tab:lisp_python}). Dynamic code inspection, value-returning conditionals, automatic heap reclamation, and first-class functional composition all migrated from Lisp into Python's core design.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \small
   \caption{How McCarthy's Lisp (1958--1960) laid the groundwork for modern Python.}
@@ -309,7 +401,7 @@ Although modern machine learning and AI engineering are written primarily in Pyt
 
 McCarthy's invention of symbolic list processing in Lisp (1958) laid the conceptual foundation for applying Dartmouth's rule-manipulation paradigm directly to Alan Turing's 1950 natural language teleprinter interface. Between 1964 and 1966 at the MIT Artificial Intelligence Laboratory, Joseph Weizenbaum developed \textbf{ELIZA}, an early natural language processing program written in MAD-SLIP (a list-processing extension to the Michigan Algorithm Decoder programming language inspired by Lisp-style linked-list manipulation)~\cite{weizenbaum1966eliza}. Its most famous script, \texttt{DOCTOR}, simulated a Rogerian (person-centered) psychotherapist.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.72\textwidth]{assets/eliza.png}
   \caption{Transcript of a conversation with Joseph Weizenbaum's ELIZA program running the \texttt{DOCTOR} script (1966).}
@@ -375,7 +467,7 @@ While open-ended language (ELIZA) and commonsense perception collapsed into the 
 
 For four decades after Turing and Shannon first formulated computer chess algorithms, chess was hailed as the ``drosophila of artificial intelligence.'' On May 11, 1997, in a six-game regulation rematch in New York City, IBM's \textbf{Deep Blue} defeated reigning World Chess Champion \textbf{Garry Kasparov} by a score of $3.5$--$2.5$~\cite{campbell2002deep}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.68\textwidth]{assets/kasparov_deepblue_match.png}
   \caption{Garry Kasparov competing against IBM Deep Blue (operated by developer Murray Campbell) during their historic May 1997 rematch in New York City, where deterministic hardware-accelerated symbolic tree search defeated the reigning World Chess Champion ($3.5$--$2.5$).}
@@ -393,8 +485,59 @@ Deep Blue (developed by Feng-hsiung Hsu, Murray Campbell, and Joseph Hoane at IB
       \min_{a \in \mathcal{A}(s)} V(\mathrm{Result}(s, a), d-1) & \text{if Player}(s) = \text{MIN}.
     \end{cases}
   \end{equation}
+  Here $s$ is the current chessboard configuration, $d$ is the remaining lookahead depth in half-moves (\textit{plies}), $\mathcal{A}(s)$ is the set of legal chess moves from $s$, $\mathrm{Result}(s,a)$ is the new board produced by move $a$, and $\mathrm{Eval}(s)$ scores a leaf position in pawn units ($+1.0$ means a one-pawn advantage for White/MAX).
   \item \textbf{Hand-Coded Evaluation Rules ($\sim$8,000 Heuristics):} At leaf nodes, the static evaluation function $\mathrm{Eval}(s) = \sum_{k=1}^{K} w_k f_k(s)$ scored roughly 8,000 explicit positional chess rules (king safety, pawn structure, rooks on open files, pin and fork patterns, and bishop pair mobility) whose weights were written and manually tuned between games by IBM engineers and Grandmaster Joel Benjamin---with zero gradient descent or statistical training.
 \end{itemize}
+
+\paragraph{Concrete Chess Example (2-Ply Minimax and Alpha-Beta Pruning).}
+Suppose Deep Blue plays White (\textbf{MAX}) from board state $s_0$ with a lookahead budget of $d = 2$ plies (one move by White, one reply by Black) and evaluates two candidate moves in $\mathcal{A}(s_0)$: \texttt{1.\ Nxe5} (capturing a central pawn) versus \texttt{1.\ Qh5?} (an aggressive Queen sortie), shown in Figure~\ref{fig:deepblue_tree}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Evaluate Branch 1 (\texttt{1.\ Nxe5}, White $\rightarrow$ Black at $d=1$):} Deep Blue steps forward to $\mathrm{Result}(s_0, \texttt{Nxe5})$ where it is Kasparov's turn (\textbf{MIN}). Suppose Black has two main replies reaching leaf depth $d=0$: \texttt{1\dots\ Qe7} scores $\mathrm{Eval} = +1.4$ pawns for White, and \texttt{1\dots\ d6} scores $\mathrm{Eval} = +0.8$ pawns. Because Kasparov (\textbf{MIN}) chooses the reply that minimizes White's score, the node evaluates to $\min(+1.4, +0.8) = +0.8$. Thus, \texttt{1.\ Nxe5} guarantees Deep Blue at least $\alpha = +0.8$ pawns no matter how Black responds.
+  \item \textbf{Evaluate Branch 2 (\texttt{1.\ Qh5?}, White $\rightarrow$ Black at $d=1$):} Deep Blue tests \texttt{1.\ Qh5?}, moving to Black's turn (\textbf{MIN}). On the very first reply, \texttt{1\dots\ g6}, Black attacks the Queen and seizes the initiative, scoring $\mathrm{Eval} = -1.2$ pawns at $d=0$. That single reply establishes an upper bound $\beta \le -1.2$ on how well \texttt{1.\ Qh5?} can ever turn out for White.
+  \item \textbf{Alpha-Beta Cutoff and Move Selection:} Because Kasparov can already force at least $-1.2$ via \texttt{1\dots\ g6}, and Deep Blue already holds a guaranteed $\alpha = +0.8$ from \texttt{1.\ Nxe5} ($\beta = -1.2 < \alpha = +0.8$), Deep Blue \textbf{prunes} the remaining sibling branch (\texttt{1\dots\ h6}, even if it would score $+3.5$ on a blunder) without evaluating a single node beneath it. At the root (\textbf{MAX}), Deep Blue selects $\max(+0.8, \le -1.2) = +0.8$ and plays \texttt{1.\ Nxe5}. By nesting this identical $\max$/$\min$/cutoff rule across 12--40 plies in silicon, Deep Blue achieved superhuman tactical calculation without ever ``learning'' chess from data.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    >=Stealth,
+    scale=0.86,
+    transform shape,
+    maxnode/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!7, thick, minimum width=4.6cm, minimum height=0.88cm, align=center, font=\scriptsize\bfseries\sffamily},
+    minnode/.style={rectangle, rounded corners=4pt, draw=slate, fill=gray!8, thick, minimum width=4.1cm, minimum height=0.88cm, align=center, font=\scriptsize\bfseries\sffamily},
+    leaf/.style={rectangle, rounded corners=4pt, draw=slate, fill=white, thick, minimum width=2.9cm, minimum height=0.78cm, align=center, font=\scriptsize\sffamily},
+    winleaf/.style={rectangle, rounded corners=4pt, draw=green!55!black, fill=green!8, thick, minimum width=2.9cm, minimum height=0.78cm, align=center, font=\scriptsize\bfseries\sffamily},
+    cutleaf/.style={rectangle, rounded corners=4pt, draw=red!70!black, fill=red!6, thick, minimum width=2.9cm, minimum height=0.78cm, align=center, font=\scriptsize\bfseries\sffamily},
+    pruned/.style={rectangle, rounded corners=4pt, draw=red!55!black, dashed, fill=red!3, thick, minimum width=2.9cm, minimum height=0.78cm, align=center, font=\scriptsize\sffamily, text=red!70!black},
+    elbl/.style={font=\scriptsize\bfseries\sffamily, fill=white, inner sep=2pt, text=acmblue},
+    cutlbl/.style={font=\scriptsize\bfseries\sffamily, fill=white, inner sep=2pt, text=red!70!black}
+  ]
+    % Tree nodes
+    \node[maxnode] (root) at (0, 0) {MAX: Deep Blue ($s_0,\; d=2$)\\$\max(+0.8,\;\le -1.2) = \mathbf{+0.8} \;\Rightarrow\;$ Play \texttt{1.\ Nxe5}};
+
+    \node[minnode] (min1) at (-3.85, -2.1) {MIN: Kasparov ($d=1$)\\$\min(+1.4,\;+0.8) = \mathbf{+0.8}$ ($\alpha$ updated)};
+    \node[minnode] (min2) at (3.85, -2.1) {MIN: Kasparov ($d=1$)\\Upper bound $\beta \le -1.2 < \alpha$};
+
+    \node[leaf] (l1) at (-5.65, -4.2) {\texttt{1\dots\ Qe7} ($d=0$)\\$\mathrm{Eval}(s) = +1.4$};
+    \node[winleaf] (l2) at (-2.05, -4.2) {\texttt{1\dots\ d6} ($d=0$)\\$\mathrm{Eval}(s) = \mathbf{+0.8}$};
+    \node[cutleaf] (l3) at (2.05, -4.2) {\texttt{1\dots\ g6} ($d=0$)\\$\mathrm{Eval}(s) = \mathbf{-1.2}$};
+    \node[pruned] (l4) at (5.65, -4.2) {\texttt{1\dots\ h6} ($d=0$)\\\textbf{PRUNED} (Skipped)};
+
+    % Edges from root
+    \draw[->, very thick, green!55!black] (root.south west) ++(0.9,0) -- node[elbl, pos=0.45, above left=1pt] {\texttt{1.\ Nxe5}} (min1.north);
+    \draw[->, thick, slate] (root.south east) ++(-0.9,0) -- node[elbl, pos=0.45, above right=1pt] {\texttt{1.\ Qh5?}} (min2.north);
+
+    % Edges from MIN1
+    \draw[->, thick, slate] (min1.south) -- node[elbl, pos=0.48, above left=1pt] {\texttt{1\dots\ Qe7}} (l1.north);
+    \draw[->, very thick, green!55!black] (min1.south) -- node[elbl, pos=0.48, above right=1pt] {\texttt{1\dots\ d6}} (l2.north);
+
+    % Edges from MIN2
+    \draw[->, very thick, red!70!black] (min2.south) -- node[cutlbl, pos=0.48, above left=1pt] {\texttt{1\dots\ g6}} (l3.north);
+    \draw[->, thick, red!60!black, dashed] (min2.south) -- node[cutlbl, pos=0.48, above right=1pt] {$\beta$-cutoff} (l4.north);
+  \end{tikzpicture}
+  \caption{Concrete 2-ply chess walkthrough of Deep Blue's Alpha-Beta minimax equation. After evaluating \texttt{1.\ Nxe5} ($\min = +0.8$, setting Deep Blue's guaranteed floor $\alpha = +0.8$), the single Black refutation \texttt{1\dots\ g6} ($\mathrm{Eval} = -1.2$) lowers the right branch's ceiling $\beta$ below $\alpha$, allowing Deep Blue to prune \texttt{1\dots\ h6} and all deeper subtrees immediately without losing optimality.}
+  \label{fig:deepblue_tree}
+\end{figure}
 
 Deep Blue's victory demonstrated that brute-force silicon search combined with domain-engineered heuristics could surpass human intuition in a closed-world, discrete, finite, perfect-information game. Yet Deep Blue possessed zero capacity for statistical learning or cross-domain generalization: its 480 chess chips could not recognize spoken words, translate sentences, or adapt to a board of size $9 \times 9$. To handle the noisy, ambiguous open world, artificial intelligence had to pivot from deterministic tree search to statistical inference.
 
@@ -406,34 +549,40 @@ Deep Blue's victory demonstrated that brute-force silicon search combined with d
 
 Throughout the 1990s and 2000s, mainstream AI pivoted away from brittle rule-based expert systems toward \textbf{Supervised Statistical Machine Learning}, grounded in Vladimir Vapnik and Alexey Chervonenkis's \textbf{Statistical Learning Theory} (often called Vapnik--Chervonenkis, or VC, Theory)~\cite{vapnik1998statistical}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_statistical_ml.png}
   \caption{The 1990s--2000s Supervised Statistical Machine Learning workflow (\textit{left}), requiring human-engineered feature descriptors $\phi(x)$, and the Support Vector Machine maximum-margin separating hyperplane (\textit{right}).}
   \label{fig:statml}
 \end{figure}
 
-Given a labeled dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$, supervised learning searches a model family $\mathcal{H}$ for a function $f$ that minimizes \textbf{Regularized Empirical Risk}:
+Given a training dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ of $N$ labeled examples---for instance, $N$ emails where $x_i$ is a list of measured numerical attributes (such as word frequencies) and $y_i$ is the true outcome (such as spam vs.\ legitimate mail)---supervised learning picks the best prediction function $f$ from a concrete menu of candidate formulas $\mathcal{H}$ by minimizing \textbf{Regularized Empirical Risk}:
 \begin{equation}
-  \min_{f \in \mathcal{H}} \; \frac{1}{N} \sum_{i=1}^N \mathcal{L}(f(x_i), y_i) + \lambda \Omega(f),
+  \min_{f \in \mathcal{H}} \; \frac{1}{N} \sum_{i=1}^N \mathcal{L}(f(x_i), y_i) + \lambda \Omega(f).
 \end{equation}
-where $\mathcal{L}$ measures prediction error on the training data and $\lambda \Omega(f)$ penalizes large or overly complex weights so the model generalizes to unseen inputs instead of memorizing training noise. In practice, engineers balance this through the \textbf{Bias--Variance Tradeoff}: under-parameterized models exhibit high \textbf{bias} (systematically missing the true signal), whereas overly flexible models exhibit high \textbf{variance} (overfitting idiosyncrasies of a particular training split):
+Every symbol in this objective has a direct engineering meaning:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Model Family ($\mathcal{H}$):} The concrete set of candidate prediction rules chosen before training---for example, all linear scorecards $f(x) = w^\top x + b$, all polynomials up to degree $3$, or all decision trees up to depth $5$. Fixing $\mathcal{H}$ specifies what shape of rules the optimizer may search over so it cannot simply memorize a raw lookup table.
+  \item \textbf{Loss Function ($\mathcal{L}(f(x_i), y_i)$):} A mistake score measuring how far prediction $f(x_i)$ missed true label $y_i$ on example $i$ (such as squared error $(f(x_i) - y_i)^2$ for numbers or log-loss for probabilities). Averaging $\frac{1}{N}\sum_{i=1}^N \mathcal{L}(\cdot)$ measures the average error across the training dataset (\textit{Empirical Risk}).
+  \item \textbf{Complexity Penalty ($\Omega(f)$) and Knob ($\lambda \ge 0$):} $\Omega(f)$ assigns a cost to overly intricate rules---most commonly the sum of squared weights $\|w\|_2^2 = \sum_j w_j^2$ (discouraging extreme feature weights) or, in tree models, the count of splits---while the scalar tuning knob $\lambda$ controls how strongly the optimizer prefers a simpler, smooth rule over chasing noisy training quirks.
+\end{itemize}
+In practice, engineers balance accuracy against generalization through the \textbf{Bias--Variance Tradeoff}: overly simple model families $\mathcal{H}$ exhibit high \textbf{bias} (systematically missing the true pattern), whereas overly flexible families exhibit high \textbf{variance} (memorizing random quirks of one training split):
 \begin{equation}
-  \text{Expected Test Error}(x) = \underbrace{\big(\mathbb{E}[\hat{f}(x)] - y_{\text{true}}(x)\big)^2}_{\text{Bias}^2} + \underbrace{\mathrm{Var}\big(\hat{f}(x)\big)}_{\text{Variance}} + \sigma_{\text{noise}}^2.
+  \text{Expected Test Error}(x) = \underbrace{\big(\mathbb{E}[\hat{f}(x)] - y_{\text{true}}(x)\big)^2}_{\text{Bias}^2} + \underbrace{\mathrm{Var}\big(\hat{f}(x)\big)}_{\text{Variance}} + \sigma_{\text{noise}}^2,
 \end{equation}
-Four families of statistical models dominated this era (Figure~\ref{fig:statml}):
+where $\hat{f}(x)$ is the model trained on one random data split, $\mathbb{E}[\hat{f}(x)]$ is its average prediction across repeated training splits, $y_{\text{true}}(x)$ is the true target answer, $\mathrm{Var}(\hat{f}(x))$ measures how sensitive $\hat{f}$ is to which training examples happened to be sampled, and $\sigma_{\text{noise}}^2$ is irreducible real-world measurement noise that no model can predict. Four families of statistical models dominated this era (Figure~\ref{fig:statml}):
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Logistic Regression (Cox, 1958):} Predicts class probabilities by passing a weighted sum of features through the logistic sigmoid $\hat{p}_i = P(y=1 \mid x_i) = (1 + e^{-(w^\top \phi(x_i) + b)})^{-1}$ and minimizes the regularized \textbf{Binary Cross-Entropy} (log-loss) objective:
+  \item \textbf{Logistic Regression (Cox, 1958):} Maps a hand-crafted feature vector $\phi(x_i)$ into a predicted probability $\hat{p}_i = P(y=1 \mid x_i) = (1 + e^{-(w^\top \phi(x_i) + b)})^{-1}$ using learned feature weights $w$ and baseline offset $b$, minimizing the regularized \textbf{Binary Cross-Entropy} (log-loss) objective:
   \begin{equation}
-    \mathcal{L}_{\mathrm{BCE}}(w, b) = -\frac{1}{N} \sum_{i=1}^N \Big[ y_i \ln \hat{p}_i + (1 - y_i) \ln(1 - \hat{p}_i) \Big] + \frac{\lambda}{2} \|w\|_2^2.
+    \mathcal{L}_{\mathrm{BCE}}(w, b) = -\frac{1}{N} \sum_{i=1}^N \Big[ y_i \ln \hat{p}_i + (1 - y_i) \ln(1 - \hat{p}_i) \Big] + \frac{\lambda}{2} \|w\|_2^2,
   \end{equation}
-  Because this loss surface forms a single smooth bowl (convex optimization), gradient-based solvers reliably converge to a unique global solution with well-calibrated probabilities---making Logistic Regression a workhorse baseline in industrial ranking, click-through prediction, and IBM Watson's DeepQA pipeline.
-  \item \textbf{Support Vector Machines (SVMs; Cortes \& Vapnik, 1995)~\cite{cortes1995support}:} Separates categories by finding a hyperplane $w^\top \phi(x) + b = 0$ with the widest possible safety margin between classes, solving:
+  where $y_i \in \{0, 1\}$ is the true binary label and $\frac{\lambda}{2}\|w\|_2^2$ penalizes large weights. Because this loss surface forms a single smooth bowl (convex optimization), gradient-based solvers reliably converge to a unique global solution with well-calibrated probabilities---making Logistic Regression a workhorse baseline in industrial ranking, click-through prediction, and IBM Watson's DeepQA pipeline.
+  \item \textbf{Support Vector Machines (SVMs; Cortes \& Vapnik, 1995)~\cite{cortes1995support}:} Separates categories ($y_i \in \{-1, +1\}$) by finding a dividing boundary $w^\top \phi(x) + b = 0$ (weight vector $w$, offset $b$) with the widest possible safety margin between classes, solving:
   \begin{equation}
-    \min_{w, b, \xi} \; \frac{1}{2}\|w\|^2 + C \sum_{i=1}^N \xi_i \quad \text{s.t.} \quad y_i (w^\top \phi(x_i) + b) \ge 1 - \xi_i, \;\; \xi_i \ge 0,
+    \min_{w, b, \xi} \; \frac{1}{2}\|w\|_2^2 + C \sum_{i=1}^N \xi_i \quad \text{s.t.} \quad y_i (w^\top \phi(x_i) + b) \ge 1 - \xi_i, \;\; \xi_i \ge 0,
   \end{equation}
-  where slack variables $\xi_i$ permit small margin violations controlled by the penalty $C$. Only the training points lying right on or inside the margin---\textbf{Support Vectors}---actively determine the decision boundary ($w = \sum_{i \in \mathrm{SV}} \alpha_i y_i \phi(x_i)$), making inference fast and memory-efficient. Using the \textbf{Kernel Trick} $K(x_i, x_j) = \langle \phi(x_i), \phi(x_j) \rangle$ (such as the Radial Basis Function kernel $K(x, x') = \exp(-\gamma \|x - x'\|^2)$), SVMs compute non-linear similarity directly from pairwise distances without ever materializing high-dimensional transformed coordinates $\phi(x)$.
-  \item \textbf{Random Forests (Breiman, 2001)~\cite{breiman2001random}:} Trains $B$ decision trees on bootstrap resamples of the dataset while sampling random feature subsets at each split. Averaging trees with pairwise prediction correlation $\rho$ and individual variance $\sigma^2$ reduces ensemble variance to
+  where slack variables $\xi_i$ permit small margin violations penalized by the cost knob $C$. Only the critical training points lying right on or inside the safety corridor---\textbf{Support Vectors}---determine the boundary ($w = \sum_{i \in \mathrm{SV}} \alpha_i y_i \phi(x_i)$, with learned scalar importance $\alpha_i \ge 0$). Using the \textbf{Kernel Trick}---replacing an explicit transformed feature vector $\phi(x)$ with a direct pairwise similarity score $K(x_i, x_j) = \phi(x_i)^\top \phi(x_j)$ (such as the Radial Basis Function kernel $K(x, x') = \exp(-\gamma \|x - x'\|_2^2)$, which scores two inputs based solely on their squared Euclidean distance scaled by width parameter $\gamma$)---SVMs carve curved non-linear decision boundaries directly from pairwise similarities without ever computing high-dimensional coordinates explicitly.
+  \item \textbf{Random Forests (Breiman, 2001)~\cite{breiman2001random}:} Trains $B$ decision trees $T_1, \dots, T_B$ on bootstrap resamples of the dataset while sampling random feature subsets at each split. Averaging trees with pairwise prediction correlation $\rho$ and individual-tree variance $\sigma^2$ reduces ensemble variance to
   \begin{equation}
     \mathrm{Var}\!\left(\frac{1}{B}\sum_{b=1}^B T_b(x)\right) = \rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2,
   \end{equation}
@@ -447,7 +596,7 @@ Crucially, however, all 1990s--2000s statistical classifiers (including Logistic
 
 In February 2011, IBM's \textbf{Watson} system (led by Principal Investigator David Ferrucci) competed on the television quiz show \textit{Jeopardy!} against the two greatest human champions in the show's history: \textbf{Ken Jennings} (winner of 74 consecutive games) and \textbf{Brad Rutter} (highest all-time money winner). Across two televised matches, Watson triumphed decisively with \$77,147 against Jennings's \$24,000 and Rutter's \$21,600~\cite{ferrucci2010building}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.68\textwidth]{assets/ibm_watson_jeopardy.png}
   \caption{The IBM Watson avatar flanked by human podiums during the historic February 2011 \textit{Jeopardy!} exhibition match.}
@@ -479,7 +628,7 @@ Although the Perceptron debuted in 1958---just two years after the Dartmouth Wor
 
 Following Warren McCulloch and Walter Pitts's 1943 binary threshold neuron~\cite{mcculloch1943logical} and Donald Hebb's 1949 synaptic plasticity rule~\cite{hebb1949organization}, psychologist \textbf{Frank Rosenblatt} at the Cornell Aeronautical Laboratory introduced the \textbf{Perceptron} in 1958~\cite{rosenblatt1958perceptron}. Built in custom hardware as the Mark~I Perceptron for the U.S.\ Office of Naval Research, it featured a $20 \times 20$ array of cadmium sulfide photocells connected to motor-driven rotary potentiometers that physically updated synaptic weights.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_perceptron.png}
   \caption{Mathematical architecture of Rosenblatt's 1958 Single-Layer Perceptron (\textit{left}) and Minsky \& Papert's 1969 geometric proof that a single linear hyperplane cannot separate the non-linear Exclusive-OR (XOR) parity function (\textit{right}).}
@@ -509,7 +658,7 @@ To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \
 
 Escaping both the Minsky-Papert linear separability limit and the manual feature-engineering bottleneck required training \textbf{deep multi-layer neural networks} end-to-end. Reverse-mode gradient propagation for dynamic systems and neural networks was formulated by Linnainmaa~(1970) and \textbf{Paul Werbos~(1974)}~\cite{werbos1974beyond}, and reached mainstream machine learning in 1986 when \textbf{David Rumelhart, Geoffrey Hinton, and Ronald Williams} published \textit{``Learning representations by back-propagating errors''} in \textit{Nature}~\cite{rumelhart1986learning}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_backprop_gd.png}
   \caption{\textit{Left:} Stochastic Gradient Descent (SGD) traversing a non-convex loss surface $\mathcal{L}(\theta)$. \textit{Right:} Forward activation propagation and reverse-mode automatic differentiation (Backpropagation) across hidden layers.}
@@ -551,14 +700,14 @@ With this complete mathematical training loop established in the late 1980s (and
 
 For twenty-five years after 1986, deep neural networks struggled on large-scale tasks due to vanishing gradients in sigmoid activations, insufficient labeled data, and sequential Central Processing Unit (CPU) bottlenecks. All three barriers collapsed in September 2012 when \textbf{Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton} entered \textbf{AlexNet} into the ImageNet Large Scale Visual Recognition Challenge (ILSVRC-2012, featuring 1.2 million high-resolution images across 1,000 categories curated by Fei-Fei Li et al.~\cite{deng2009imagenet}, examples of which are shown in Figure~\ref{fig:imagenet_samples})~\cite{krizhevsky2012imagenet}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.60\textwidth]{assets/imagenet_grid.jpg}
   \caption{Representative $5 \times 5$ sample grid from the ImageNet (ILSVRC-2012) dataset used to train AlexNet (spanning mammals, birds, marine life, flora, food, vehicles, spacecraft, musical instruments, and architecture). Here, \textbf{1,000 Classes} defines the output label vocabulary---the 1,000 mutually exclusive object categories over which the network outputs a probability distribution---while \textbf{$224 \times 224$} specifies the fixed spatial input resolution (downsampled and cropped into $224 \times 224 \times 3$ Red--Green--Blue [RGB] pixel arrays, i.e., 150,528 numeric values per image) required to batch variable-resolution photographs in parallel on Graphics Processing Units (GPUs).}
   \label{fig:imagenet_samples}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_alexnet_shift.png}
   \caption{\textit{Left:} The 2012 ImageNet breakthrough where AlexNet cut Top-5 error from 25.8\% to 15.3\%, followed by ResNet (2015) surpassing human-level accuracy. \textit{Right:} How Self-Supervised (Unsupervised) pretraining overcame the human-labeling bottleneck of supervised learning to scale to trillions of web tokens.}
@@ -601,7 +750,7 @@ Before examining how the 2017 Transformer unlocked planetary-scale self-supervis
 
 During the 2010s, four foundational neural paradigms specialized across spatial, sequential, generative, and decision-making domains (Figure~\ref{fig:cnnrnngan}):
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{assets/fig_cnn_rnn_gan.png}
   \caption{Core deep architectures of the 2010s: Convolutional Neural Networks (CNNs) for spatial grids, Recurrent Neural Networks (RNNs/LSTMs) for sequential streams, and Generative Adversarial Networks (GANs) for adversarial distribution synthesis (complemented by Deep Reinforcement Learning systems such as AlphaGo).}
@@ -626,7 +775,7 @@ During the 2010s, four foundational neural paradigms specialized across spatial,
     \min_G \max_D V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_z(z)}[\log(1 - D(G(z)))].
   \end{equation}
   At equilibrium, the synthetic distribution matches the real data distribution and $D(x) = \frac{1}{2}$. In practice, because $\log(1 - D(G(z)))$ provides weak gradients early in training when $D$ easily rejects poor samples, engineers train $G$ with the non-saturating objective $\max_G \mathbb{E}_z[\log D(G(z))]$; even then, GANs frequently suffer \textbf{mode collapse} (generating only a narrow subset of outputs) and require careful hyperparameter balancing between $G$ and $D$.
-  \item \textbf{Deep Reinforcement Learning (MDP Control \& Self-Play Search):} Extending deep representation learning to sequential decision-making modeled as a Markov Decision Process $(\mathcal{S}, \mathcal{A}, \mathcal{P}, R, \gamma)$, Deep Reinforcement Learning replaces hand-crafted game heuristics with neural \textbf{policy networks} $\pi_\theta(a \mid s)$ (selecting candidate actions) and \textbf{value networks} $V_\phi(s)$ (estimating expected cumulative future return $G_t = \sum_{k=0}^\infty \gamma^k R_{t+k+1}$). Rather than relying on human annotations, the agent generates its own curriculum via trial-and-error interaction or self-play, pairing learned spatial intuition with Monte Carlo lookahead search---an architecture whose watershed triumph came in March 2016 with \textbf{DeepMind's AlphaGo}~\cite{silver2016mastering}, examined in detail in Subsection~\ref{subsec:alphago}.
+  \item \textbf{Deep Reinforcement Learning (MDP Control \& Self-Play Search):} Extending deep representation learning to sequential decision-making modeled as a Markov Decision Process (board states $\mathcal{S}$, legal actions $\mathcal{A}$, transition dynamics $\mathcal{P}$, step rewards $R$, and future-reward discount factor $\gamma \in [0, 1]$), Deep Reinforcement Learning replaces hand-crafted game heuristics with neural \textbf{policy networks} $\pi_\theta(a \mid s)$ (probability of choosing action $a$ in state $s$, parameterized by weights $\theta$) and \textbf{value networks} $V_\phi(s)$ (estimating expected discounted cumulative future reward $G_t = \sum_{k=0}^\infty \gamma^k R_{t+k+1}$). Rather than relying on human annotations, the agent generates its own curriculum via trial-and-error interaction or self-play, pairing learned spatial intuition with Monte Carlo lookahead search---an architecture whose watershed triumph came in March 2016 with \textbf{DeepMind's AlphaGo}~\cite{silver2016mastering}, examined in detail in Subsection~\ref{subsec:alphago}.
 \end{enumerate}
 
 \subsection{DeepMind's AlphaGo vs.\ Lee Sedol (2016): Deep Reinforcement Learning and Neural Tree Search}
@@ -634,7 +783,7 @@ During the 2010s, four foundational neural paradigms specialized across spatial,
 
 Just as \textbf{IBM Deep Blue (1997)} marked the pinnacle of \textbf{I.\ Symbolic AI} on the $8 \times 8$ chessboard and \textbf{IBM Watson (2011)} marked the summit of \textbf{II.\ Statistical Machine Learning} on open-domain trivia, the ancient $19 \times 19$ board game of \textbf{Go} long stood as artificial intelligence's most formidable grand challenge. Played across 361 intersections with black and white stones vying for territory and influence, Go defeated both deterministic search and manual feature engineering for decades until DeepMind's \textbf{AlphaGo} solved it cleanly inside \textbf{III.\ Connectionism and Deep Representation Learning} (Figure~\ref{fig:alphago})~\cite{silver2016mastering}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.68\textwidth]{assets/alphago_match.png}
   \caption{Eighteen-time world champion Lee Sedol (9-dan) contemplating the Go board across from DeepMind operator Aja Huang during the historic March 2016 Challenge Match in Seoul, where AlphaGo's deep convolutional policy/value networks and Monte Carlo Tree Search prevailed $4\text{--}1$.}
@@ -689,7 +838,7 @@ Applied to human language and sequence modeling alongside Go, recurrent and conv
 
 For neural networks to process human language, discrete words from a vocabulary $V$ had to be mapped into continuous vector spaces. In 2013, \textbf{Tomas Mikolov et al.} at Google introduced \textbf{Word2Vec} (Skip-gram and Continuous Bag-of-Words)~\cite{mikolov2013efficient}, followed by \textbf{GloVe (Global Vectors for Word Representation)} (Pennington et al., 2014)~\cite{pennington2014glove}, which learns word vectors from global word-cooccurrence statistics.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_embeddings_seq2seq.png}
   \caption{\textit{Left:} Linear semantic structure in Word2Vec continuous embedding space. \textit{Right:} The 2014 Sequence-to-Sequence (Seq2Seq) Encoder-Decoder architecture and its fixed-size context vector bottleneck $c$.}
@@ -728,7 +877,7 @@ The fourth paradigm of artificial intelligence is anchored by two inseparable ar
 
 In June 2017, \textbf{Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N.\ Gomez, \L{}ukasz Kaiser, and Illia Polosukhin} published \textit{``Attention Is All You Need''} at the Neural Information Processing Systems (NeurIPS) conference~\cite{vaswani2017attention}. They posed a radical architectural question: if Bahdanau attention is how tokens route information across a sequence, why do we need recurrent networks at all?
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{assets/fig_transformer.png}
   \caption{Scaled Dot-Product Self-Attention (\textit{left}) and the modular Transformer Block (\textit{right}) introduced by Vaswani et al.\ (2017)~\cite{vaswani2017attention}.}
@@ -755,7 +904,7 @@ The \textbf{Transformer} dispensed entirely with recurrence and convolutions, pr
   \item \textbf{Residual Block Topology and FFN Memory:} Each Transformer layer alternates Multi-Head Attention with a position-wise \textbf{Feed-Forward Network (FFN)} (typically expanding $d_{\text{model}} \rightarrow 4 d_{\text{model}} \rightarrow d_{\text{model}}$, or using gated \textbf{SwiGLU} activations, which empirical analyses show act as distributed key--value factual memories). Modern architectures place \textbf{LayerNorm} or \textbf{RMSNorm} on the residual branch input (\textbf{Pre-Norm}: $x' = x + \mathrm{MultiHead}(\mathrm{Norm}(x))$), stabilizing gradient flow at 100+ layers without learning-rate warmup fragility.
 \end{enumerate}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \small
   \caption{Complexity comparison across sequence modeling architectures (Vaswani et al., 2017~\cite{vaswani2017attention}), where $n$ is sequence length, $d$ is representation dimension, and $k$ is convolution kernel width.}
@@ -777,7 +926,7 @@ As summarized in Table~\ref{tab:complexity}, the Transformer reduced both sequen
 
 With the Transformer architecture in place, OpenAI introduced the Generative Pre-trained Transformer series: \textbf{GPT-1} (117M parameters, Radford et al.\ 2018), \textbf{GPT-2} (1.5B parameters, 2019), and \textbf{GPT-3} (175B parameters, Brown et al.\ 2020~\cite{brown2020language}), alongside Google's \textbf{BERT (Bidirectional Encoder Representations from Transformers)} (Devlin et al.\ 2018~\cite{devlin2018bert}), which reads context from both left and right simultaneously to encode text.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth]{assets/fig_scaling_emergence.png}
   \caption{\textit{Left:} Smooth power-law scaling of test cross-entropy loss $L(C) \propto C^{-\alpha}$ across seven orders of magnitude of compute measured in floating-point operations (FLOPs) (Kaplan et al., 2020~\cite{kaplan2020scaling}; Hoffmann et al., 2022~\cite{hoffmann2022training}). \textit{Right:} Abrupt phase transitions of emergent few-shot reasoning capabilities at the GPT-3 ($10^{23}$ FLOPs) threshold (Wei et al., 2022~\cite{wei2022emergent}).}
@@ -806,7 +955,7 @@ Despite GPT-3's emergent capabilities in 2020, interacting with a raw base pretr
 
 On \textbf{November 30, 2022}, OpenAI released \textbf{ChatGPT}, building directly upon the \textbf{InstructGPT} methodology developed by \textbf{Long Ouyang et al.\ (2022)}~\cite{ouyang2022training} and the \textbf{Reinforcement Learning from Human Feedback (RLHF)} framework introduced by \textbf{Paul Christiano et al.\ (2017)}~\cite{christiano2017deep}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{assets/fig_rlhf_chatgpt.png}
   \caption{The four-stage post-training pipeline that transformed a raw next-token-predicting Transformer into ChatGPT: Base Pretraining, Supervised Fine-Tuning (SFT), Bradley-Terry Reward Modeling, and Reinforcement Learning from Human Feedback (RLHF via PPO/DPO).}
@@ -840,7 +989,7 @@ By aligning the vast latent world knowledge of a pretrained Transformer with hum
 
 While early ChatGPT popularized single-turn conversational question answering, a passive chat interface remains fundamentally constrained: the model emits tokens in a single open-loop pass ("System 1" fast reflexive generation), cannot inspect external state, cannot execute code to verify its math, and cannot recover if an early token takes a wrong reasoning branch.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth]{assets/fig_agentic_workflows.png}
   \caption{Architectural evolution from open-loop single-turn chatbots (2022) to closed-loop autonomous agentic workflows (2024--2026+) integrating planning, tool execution, environment observation, and persistent memory.}
@@ -874,7 +1023,7 @@ Standing in November 2026, we can view the 75-year trajectory from Alan Turing's
   \item \textbf{IV.\ Self-Supervised Transformers, GPU Scaling Laws, and Autonomous Agents (2017--2026+):} Co-designed for massively parallel GPU Tensor Cores, the \textbf{2017 Transformer} collapsed sequential execution and attention path length to $O(1)$, unlocking self-supervised next-token pretraining across tens of trillions of raw internet tokens, power-law and Chinchilla compute scaling ($C \approx 6ND$, $D^* \approx 20N^*$), emergent reasoning capabilities in GPT-3+, instruction alignment via \textbf{RLHF (PPO/DPO)} in \textbf{ChatGPT (2022)}, and closed-loop \textbf{autonomous agents} combining Chain-of-Thought deliberation, ReAct tool execution, and standardized protocols (MCP).
 \end{enumerate}
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \begingroup
   \footnotesize
@@ -901,14 +1050,14 @@ Standing in November 2026, we can view the 75-year trajectory from Alan Turing's
 
 Across all four paradigms, the decisive engineering rupture lies between Paradigm~I's deterministic evaluation and Paradigm~IV's stochastic conditional generation (Figure~\ref{fig:determinism} and Table~\ref{tab:determinism}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth]{assets/fig_determinism_shift.png}
   \caption{The paradigm shift from classical deterministic computing $y = f(x)$ (\textit{left}) to non-deterministic conditional sampling $y \sim P_\theta(y \mid x, T)$ in Large Language Models (\textit{right}).}
   \label{fig:determinism}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \small
   \caption{Structural comparison between Deterministic Symbolic AI and Non-Deterministic Large Language Models.}
