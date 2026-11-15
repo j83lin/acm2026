@@ -3,7 +3,7 @@
 **Orange County ACM Chapter Presentation & Monograph Package**  
 *Date:* November 18, 2026
 
-This repository contains the complete presentation materials, companion monograph, speaker delivery guide, and asset generation pipeline for the Orange County ACM Chapter technical presentation exploring the 75-year trajectory of Artificial Intelligence—tracing its evolution from symbolic determinism to contemporary Large Language Models and agentic workflows.
+This repository contains the complete presentation deck, companion monograph, speaker delivery guide, archival media, and programmatic diagram pipeline for the Orange County ACM Chapter technical presentation exploring the 75-year trajectory of Artificial Intelligence—tracing its evolution from symbolic determinism to Statistical Machine Learning, Deep Learning, Large Language Models, and autonomous agentic workflows.
 
 ---
 
@@ -11,95 +11,122 @@ This repository contains the complete presentation materials, companion monograp
 
 ```text
 .
-├── assets/                  # Visual assets: historical photos and generated diagrams
-│   ├── dartmouth.jpg        # 1956 Dartmouth Summer Research Project on AI
-│   ├── deepblue.jpg         # IBM Deep Blue hardware
-│   ├── eliza.png            # ELIZA symbolic chatterbot interface (1966)
-│   ├── ibm_watson_jeopardy.png # IBM Watson Jeopardy! broadcast with Ken Jennings (2011)
-│   ├── kasparov.jpg         # Garry Kasparov portrait
-│   ├── kasparov_deepblue_match.png # Garry Kasparov vs. Deep Blue May 1997 rematch
-│   ├── turing.jpg           # Alan Turing portrait
-│   └── fig_*.png            # Programmatically generated conceptual & architectural figures
+├── .vscode/
+│   └── settings.json                # Workspace LaTeX/editor build settings
+├── assets/                          # Visual assets: archival media and generated diagrams
+│   ├── dartmouth.jpg                # 1956 Dartmouth Workshop / John McCarthy photo
+│   ├── deepblue.jpg                 # IBM Deep Blue hardware photo
+│   ├── eliza.png                    # ELIZA terminal transcript (1966)
+│   ├── ibm_watson_jeopardy.png      # IBM Watson Jeopardy! exhibition stage (2011)
+│   ├── imagenet_grid.jpg            # 5x5 ImageNet (ILSVRC-2012) class sample grid
+│   ├── kasparov.jpg                 # Garry Kasparov portrait
+│   ├── kasparov_deepblue_match.png  # Garry Kasparov vs. Deep Blue rematch (May 1997)
+│   ├── turing.jpg                   # Alan M. Turing portrait
+│   └── fig_*.png                    # 13 programmatically generated conceptual figures
 │
-├── gemini/                  # Archived reference monograph iterations and imported PDFs
-│   ├── gemini-01.pdf        # Monograph draft iteration 1 (18 pages)
-│   ├── gemini-02.pdf        # Monograph draft iteration 2 (19 pages)
-│   └── gemini-03.pdf        # Comprehensive reference monograph (20 pages, Oct 31, 2026)
+├── gemini/                          # Archived reference monograph drafts
+│   ├── gemini-01.pdf                # Monograph draft iteration 1
+│   ├── gemini-02.pdf                # Monograph draft iteration 2
+│   └── gemini-03.pdf                # Reference monograph draft (Oct 31, 2026)
 │
-├── generate_diagrams.py     # Python script to generate all conceptual figures in assets/
+├── generate_diagrams.py             # Python script generating all 13 fig_*.png assets
 │
-├── slides.md                # Marp Markdown presentation deck (16:9 aspect ratio)
-├── slides.tex               # LaTeX Beamer presentation deck (Madrid theme, 16:9)
-├── slides.pdf               # Pre-compiled presentation slides PDF
+├── slides.tex                       # LaTeX Beamer deck (Madrid theme, 16:9, 18 frames)
+├── slides.pdf                       # Pre-compiled presentation slides PDF (18 pages)
+├── slides.md                        # Legacy Marp Markdown deck draft (16:9)
 │
-├── monograph.tex            # In-depth academic companion monograph in LaTeX
-├── monograph.pdf            # Pre-compiled companion monograph PDF
+├── monograph.tex                    # Companion academic monograph in LaTeX
+├── monograph.pdf                    # Pre-compiled companion monograph PDF (32 pages)
 │
-├── speaker_notes.md         # 60-minute delivery guide with slide-by-slide pacing and Q&A prep
-├── speaker_notes.tex        # LaTeX source for printable speaker delivery notes
-├── speaker_notes.pdf        # Ready-to-print speaker delivery guide PDF
+├── speaker_notes.tex                # LaTeX source for printable 60-minute delivery guide
+├── speaker_notes.pdf                # Pre-compiled printable speaker notes PDF (25 pages)
+├── speaker_notes.md                 # Markdown 60-minute delivery guide with pacing & Q&A
 │
-├── pyproject.toml           # Python project definition and dependency manifest (uv/PEP 621)
-├── uv.lock                  # Pinned dependency lockfile
-├── .python-version          # Python version specification (3.12)
-├── .gitignore               # Ignored build artifacts, caches, and virtual environments
-└── README.md                # Repository overview and documentation
+├── GEMINI.md                        # Project workspace instructions & style rules
+├── pyproject.toml                   # Python project & dependency manifest (uv / PEP 621)
+├── uv.lock                          # Pinned Python dependency lockfile
+├── .python-version                  # Python version specification (3.12)
+├── .gitignore                       # Ignored caches, virtual environments, and build files
+└── README.md                        # Repository overview and build documentation
 ```
+
+---
+
+## Presentation & Monograph Structure (Paradigms I–IV)
+
+`slides.tex`, `monograph.tex`, `speaker_notes.tex`, and `speaker_notes.md` follow a synchronized outline organized by how intelligence is constructed across four paradigms:
+
+* **Overview (Section 1 / Slide 1):** Seventy-Five Years of AI Paradigms (`I–IV`)
+* **I. Symbolic AI (1950–1997) — Section 2 / Slides 2–5:**
+  * Alan Turing & The Imitation Game (1950)
+  * 1956 Dartmouth Workshop, Physical Symbol System Hypothesis, Logic Theorist, GPS & McCarthy's Lisp (1958)
+  * ELIZA Symbolic Pattern Matching (1966)
+  * Structural Limits (Combinatorial Explosion, Frame & Qualification Problems, Moravec's Paradox) and the First (1974–1980) & Second (1987–1993) AI Winters
+  * Garry Kasparov vs. IBM Deep Blue (1997) — hardware-accelerated deterministic search
+* **II. Statistical Machine Learning and Feature Engineering (1990s–2011) — Section 3 / Slides 6–7:**
+  * Supervised Statistical ML (Vapnik–Chervonenkis Theory, Logistic Regression, SVMs, Random Forests, Gradient Boosting) & manual feature descriptors (SIFT, HOG, MFCCs, TF-IDF)
+  * IBM Watson on *Jeopardy!* (2011) — DeepQA feature extraction feeding supervised regularized Logistic Regression
+* **III. Connectionism and Deep Representation Learning (1958 Roots to 2010s) — Section 4 / Slides 8–12:**
+  * Frank Rosenblatt's Perceptron (1958) & the Minsky–Papert XOR Impasse (1969)
+  * Gradient Descent & Backpropagation (1986)
+  * AlexNet (2012, ImageNet 1,000 classes at 224x224x3 RGB), ResNet (2015), & the Shift to Unsupervised/Self-Supervised Learning
+  * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs)
+  * Word Vectors (Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
+* **IV. Transformers, Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
+  * The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product & Multi-Head Self-Attention)
+  * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$) + Emergent Abilities in GPT-3+
+  * Release of ChatGPT (Nov 2022) & Human-Feedback Alignment (SFT, Reward Modeling, RLHF via PPO/DPO)
+  * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP)
+* **Epilogue / Conclusion (Section 6 / Slide 17):**
+  * Structural transition from determinism ($y = f(x)$) to non-deterministic conditional sampling ($y \sim P_\theta(y \mid x, T)$) and Neuro-Symbolic verification harnesses
 
 ---
 
 ## File Contents & Purpose
 
 ### 1. Presentation Decks & Delivery
-* **`slides.md`**: Presentation slides written in [Marp](https://marp.app/) Markdown format. Includes styling, custom colors, layouts, and slide-by-slide pacing markers.
-* **`slides.tex`**: Full LaTeX Beamer presentation version (`aspectratio=169`, `Madrid` theme) with customized ACM color palette.
-* **`slides.pdf`**: Ready-to-present, pre-compiled PDF export of the slides.
-* **`speaker_notes.md`**: A comprehensive delivery manual for a 60-minute session (50 minutes keynote + 10 minutes Q&A), detailing timing benchmarks, speaker scripts, key points, slide transitions, and anticipated audience questions.
+* **`slides.tex` & `slides.pdf`**: Primary 18-frame LaTeX Beamer presentation (`aspectratio=169`, `Madrid` theme) with an ACM color palette, TikZ flowcharts, archival photographs, and embedded figures.
+* **`slides.md`**: Earlier [Marp](https://marp.app/) Markdown slide deck draft (`16:9` aspect ratio).
+* **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A.
 
-### 2. Companion Monograph & Reference Iterations
-* **`monograph.tex`**: A publication-grade companion article documenting the historical transitions, mathematical formulations (gradient descent, backpropagation, self-attention, RLHF), and theoretical underpinnings of the paradigm shift.
-* **`monograph.pdf`**: Pre-compiled PDF monograph formatted for distribution or printing.
-* **`gemini/`**: Directory containing previous reference monograph iterations and imported PDFs:
-  * `gemini-01.pdf`: Monograph draft iteration 1 (18 pages)
-  * `gemini-02.pdf`: Monograph draft iteration 2 (19 pages)
-  * `gemini-03.pdf`: Comprehensive reference monograph on the evolution of machine intelligence (20 pages, dated October 31, 2026)
+### 2. Companion Monograph & Reference Drafts
+* **`monograph.tex` & `monograph.pdf`**: 32-page companion monograph containing mathematical derivations, historical context, complexity/comparison tables, and bibliographic references.
+* **`gemini/`**: Previous monograph reference iterations (`gemini-01.pdf`, `gemini-02.pdf`, `gemini-03.pdf`).
 
-### 3. Diagram Generation & Visual Assets
-* **`generate_diagrams.py`**: A Python script using `matplotlib` and `numpy` that deterministically renders all architectural diagrams:
-  * `fig_turing_test.png`: The Imitation Game configuration
-  * `fig_perceptron.png`: Single-layer Rosenblatt Perceptron architecture
-  * `fig_statistical_ml.png`: Feature engineering vs. classifier workflow
-  * `fig_backprop_gd.png`: Loss surface optimization and backpropagation flow
-  * `fig_alexnet_shift.png`: Self-supervised representations vs. hand-crafted features
-  * `fig_cnn_rnn_gan.png`: Deep learning architectural archetypes
-  * `fig_embeddings_seq2seq.png`: Dense vector semantics and encoder-decoder alignment
-  * `fig_transformer.png`: Multi-Head Scaled Dot-Product Self-Attention mechanics
-  * `fig_scaling_emergence.png`: Chinchilla scaling laws and emergent capabilities
-  * `fig_rlhf_chatgpt.png`: Three-phase RLHF alignment pipeline (SFT, Reward Model, PPO)
-  * `fig_agentic_workflows.png`: Tool use, planning, memory, and autonomous agency
-  * `fig_determinism_shift.png`: Classical programming vs. probabilistic model inference
-  * `fig_paradigm_timeline.png`: High-level 1950–2026 milestone chronology
-* **`assets/`**: Contains the generated diagram images plus curated historical archival photographs.
+### 3. Diagram Generation & Visual Assets (`generate_diagrams.py`, `assets/`)
+* **`generate_diagrams.py`**: Python script using `matplotlib` and `numpy` that deterministically renders all 13 `fig_*.png` diagrams into `assets/`:
+  * `fig_paradigm_timeline.png`: High-level 1950–2026+ four-paradigm chronology
+  * `fig_turing_test.png`: Alan Turing's 1950 Imitation Game teleprinter setup
+  * `fig_statistical_ml.png`: Feature-engineered supervised ML pipeline & SVM hyperplane
+  * `fig_perceptron.png`: Single-layer Rosenblatt Perceptron & 1969 XOR non-separability
+  * `fig_backprop_gd.png`: Gradient descent surface & multi-layer backpropagation flow
+  * `fig_alexnet_shift.png`: ImageNet error drop (AlexNet/ResNet) vs. self-supervised scaling
+  * `fig_cnn_rnn_gan.png`: CNN, RNN/LSTM, and GAN architectural comparison
+  * `fig_embeddings_seq2seq.png`: Word2Vec vector arithmetic & Seq2Seq context bottleneck
+  * `fig_transformer.png`: Scaled Dot-Product Attention & Transformer Block architecture
+  * `fig_scaling_emergence.png`: Power-law compute scaling vs. emergent phase transitions
+  * `fig_rlhf_chatgpt.png`: Four-stage post-training RLHF alignment pipeline (SFT, RM, PPO/DPO)
+  * `fig_agentic_workflows.png`: Open-loop chatbot vs. closed-loop agentic ReAct workflow
+  * `fig_determinism_shift.png`: Classical deterministic computing vs. stochastic LLM sampling
+* **`assets/` archival & dataset media**: `turing.jpg`, `dartmouth.jpg`, `eliza.png`, `kasparov.jpg`, `deepblue.jpg`, `kasparov_deepblue_match.png`, `ibm_watson_jeopardy.png`, and `imagenet_grid.jpg`.
 
 ---
 
 ## How to Build & Re-generate
 
 ### Python Environment (Diagram Generator)
-This project uses [`uv`](https://github.com/astral-sh/uv) for fast, reproducible Python dependency management.
+This project uses [`uv`](https://github.com/astral-sh/uv) for reproducible Python dependency management.
 
-To regenerate all diagrams:
 ```bash
-# Run the diagram generator using uv:
+# Regenerate all 13 fig_*.png diagrams in assets/:
 uv run python generate_diagrams.py
 ```
-*(Alternatively, using standard virtualenv: `pip install matplotlib numpy` then `python generate_diagrams.py`)*
 
 ### Compiling LaTeX Documents
-To compile the Beamer presentation or companion monograph from source:
+To compile the Beamer slides, companion monograph, or printable speaker notes from source:
 
 ```bash
-# Using tectonic (standalone engine installed locally):
+# Using tectonic:
 tectonic slides.tex
 tectonic monograph.tex
 tectonic speaker_notes.tex
@@ -110,9 +137,7 @@ pdflatex monograph.tex && pdflatex monograph.tex
 pdflatex speaker_notes.tex && pdflatex speaker_notes.tex
 ```
 
-### Rendering Marp Slides (Optional)
-If using the Marp CLI to compile `slides.md` into PDF or HTML:
+### Rendering Legacy Marp Slides (Optional)
 ```bash
 npx @marp-team/marp-cli@latest slides.md --pdf --allow-local-files -o slides.pdf
 ```
-
