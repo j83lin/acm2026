@@ -41,15 +41,15 @@
 %----------------------------------------------------------------------------------------
 % SLIDE 1: 75 YEARS OF AI PARADIGMS
 %----------------------------------------------------------------------------------------
-\begin{frame}{1. Seventy-Five Years of AI Paradigms}
+\begin{frame}{1. Seventy-Five Years of Artificial Intelligence (AI) Paradigms}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_paradigm_timeline.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.84\textwidth,height=3.1cm,keepaspectratio]{assets/fig_paradigm_timeline.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{1950s--1980s:} Hand-coded rules, symbolic logic \& expert systems
-    \item \textbf{1990s--2000s:} Statistical learning \& engineered features (SVMs, ensembles)
-    \item \textbf{2010s:} Deep neural representation learning on GPUs
-    \item \textbf{2017--2026+:} Self-attention, scaling laws, RLHF \& agentic workflows
+    \item \textbf{I. Symbolic AI (1950--1997):} Hand-coded rules \& search trees (Turing, Dartmouth, ELIZA, Deep Blue)
+    \item \textbf{II. Statistical Machine Learning (1990s--2011):} Human-engineered features + supervised classifiers (Support Vector Machines [SVMs], Ensembles, IBM Watson)
+    \item \textbf{III. Deep Learning (1958 Roots $\rightarrow$ 2010s):} End-to-end learned neural representations (Perceptron, Backprop, AlexNet, CNNs, RNNs, Word2Vec)
+    \item \textbf{IV. Large Language Models [LLMs] \& Agents (2017--2026+):} Self-attention, scaling laws, Reinforcement Learning from Human Feedback (RLHF) \& agentic workflows
   \end{itemize}
 \end{frame}
 
@@ -57,11 +57,12 @@
 % SLIDE 2: ALAN TURING & THE TURING TEST
 %----------------------------------------------------------------------------------------
 \begin{frame}{2. Alan Turing \& The Imitation Game (1950)}
+  \framesubtitle{I. Symbolic AI (1950--1997) --- Framing the Behavioral Goal}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.62\textwidth}
   \centering
-        \includegraphics[width=0.92\textwidth,height=3.0cm,keepaspectratio]{assets/fig_turing_test.png}
-      \vspace{0.15cm}
+        \includegraphics[width=0.92\textwidth,height=2.8cm,keepaspectratio]{assets/fig_turing_test.png}
+      \vspace{0.12cm}
       \begin{itemize}\small\setlength{\itemsep}{2pt}
         \item \textit{``Can machines think?''} --- \textbf{Mind (1950)}
         \item Operational behavioral test replaces metaphysics
@@ -70,7 +71,7 @@
     \end{column}
     \begin{column}{0.35\textwidth}
       \centering
-      \includegraphics[height=3.9cm,keepaspectratio]{assets/turing.jpg}\\[0.1cm]
+      \includegraphics[height=3.6cm,keepaspectratio]{assets/turing.jpg}\\[0.1cm]
       \scriptsize \textbf{Alan M. Turing (1912--1954)}
     \end{column}
   \end{columns}
@@ -80,30 +81,31 @@
 % SLIDE 3: DARTMOUTH WORKSHOP (1956)
 %----------------------------------------------------------------------------------------
 \begin{frame}{3. Dartmouth Workshop: Coining ``Artificial Intelligence'' (1956)}
+  \framesubtitle{I. Symbolic AI (1950--1997) --- Formal Axioms \& Logic Trees}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.62\textwidth}
-      \vspace{0.05cm}
+      \vspace{0.02cm}
       \begin{tikzpicture}[
-        node distance=0.20cm,
-        box/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!6, thick, minimum width=7.2cm, minimum height=0.60cm, align=center, font=\scriptsize\bfseries}
+        node distance=0.16cm,
+        box/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!6, thick, minimum width=7.2cm, minimum height=0.55cm, align=center, font=\scriptsize\bfseries}
       ]
         \node[box] (n1) {1956 Dartmouth Workshop (McCarthy, Minsky, Shannon, Rochester)};
         \node[box, below=of n1] (n2) {Physical Symbol System Hypothesis (Newell \& Simon)};
-        \node[box, below=of n2] (n3) {Logic Theorist \& General Problem Solver (GPS)};
-        \node[box, fill=red!8, draw=red!70!black, below=of n3] (n4) {Combinatorial Explosion $\longrightarrow$ First AI Winter (1974)};
+        \node[box, below=of n2] (n3) {Logic Theorist, General Problem Solver \& McCarthy's Lisp (1958)};
+        \node[box, fill=red!8, draw=red!70!black, below=of n3] (n4) {Combinatorial Explosion $\longrightarrow$ AI Winters (1974, 1987)};
         \draw[-{Stealth[length=2mm]}, thick, accentblue] (n1) -- (n2);
         \draw[-{Stealth[length=2mm]}, thick, accentblue] (n2) -- (n3);
         \draw[-{Stealth[length=2mm]}, thick, red!70!black] (n3) -- (n4);
       \end{tikzpicture}
-      \vspace{0.1cm}
+      \vspace{0.08cm}
       \begin{itemize}\small\setlength{\itemsep}{1pt}
-        \item \textbf{Conjecture:} Intelligence reducible to formal symbolic axioms
+        \item \textbf{Symbolic Logic \& Lisp (1958):} McCarthy invents \textbf{Lisp} S-expressions \texttt{(op arg1 arg2)} to manipulate symbolic rules as data
         \item \textbf{Limit:} Open-world ambiguity defies rigid hand-coded rules
       \end{itemize}
     \end{column}
     \begin{column}{0.35\textwidth}
       \centering
-      \includegraphics[height=3.9cm,keepaspectratio]{assets/dartmouth.jpg}\\[0.1cm]
+      \includegraphics[height=3.6cm,keepaspectratio]{assets/dartmouth.jpg}\\[0.1cm]
       \scriptsize \textbf{John McCarthy (1927--2011)}\\Coined ``Artificial Intelligence''
     \end{column}
   \end{columns}
@@ -113,15 +115,16 @@
 % SLIDE 4: ELIZA & SYMBOLIC AI (1966)
 %----------------------------------------------------------------------------------------
 \begin{frame}{4. ELIZA: Symbolic Pattern Matching (1966)}
+  \framesubtitle{I. Symbolic AI (1950--1997) --- Track 1: Hand-Coded Rules in Language}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.54\textwidth}
       \begin{itemize}\small\setlength{\itemsep}{1pt}
-        \item \textbf{Joseph Weizenbaum (MIT, 1966):} \texttt{DOCTOR} Rogerian psychotherapist script
-        \item \textbf{Deterministic Rules:} Keyword priority queue + regex-style decomposition
-        \item \textbf{Zero Comprehension:} No world model, no memory, no learned weights
+        \item \textbf{Joseph Weizenbaum (Massachusetts Institute of Technology, 1966):} \texttt{DOCTOR} Rogerian psychotherapist script
+        \item \textbf{Symbolic List Rules in Language:} Keyword priority queue + S-expression-style decomposition templates
+        \item \textbf{Zero Comprehension:} No world model, no memory, no learned weights --- fails outside scripted rules
         \item \textbf{The ELIZA Effect:} Humans project empathy onto fluent syntax
       \end{itemize}
-      \vspace{0.1cm}
+      \vspace{0.08cm}
       \begin{block}{\scriptsize Symbolic Transformation Rule}
         \scriptsize \texttt{Decomp: (0 YOU 0 ME)}\\
         \texttt{Reassm: (WHAT MAKES YOU THINK I 3 YOU?)}
@@ -129,92 +132,97 @@
     \end{column}
     \begin{column}{0.44\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=3.9cm,keepaspectratio]{assets/eliza.png}\\[0.1cm]
+      \includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{assets/eliza.png}\\[0.08cm]
       \scriptsize \textbf{Authentic ELIZA Terminal Transcript (1966)}
     \end{column}
   \end{columns}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-% SLIDE 5: THE PERCEPTRON (1958)
+% SLIDE 5: KASPAROV VS DEEP BLUE (1997)
 %----------------------------------------------------------------------------------------
-\begin{frame}{5. The Rosenblatt Perceptron \& Connectionism (1958)}
-  \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_perceptron.png}
-  \vspace{0.15cm}
-  \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Frank Rosenblatt (1958):} Linear threshold unit $\hat{y} = \Theta(w^\top x + b)$
-    \item \textbf{Minsky \& Papert (\textit{Perceptrons}, 1969):} Proved single-layer nets cannot solve \textbf{XOR}
-    \item Triggered a decade-long freeze on neural network research
-  \end{itemize}
-\end{frame}
-
-%----------------------------------------------------------------------------------------
-% SLIDE 6: KASPAROV VS DEEP BLUE (1997)
-%----------------------------------------------------------------------------------------
-\begin{frame}{6. Garry Kasparov vs. IBM Deep Blue (1997)}
+\begin{frame}{5. Garry Kasparov vs. IBM Deep Blue (1997)}
+  \framesubtitle{I. Symbolic AI (1950--1997) --- Track 2: Brute-Force Logic Trees in Chess}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.52\textwidth}
       \begin{itemize}\small\setlength{\itemsep}{2pt}
         \item \textbf{May 1997:} Defeated World Champion Garry Kasparov ($3.5 - 2.5$)
-        \item \textbf{Hardware Scale:} 30-node RS/6000 SP + \textbf{480 custom VLSI chess chips}
-        \item \textbf{200 Million Positions/Sec:} Parallel $\alpha$-$\beta$ minimax search + 8,000 hand-tuned weights
-        \item \textbf{Closed-World Triumph:} Zero statistical learning; zero transfer outside $8 \times 8$ chess
+        \item \textbf{Hardware Scale:} 30-node RS/6000 SP + \textbf{480 custom Very-Large-Scale Integration (VLSI) chess chips}
+        \item \textbf{Apex of Symbolic Search:} Where ELIZA's rules failed open language, 200M-pos/sec $\alpha$-$\beta$ minimax trees + 8,000 hand-tuned weights conquered formal chess
+        \item \textbf{Closed-World Ceiling of I (Symbolic AI):} Zero statistical learning; zero transfer outside $8 \times 8$ chess
       \end{itemize}
     \end{column}
     \begin{column}{0.45\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=3.8cm,keepaspectratio]{assets/kasparov_deepblue_match.png}\\[0.1cm]
+      \includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{assets/kasparov_deepblue_match.png}\\[0.08cm]
       \scriptsize \textbf{Garry Kasparov vs.\ Deep Blue (May 1997 Match)}
     \end{column}
   \end{columns}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-% SLIDE 7: STATISTICAL MACHINE LEARNING (1990s-2000s)
+% SLIDE 6: STATISTICAL MACHINE LEARNING (1990s-2000s)
 %----------------------------------------------------------------------------------------
-\begin{frame}{7. Supervised Statistical Machine Learning (1990s--2000s)}
+\begin{frame}{6. Supervised Statistical Machine Learning (1990s--2000s)}
+  \framesubtitle{II. Statistical ML (1990s--2011) --- Hand-Crafted Features + Supervised Classifiers}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_statistical_ml.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_statistical_ml.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Mathematical Rigor:} Vapnik's \textbf{SVMs} (Kernel Trick), Breiman's \textbf{Random Forests}, Gradient Boosting
-    \item \textbf{The Bottleneck:} Relied on domain-specific \textbf{human feature engineering} ($\phi(x)$: SIFT, HOG, TF-IDF)
+    \item \textbf{II. The Statistical ML Recipe:} Replace brittle rules with human-engineered features $\phi(x)$ + classifiers trained on labels (Logistic Regression, Support Vector Machines [SVMs], Random Forests, Gradient Boosting)
+    \item \textbf{The Bottleneck:} Required manual \textbf{feature engineering} (Scale-Invariant Feature Transform [SIFT], Histograms of Oriented Gradients [HOG], Term Frequency--Inverse Document Frequency [TF-IDF])
   \end{itemize}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
-% SLIDE 8: IBM WATSON & JEOPARDY! (2011)
+% SLIDE 7: IBM WATSON & JEOPARDY! (2011)
 %----------------------------------------------------------------------------------------
-\begin{frame}{8. IBM Watson Wins \textit{Jeopardy!} (2011)}
+\begin{frame}{7. IBM Watson Wins \textit{Jeopardy!} (2011)}
+  \framesubtitle{II. Statistical ML (1990s--2011) --- Supervised Feature Engineering Applied to Open Language}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.53\textwidth}
       \begin{itemize}\small\setlength{\itemsep}{2pt}
         \item \textbf{February 2011:} Defeated Ken Jennings \& Brad Rutter (\$77,147)
-        \item \textbf{DeepQA Architecture:} 100+ parallel candidate extractors + \textbf{Logistic Regression} meta-classifier
-        \item \textbf{Compute:} 2,880 POWER7 cores, 15 TB RAM (200M pages offline)
-        \item \textbf{Peak Feature Engineering:} Hybrid symbolic/statistical NLP before end-to-end deep learning
+        \item \textbf{II. Statistical ML in Action:} Puns and riddles broke symbolic rules (I), so Watson extracted \textbf{500+ hand-crafted features} per clue into a trained \textbf{Supervised Logistic Regression} classifier predicting $P(\text{correct})$
+        \item \textbf{Compute:} 2,880 POWER7 cores, 15 terabytes of memory (200M pages offline)
+        \item \textbf{Ceiling of II (Statistical ML):} Years of manual feature engineering across 100+ modules
       \end{itemize}
     \end{column}
     \begin{column}{0.45\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=3.8cm,keepaspectratio]{assets/ibm_watson_jeopardy.png}\\[0.1cm]
+      \includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{assets/ibm_watson_jeopardy.png}\\[0.08cm]
       \scriptsize \textbf{IBM Watson on the \textit{Jeopardy!} Stage (2011)}
     \end{column}
   \end{columns}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
+% SLIDE 8: THE PERCEPTRON (1958)
+%----------------------------------------------------------------------------------------
+\begin{frame}{8. Neural Origins: Rosenblatt Perceptron (1958)}
+  \framesubtitle{III. Deep Learning (1958 Roots $\rightarrow$ 2010s) --- Learning Features via Artificial Neurons (1958--1969)}
+  \centering
+    \includegraphics[width=0.82\textwidth,height=2.95cm,keepaspectratio]{assets/fig_perceptron.png}
+  \vspace{0.10cm}
+  \begin{itemize}\small\setlength{\itemsep}{2pt}
+    \item \textbf{Escaping Manual Features (1958):} Frank Rosenblatt's Perceptron learned weights directly from raw inputs via $\hat{y} = \Theta(w^\top x + b)$
+    \item \textbf{Minsky \& Papert (\textit{Perceptrons}, 1969):} Proved single-layer nets cannot solve \textbf{exclusive-OR (XOR)}
+    \item \textbf{Decade-Long Freeze:} Learning complex features required training \textbf{multi-layer} neural networks
+  \end{itemize}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
 % SLIDE 9: GRADIENT DESCENT & BACKPROPAGATION
 %----------------------------------------------------------------------------------------
-\begin{frame}{9. Gradient Descent \& Backpropagation}
+\begin{frame}{9. Gradient Descent \& Backpropagation (1986)}
+  \framesubtitle{III. Deep Learning (1958 Roots $\rightarrow$ 2010s) --- Multi-Layer Credit Assignment (1986)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_backprop_gd.png}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_backprop_gd.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{The Engine of Representation Learning:} Replaces hand-crafted features with end-to-end optimization
     \item \textbf{Rumelhart, Hinton, \& Williams (1986):} Reverse-mode automatic differentiation via the multivariable chain rule
-    \item \textbf{The Core of AlexNet \& LLMs:} Computes exact credit assignment $\nabla_\theta \mathcal{L}$ across deep layers in $\mathcal{O}(\text{forward pass})$ time
+    \item \textbf{The Core of AlexNet \& Large Language Models (LLMs):} Computes exact credit assignment $\nabla_\theta \mathcal{L}$ across deep layers in $\mathcal{O}(\text{forward pass})$ time
   \end{itemize}
 \end{frame}
 
@@ -222,11 +230,19 @@
 % SLIDE 10: ALEXNET & SHIFT TO SELF-SUPERVISED LEARNING
 %----------------------------------------------------------------------------------------
 \begin{frame}{10. AlexNet (2012) \& Shift to Unsupervised/Self-Supervised Learning}
+  \framesubtitle{III. Deep Learning (1958 Roots $\rightarrow$ 2010s) --- The 2012 GPU \& ImageNet Breakthrough}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_alexnet_shift.png}
-  \vspace{0.15cm}
+  \begin{minipage}[c]{0.68\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=3.3cm,keepaspectratio]{assets/fig_alexnet_shift.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.29\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=3.3cm,keepaspectratio]{assets/imagenet_grid.jpg}
+  \end{minipage}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{AlexNet (2012):} Dropped ImageNet error from \textbf{25.8\% $\rightarrow$ 15.3\%} using two GTX 580 GPUs
+    \item \textbf{AlexNet (2012):} Trained on 1.2M labeled ImageNet photos (1,000 classes); cut error \textbf{25.8\% $\rightarrow$ 15.3\%} on two NVIDIA GTX 580 Graphics Processing Units (GPUs)
     \item \textbf{How Unsupervised Overtook Supervised:} Self-supervision uses raw data as its own label ($P(x_t \mid x_{<t})$), scaling from $10^6$ human labels to \textbf{trillions of web tokens}
   \end{itemize}
 \end{frame}
@@ -234,14 +250,15 @@
 %----------------------------------------------------------------------------------------
 % SLIDE 11: CNNs, RNNs, AND GANs
 %----------------------------------------------------------------------------------------
-\begin{frame}{11. Deep Learning Architectures: CNNs, RNNs \& GANs}
+\begin{frame}{11. Core Deep Learning Architectures}
+  \framesubtitle{III. Deep Learning (1958 Roots $\rightarrow$ 2010s) --- Spatial, Sequential \& Generative Architectures (2012--2014)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_cnn_rnn_gan.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_cnn_rnn_gan.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{CNNs (LeCun):} Spatial hierarchy \& translation invariance for vision
-    \item \textbf{RNNs / LSTMs:} Sequential state $h_t$ --- bottlenecked by $O(T)$ serial steps \& vanishing gradients
-    \item \textbf{GANs (Goodfellow 2014):} Adversarial game $\min_G \max_D V(D,G)$ for distribution synthesis
+    \item \textbf{Convolutional Neural Networks (CNNs, LeCun):} Spatial hierarchy \& translation invariance for vision
+    \item \textbf{Recurrent Neural Networks (RNNs) / Long Short-Term Memory (LSTMs):} Sequential state $h_t$ --- bottlenecked by $O(T)$ serial steps \& vanishing gradients
+    \item \textbf{Generative Adversarial Networks (GANs, Goodfellow 2014):} Adversarial game $\min_G \max_D V(D,G)$ for distribution synthesis
   \end{itemize}
 \end{frame}
 
@@ -249,12 +266,13 @@
 % SLIDE 12: WORD EMBEDDINGS & SEQ2SEQ
 %----------------------------------------------------------------------------------------
 \begin{frame}{12. Word Vectors \& Sequence-to-Sequence Models (2013--2014)}
+  \framesubtitle{III. Deep Learning (1958 Roots $\rightarrow$ 2010s) --- Continuous Word Vectors \& RNN Bottleneck (2013--2014)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_embeddings_seq2seq.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_embeddings_seq2seq.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Word2Vec (Mikolov 2013) \& GloVe:} Turning discrete words into continuous vector math
-    \item \textbf{Seq2Seq Bottleneck (2014):} Compressing long sentences into a single fixed vector $c$ loses context
+    \item \textbf{Word2Vec (Mikolov 2013) \& Global Vectors (GloVe):} Turning discrete words into continuous vector math
+    \item \textbf{Sequence-to-Sequence (Seq2Seq) Bottleneck (2014):} Compressing long sentences into a single fixed vector $c$ loses context
   \end{itemize}
 \end{frame}
 
@@ -262,9 +280,10 @@
 % SLIDE 13: TRANSFORMERS & ATTENTION (2017)
 %----------------------------------------------------------------------------------------
 \begin{frame}{13. Transformers: \textit{``Attention Is All You Need''} (2017)}
+  \framesubtitle{IV. LLMs \& Agents (2017--2026+) --- Parallel Self-Attention Replaces Recurrence (2017)}
   \centering
-    \includegraphics[width=0.80\textwidth,height=3.3cm,keepaspectratio]{assets/fig_transformer.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.80\textwidth,height=3.0cm,keepaspectratio]{assets/fig_transformer.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Vaswani et al. (2017):} Replaces recurrence with parallel \textbf{Multi-Head Self-Attention}:
       $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$
@@ -275,26 +294,28 @@
 %----------------------------------------------------------------------------------------
 % SLIDE 14: GPU SCALING LAWS & EMERGENCE (GPT-3+)
 %----------------------------------------------------------------------------------------
-\begin{frame}{14. GPU Scaling Laws \& Emergent Intelligence (GPT-3+)}
+\begin{frame}{14. GPU Scaling Laws \& Emergent Intelligence}
+  \framesubtitle{IV. LLMs \& Agents (2017--2026+) --- Power-Law Scaling \& Emergent Capabilities (2020+)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_scaling_emergence.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_scaling_emergence.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Power-Law Scaling (Kaplan 2020; Chinchilla 2022):} Loss decreases predictably with FLOPs $C$, parameters $N$, and tokens $D$
-    \item \textbf{Emergence (GPT-3 175B, Wei et al. 2022):} In-context learning, code, and reasoning appear abruptly at scale
+    \item \textbf{Power-Law Scaling (Kaplan 2020; Chinchilla 2022):} Loss decreases predictably with floating-point operations (FLOPs) $C$, parameters $N$, and tokens $D$
+    \item \textbf{Emergence (Generative Pre-trained Transformer 3 [GPT-3], 175B, Wei et al. 2022):} In-context learning, code, and reasoning appear abruptly at scale
   \end{itemize}
 \end{frame}
 
 %----------------------------------------------------------------------------------------
 % SLIDE 15: CHATGPT & RLHF (2022)
 %----------------------------------------------------------------------------------------
-\begin{frame}{15. Release of ChatGPT \& Alignment via RLHF (Nov 2022)}
+\begin{frame}{15. Release of ChatGPT \& Human-Feedback Alignment (Nov 2022)}
+  \framesubtitle{IV. LLMs \& Agents (2017--2026+) --- Post-Training Alignment via RLHF (Nov 2022)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_rlhf_chatgpt.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_rlhf_chatgpt.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Base LLM vs. Assistant:} Raw next-token predictors autocomplete text; they don't follow user intent
-    \item \textbf{InstructGPT / ChatGPT Pipeline:} Supervised Fine-Tuning (SFT) + Reward Modeling + \textbf{RLHF (PPO / DPO)}
+    \item \textbf{InstructGPT / ChatGPT Pipeline:} Supervised Fine-Tuning (SFT) + Reward Modeling + \textbf{RLHF} (Proximal Policy Optimization / Direct Preference Optimization)
   \end{itemize}
 \end{frame}
 
@@ -302,11 +323,12 @@
 % SLIDE 16: CHATBOTS TO AGENTIC WORKFLOWS
 %----------------------------------------------------------------------------------------
 \begin{frame}{16. From Chatbots to Autonomous Agentic Workflows}
+  \framesubtitle{IV. LLMs \& Agents (2017--2026+) --- Closed-Loop Reasoning, Tools \& Verification (2023--2026+)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_agentic_workflows.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_agentic_workflows.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Closed-Loop Agency (ReAct, Toolformer, MCP):} Plan $\rightarrow$ Execute Tools/Code $\rightarrow$ Observe $\rightarrow$ Reflect
+    \item \textbf{Closed-Loop Agency (Reason + Act [ReAct], Toolformer, Model Context Protocol [MCP]):} Plan $\rightarrow$ Execute Tools/Code $\rightarrow$ Observe $\rightarrow$ Reflect
     \item \textbf{Inference-Time Scaling:} Iterative reasoning and verification over multi-step horizons
   \end{itemize}
 \end{frame}
@@ -315,9 +337,10 @@
 % SLIDE 17: DETERMINISM TO PROBABILISTIC INTELLIGENCE
 %----------------------------------------------------------------------------------------
 \begin{frame}{17. Epilogue: From Determinism to Probabilistic Intelligence}
+  \framesubtitle{Synthesis Across All Four Paradigms (1950--2026+)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.3cm,keepaspectratio]{assets/fig_determinism_shift.png}
-  \vspace{0.15cm}
+    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_determinism_shift.png}
+  \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Deterministic Past:} $y = f(x)$ --- Exact rules, formal guarantees, brittle outside closed worlds
     \item \textbf{Probabilistic Present:} $y \sim P_\theta(y \mid x)$ --- Open-world synthesis paired with stochastic variance

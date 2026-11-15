@@ -3,5 +3,36 @@
   "latex-workshop.view.pdf.viewer": "tab",
   "latex-workshop.view.pdf.tab.editorGroup": "current",
   "latex-workshop.view.pdf.spreadMode": 0,
-  "latex-workshop.view.pdf.scrollMode": 0
+  "latex-workshop.view.pdf.scrollMode": 0,
+  "latex-workshop.latex.recipe.default": "tectonic",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "tectonic",
+      "tools": [
+        "tectonic"
+      ]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic",
+      "command": "/home/tezclo/.local/bin/tectonic",
+      "args": [
+        "--synctex",
+        "--keep-logs",
+        "--print",
+        "--outdir",
+        "%OUTDIR%",
+        "%DOC%.tex"
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.formatting.latex": "none",
+  "[latex]": {
+    "editor.formatOnSave": false
+  },
+  "[tex]": {
+    "editor.formatOnSave": false
+  }
 }

@@ -46,14 +46,14 @@ def make_paradigm_timeline():
     ax.axis("off")
 
     eras = [
-        (0.3, "1950s–1980s\nSymbolic AI", "Hand-Coded Rules\nExpert Systems\nLogic Trees", "#dbeafe", BLUE),
-        (2.7, "1990s–2000s\nStatistical ML", "Feature Engineering\nSVMs & Ensembles\nSupervised Fit", "#ccfbf1", TEAL),
-        (5.1, "2010s\nDeep Learning", "Learned Features\nCNNs, RNNs, Word2Vec\nBackprop at Scale", "#fef3c7", AMBER),
-        (7.5, "2017–2026+\nLLMs & Agents", "Self-Attention\nRLHF & Emergence\nAgentic Workflows", "#f3e8ff", PURPLE),
+        (0.3, "I. Symbolic AI\n(1950–1997)", "Hand-Coded Rules & Search\nTuring, Dartmouth, ELIZA\nDeep Blue (Chess Trees)", "#dbeafe", BLUE),
+        (2.7, "II. Statistical ML\n(1990s–2011)", "Human Feature Engineering\nSVMs, Random Forests\nIBM Watson (Jeopardy!)", "#ccfbf1", TEAL),
+        (5.1, "III. Deep Learning\n(1958→2010s)", "Learned Neural Features\nPerceptron & Backprop\nAlexNet, CNNs, RNNs, Word2Vec", "#fef3c7", AMBER),
+        (7.5, "IV. LLMs & Agents\n(2017–2026+)", "Self-Attention & Scaling\nTransformers, GPT-3, RLHF\nChatGPT & Agentic Workflows", "#f3e8ff", PURPLE),
     ]
     for x, title, sub, fc, ec in eras:
-        box(ax, x, 1.9, 2.1, 1.8, title, fc=fc, ec=ec, fontsize=11.5)
-        box(ax, x, 0.35, 2.1, 1.25, sub, fc="#ffffff", ec=ec, fontsize=9.5, weight="normal")
+        box(ax, x, 1.9, 2.1, 1.8, title, fc=fc, ec=ec, fontsize=10.2)
+        box(ax, x, 0.35, 2.1, 1.25, sub, fc="#ffffff", ec=ec, fontsize=8.4, weight="normal")
     for x in [2.4, 4.8, 7.2]:
         arrow(ax, x + 0.02, 2.8, x + 0.28, 2.8, color=DARK, lw=2.5)
     fig.tight_layout()
@@ -129,9 +129,9 @@ def make_statistical_ml():
 
     box(ax1, 0.2, 1.4, 1.3, 1.2, "Raw Data\n$x$", fc="#f1f5f9", ec=SLATE)
     arrow(ax1, 1.5, 2.0, 2.0, 2.0)
-    box(ax1, 2.0, 1.2, 1.9, 1.6, "Human Feature\nEngineering\n$\\phi(x)$\n(SIFT, TF-IDF)", fc="#fef3c7", ec=AMBER, fontsize=9.5)
+    box(ax1, 2.0, 1.2, 1.9, 1.6, "Human Feature\nEngineering\n$\\phi(x)$\n(Hand-Crafted)", fc="#fef3c7", ec=AMBER, fontsize=9.5)
     arrow(ax1, 3.9, 2.0, 4.4, 2.0)
-    box(ax1, 4.4, 1.4, 1.5, 1.2, "Classifier\nSVM / RF /\nBoosted Trees", fc="#dbeafe", ec=BLUE, fontsize=9.5)
+    box(ax1, 4.4, 1.4, 1.5, 1.2, "Classifier\nSVM / Random\nForest / Trees", fc="#dbeafe", ec=BLUE, fontsize=9.5)
 
     # SVM max margin plot
     np.random.seed(7)
@@ -332,16 +332,27 @@ def make_transformer():
 # 10. GPU Scaling Laws & Emergence (GPT-3+)
 def make_scaling_laws():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.1), dpi=220)
-    compute = np.logspace(17, 25, 100)
+    compute = np.logspace(17, 26, 120)
     loss = 12.0 * (compute ** (-0.055))
     ax1.plot(compute, loss, color=BLUE, lw=3, label="$L(C) \\propto C^{-\\alpha}$")
     pts = [(1e19, "GPT-1"), (1.5e20, "GPT-2"), (3.1e23, "GPT-3\n(175B)"), (2e25, "GPT-4\nClass")]
     for c, name in pts:
         l_val = 12.0 * (c ** (-0.055))
         ax1.plot(c, l_val, "o", color=RED, markersize=8)
-        ax1.text(c*0.5, l_val+0.07, name, fontsize=8.5, fontweight="bold")
+        ax1.annotate(
+            name,
+            xy=(c, l_val),
+            xytext=(0, 9),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+            fontweight="bold",
+        )
     ax1.set_xscale("log")
     ax1.set_yscale("log")
+    ax1.set_xlim(5e16, 2e26)
+    ax1.set_ylim(0.38, 1.65)
     ax1.set_xlabel("Training Compute $C$ (FLOPs)")
     ax1.set_ylabel("Test Cross-Entropy Loss $L$")
     ax1.set_title("Smooth Power-Law Scaling (Kaplan 2020; Chinchilla 2022)", fontsize=10, fontweight="bold")

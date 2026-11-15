@@ -11,23 +11,28 @@
 | Slide | Topic | Target Clock | Duration |
 | :--- | :--- | :--- | :--- |
 | ** Title ** | Welcome & Framing: From Determinism to ~~General~~ Probabilistic Intelligence | `00:00 – 02:30` | 2.5 min |
-| ** Slide 1 ** | Seventy-Five Years of AI Paradigms | `02:30 – 05:00` | 2.5 min |
+| ** Slide 1 ** | Seventy-Five Years of AI Paradigms (Overview of I–IV) | `02:30 – 05:00` | 2.5 min |
+| **I** | **Symbolic AI (1950–1997) — Hand-Coded Rules & Search Trees** | | |
 | ** Slide 2 ** | Alan Turing & The Imitation Game (1950) | `05:00 – 08:00` | 3.0 min |
 | ** Slide 3 ** | Dartmouth Workshop: Coining "Artificial Intelligence" (1956) | `08:00 – 11:00` | 3.0 min |
-| ** Slide 4 ** | ELIZA: Symbolic Pattern Matching (1966) | `11:00 – 14:00` | 3.0 min |
-| ** Slide 5 ** | The Rosenblatt Perceptron & Connectionism (1958) | `14:00 – 17:00` | 3.0 min |
-| ** Slide 6 ** | Garry Kasparov vs. IBM Deep Blue (1997) | `17:00 – 20:00` | 3.0 min |
-| ** Slide 7 ** | Supervised Statistical Machine Learning (1990s–2000s) | `20:00 – 23:00` | 3.0 min |
-| ** Slide 8 ** | IBM Watson Wins *Jeopardy!* (2011) | `23:00 – 26:00` | 3.0 min |
-| ** Slide 9 ** | Gradient Descent & Backpropagation | `26:00 – 29:00` | 3.0 min |
-| ** Slide 10 ** | AlexNet (2012) & The Shift to Self-Supervised Learning | `29:00 – 32:30` | 3.5 min |
+| ** Slide 4 ** | ELIZA: Symbolic Pattern Matching in Language (1966) | `11:00 – 14:00` | 3.0 min |
+| ** Slide 5 ** | Garry Kasparov vs. IBM Deep Blue: Logic Trees in Chess (1997) | `14:00 – 17:00` | 3.0 min |
+| **II** | **Statistical ML (1990s–2011) — Hand-Crafted Features + Supervised Classifiers** | | |
+| ** Slide 6 ** | Supervised Statistical Machine Learning (1990s–2000s) | `17:00 – 20:00` | 3.0 min |
+| ** Slide 7 ** | IBM Watson Wins *Jeopardy!* (2011) | `20:00 – 23:00` | 3.0 min |
+| **III** | **Deep Learning (1958 Roots → 2010s) — End-to-End Learned Neural Representations** | | |
+| ** Slide 8 ** | Neural Origins: Rosenblatt Perceptron (1958) | `23:00 – 26:00` | 3.0 min |
+| ** Slide 9 ** | Gradient Descent & Backpropagation (1986) | `26:00 – 29:00` | 3.0 min |
+| ** Slide 10 ** | AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning | `29:00 – 32:30` | 3.5 min |
 | ** Slide 11 ** | Deep Learning Architectures: CNNs, RNNs & GANs | `32:30 – 35:30` | 3.0 min |
 | ** Slide 12 ** | Word Vectors & Sequence-to-Sequence Models (2013–2014) | `35:30 – 38:00` | 2.5 min |
+| **IV** | **LLMs & Agents (2017–2026+) — Self-Attention, Scaling & Agency** | | |
 | ** Slide 13 ** | Transformers: *"Attention Is All You Need"* (2017) | `38:00 – 41:30` | 3.5 min |
 | ** Slide 14 ** | GPU Scaling Laws & Emergent Intelligence (GPT-3+) | `41:30 – 44:30` | 3.0 min |
-| ** Slide 15 ** | ChatGPT & Alignment via RLHF (November 2022) | `44:30 – 47:00` | 2.5 min |
+| ** Slide 15 ** | Release of ChatGPT & Human-Feedback Alignment (Nov 2022) | `44:30 – 47:00` | 2.5 min |
 | ** Slide 16 ** | From Chatbots to Autonomous Agentic Workflows | `47:00 – 49:30` | 2.5 min |
-| ** Slide 17 ** | Epilogue: Determinism to Probabilistic Intelligence | `49:30 – 52:00` | 2.5 min |
+| **Synthesis** | **Epilogue & Audience Discussion** | | |
+| ** Slide 17 ** | Epilogue: From Determinism to Probabilistic Intelligence | `49:30 – 52:00` | 2.5 min |
 | ** Q&A ** | Audience Discussion | `52:00 – 60:00` | 8.0 min |
 
 ---
@@ -44,7 +49,7 @@
 > "Good evening everyone, and thank you for having me at our local ACM chapter tonight, November 18, 2026. Over the next hour, we are going to trace a 75-year arc across computer science. Notice the deliberate rhetorical choice on our title slide: we have crossed out 'General' and replaced it with 'Probabilistic' Intelligence. In industry discussions today, there is endless speculation about Artificial General Intelligence. But as systems builders and computer scientists, our actual technical paradigm shift is far more concrete: moving from 70 years of deterministic rule execution to high-dimensional probabilistic representation. If you grew up writing C, Java, SQL, or Prolog, you operated in a deterministic universe: you write the rules, the compiler translates them, and the machine executes them faithfully. Today, we interface with systems containing hundreds of billions of floating-point weights where no human wrote the rules for syntax, reasoning, or code synthesis—instead, those capabilities emerged from self-supervised next-token prediction at scale. How did we get from Alan Turing's 1950 paper to autonomous agentic workflows? Let's dive in."
 
 ### Transition Cue
-> "Before we examine the individual breakthroughs, let's zoom out on Slide 1 and look at the four macro-epochs that structure our 75-year roadmap tonight."
+> "Before we examine the individual breakthroughs, let's zoom out on Slide 1 and look at the four chronological paradigms that structure our 75-year roadmap tonight."
 
 ### Anticipated Slide Q&A
 - **Question 1:** *"Why did you cross out 'General' and replace it with 'Probabilistic' on the title slide? Are you rejecting the possibility of AGI?"*
@@ -57,17 +62,17 @@
 ## Slide 1 — Seventy-Five Years of AI Paradigms (`02:30 – 05:00`)
 
 ### Key Talking Points
-- Walk through the four macro-epochs on the visual timeline (`fig_paradigm_timeline.png`).
-- **Epoch 1 (1950s–1980s):** Symbolic AI ("Good Old-Fashioned AI" or GOFAI). Boolean logic, search trees, and expert systems.
-- **Epoch 2 (1990s–2000s):** Statistical Machine Learning. We stopped writing hard rules for classification and started fitting hyperplanes and ensembles (SVMs, Random Forests), but humans still had to hand-engineer the features.
-- **Epoch 3 (2010s):** Deep Learning. Hierarchical representation learning on GPUs (AlexNet, CNNs, RNNs, Word2Vec) replaced hand-engineered features.
-- **Epoch 4 (2017–2026+):** The Transformer & Foundation Model Era. Self-attention unlocked massive parallel pretraining, leading to scaling laws, RLHF alignment, and multi-step agentic reasoning.
+- Walk through the four explicitly delineated paradigms on the visual timeline (`fig_paradigm_timeline.png`).
+- **I. Symbolic AI (1950–1997):** Hand-coded rules and search trees—from Alan Turing's Imitation Game (1950) and Dartmouth (1956) through ELIZA's pattern-matching language rules (1966) and Deep Blue's brute-force chess search (1997).
+- **II. Statistical Machine Learning (1990s–2011):** Human-engineered features $\phi(x)$ paired with supervised classifiers (Logistic Regression, Support Vector Machines [SVMs], Random Forests)—culminating in IBM Watson winning *Jeopardy!* (2011).
+- **III. Deep Learning (1958 Roots $\rightarrow$ 2010s):** End-to-end learned neural representations—rooted in Rosenblatt's Perceptron (1958), unlocked by Backpropagation (1986), and propelled onto GPUs via AlexNet (2012), CNNs, RNNs, and Word2Vec.
+- **IV. Large Language Models [LLMs] & Agents (2017–2026+):** Parallel self-attention (Transformers), power-law GPU scaling, post-training alignment via Reinforcement Learning from Human Feedback (RLHF), and closed-loop agentic workflows.
 
 ### Transition Cue
-> "Let's enter Epoch 1—Symbolic and Deterministic AI. Every paradigm shift starts with a foundational question, and in 1950, Alan Turing asked the question that launched our field."
+> "Let's enter I. Symbolic AI (1950–1997). Every paradigm shift starts with a foundational question, and in 1950, Alan Turing asked the question that launched our field."
 
 ### Anticipated Slide Q&A
-- **Question:** *"Looking across the four epochs on your timeline, did deep learning and transformers completely displace symbolic AI, or are we witnessing a convergence back toward neuro-symbolic methods?"*
+- **Question:** *"Looking across the four paradigms on your timeline, did deep learning and transformers completely displace symbolic AI, or are we witnessing a convergence back toward neuro-symbolic methods?"*
 - **Answer:** Rather than displacing symbolic reasoning, modern architectures are subsuming it into a higher-order hierarchy. Pure symbolic AI failed because discrete rules cannot perceive continuous, ambiguous real-world data (Moravec's Paradox). Deep neural networks excel at perception and high-dimensional representation, but raw LLMs suffer from non-deterministic hallucination in formal domains. Modern agentic workflows (LLMs interacting with compilers, SQL engines, and Python execution environments via protocols like MCP) represent a neuro-symbolic synthesis: a continuous neural proposer generates candidate logic, while a discrete symbolic runtime strictly verifies correctness.
 
 ---
@@ -103,22 +108,25 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - **Box 2 — Physical Symbol System Hypothesis (PSSH — Newell & Simon):**
   - Point to the second box. Allen Newell and Herbert Simon formalized the core philosophical dogma of classical AI: *"A physical symbol system has the necessary and sufficient means for general intelligent action."*
   - **Plain-English Translation:** Intelligence is substrate-independent. Whether running on carbon neurons or silicon transistors, any physical machine that can store, modify, copy, and transform discrete symbols according to rules can achieve general intelligence.
-- **Box 3 — Logic Theorist & General Problem Solver (GPS):**
+- **Box 3 — Logic Theorist, General Problem Solver (GPS) & McCarthy's Lisp (1958):**
   - Point to the third box. Newell, Shaw, and Simon arrived with the only working AI program at the workshop: the **Logic Theorist** (LT), running on the JOHNNIAC vacuum-tube computer.
   - LT proved 38 of the first 52 theorems in Whitehead and Russell's *Principia Mathematica*. For Theorem 2.85, it found a proof more elegant and concise than the authors' own manual derivation! Herbert Simon famously boasted: *"Cliff Shaw and I invented a thinking machine."*
   - They followed this with the **General Problem Solver (GPS)** in 1957, introducing **Means-Ends Analysis (MEA)**: measure the difference between current state and goal state, search a table of operators to reduce the difference, and recurse on sub-goals.
-- **Box 4 — Combinatorial Explosion $\longrightarrow$ First AI Winter (1974):**
-  - Point to the red bottom box. Why did early euphoria crash into the First AI Winter?
-  - **Combinatorial Explosion ($\mathcal{O}(b^d)$):** In formal logic proofs, branching factors are small ($b \approx 3, d \approx 8 \implies 6{,}500$ nodes). But in the open world, branching factors explode ($b > 50, d > 20 \implies 10^{34}$ states). Without perfect heuristics, deterministic search freezes computers solid.
-  - **The Knowledge Acquisition Bottleneck:** You cannot write down the rules for things humans do subconsciously (vision, speech, nuance).
-  - **Moravec's Paradox:** Logic is easy for computers; common-sense perception is astronomically hard.
-  - In 1973, Sir James Lighthill published his devastating report in the UK proving AI could not solve combinatorial explosion, and the US Mansfield Amendment restricted DARPA funds. Funding collapsed globally from 1974 to 1980.
+  - In 1958 at MIT, **John McCarthy** invented **Lisp** (`(op arg1 arg2)` S-expressions) so symbolic rules could be represented and manipulated directly as nested linked lists (highlighted below).
+- **Box 4 — Combinatorial Explosion $\longrightarrow$ AI Winters (1974, 1987):**
+  - Point to the red bottom box. Why did early euphoria crash into two AI Winters?
+  - **Combinatorial Explosion ($\mathcal{O}(b^d)$):** In formal logic proofs, branching factors are small ($b \approx 3, d \approx 8 \implies 6{,}561$ nodes). But in the open world, branching factors explode ($b > 100, d > 20 \implies 10^{40}$ states). Without exact heuristics, deterministic search freezes computers solid.
+  - **Knowledge Acquisition Bottleneck, Frame Problem & Qualification Problem (McCarthy & Hayes, 1969):** Formal axioms cannot tractably enumerate everything that stays *unchanged* after an action (Frame Problem) or list every tacit precondition for a rule to hold (Qualification Problem), nor can engineers codify subconscious human skills (vision, speech, nuance).
+  - **Moravec's Paradox (1988):** High-level logic is easy for computers; common-sense sensory-motor perception is astronomically hard.
+  - **First AI Winter (1974–1980):** In 1973, Sir James Lighthill published his devastating report in the UK proving AI could not solve combinatorial explosion, and the US Mansfield Amendment restricted DARPA funds. Basic AI funding collapsed across Britain and the US.
+  - **Second AI Winter (1987–1993):** Following a 1980s commercial boom in Lisp-based **Expert Systems** (such as MYCIN and XCON) and dedicated Lisp Machine workstations, brittle rule-base maintenance and faster commodity workstations triggered the 1987 Lisp Machine crash and renewed DARPA cuts—setting the stage for 1990s statistical machine learning.
 
 ### Key Concept to Highlight: John McCarthy & The Invention of Lisp (1958)
-- To implement symbolic AI, McCarthy realized Fortran was inadequate for dynamic trees. In 1958 at MIT, he invented **Lisp** (*LISt Processor*), introducing:
-  1. **Homoiconicity (Code as Data):** Programs are written as nested lists (S-expressions) and can inspect and write other programs—the precursor to modern metaprogramming and agent tool calling.
-  2. **Conditionals (`if-then-else`):** McCarthy invented the conditional expression (`cond`), which did not exist in Fortran.
-  3. **Automatic Garbage Collection:** McCarthy invented mark-and-sweep GC because recursive symbolic list traversal made manual memory deallocation impossible.
+- To implement symbolic AI cleanly beyond low-level IPL and numerical Fortran, McCarthy invented **Lisp** (*LISt Processor*, 1958–1960) at MIT, introducing four abstractions that shaped modern Python:
+  1. **Homoiconicity (Code as Data):** Programs are written as nested lists (S-expressions, `(op arg1 arg2)`) with runtime `eval`—enabling both 1960s list-rewriting programs like ELIZA and Python's dynamic runtime (`ast`, `compile()`, `eval()`/`exec()`, `inspect`, decorators, and metaprogramming).
+  2. **Conditional Expressions (`cond`):** Unlike contemporary Fortran's jump-based arithmetic `IF` statement, McCarthy invented the lazy, value-returning conditional expression (`cond`, adapted into ALGOL 60's `if-then-else`)—the blueprint for Python's inline expression `x if cond else y` (PEP 308).
+  3. **Automatic Garbage Collection:** McCarthy invented the 1959 mark-and-sweep collector because recursive symbolic tree traversal made manual deallocation impossible—establishing reachability-based heap management (paired with reference counting and cyclic `gc` in Python).
+  4. **Higher-Order Functions & Lambda Calculus:** Grounded in Alonzo Church's $\lambda$-calculus, Lisp treated functions as first-class values with lexical closures, `map`, and `reduce`—directly inspiring Python's first-class callables, `lambda`, closures (`nonlocal`), `map()`, `filter()`, `functools.reduce()`, and comprehensions.
 
 ### Verbatim Spoken Delivery Script
 > "If you want to understand why artificial intelligence took 70 years to reach ChatGPT, you have to look at Slide 3: the 1956 Dartmouth Summer Research Project on Artificial Intelligence.
@@ -127,14 +135,14 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 >
 > Their proposal contained the most famous sentence in AI history: 'Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' Notice the underlying premise: thinking is calculating. If you can write down the formal rules and axioms of an adult mind, a programmable computer can execute them deterministically.
 >
-> At that conference, Allen Newell and Herbert Simon unveiled the Logic Theorist, which proved 38 theorems of Whitehead and Russell's Principia Mathematica, finding a proof for Theorem 2.85 that was cleaner than Russell's own derivation! Newell and Simon formalized this as the Physical Symbol System Hypothesis: that manipulating discrete symbols according to rules is both necessary and sufficient for general intelligence.
+> At that conference, Allen Newell and Herbert Simon unveiled the Logic Theorist, which proved 38 theorems of Whitehead and Russell's Principia Mathematica, finding a proof for Theorem 2.85 that was cleaner than Russell's own derivation! Newell and Simon formalized this as the Physical Symbol System Hypothesis: that manipulating discrete symbols according to rules is both necessary and sufficient for general intelligence. And two years later in 1958, McCarthy invented Lisp—representing rules and code uniformly as parenthesized symbolic lists so programs could rewrite symbols dynamically.
 >
-> So why did this brilliant vision crash into the red box on your slide—the First AI Winter of 1974? Because proving formal theorems on a blackboard is easy; the real world is messy. As soon as you step out of axiomatic toy puzzles into conversational speech, vision, or robotic navigation, you hit the Combinatorial Explosion: the tree of possibilities explodes exponentially to ten to the fortieth states.
+> So why did this brilliant vision crash into the red box on your slide—the AI Winters of 1974 and 1987? Because proving formal theorems on a blackboard is easy; the real world is messy. As soon as you step out of axiomatic toy puzzles into conversational speech, vision, or robotic navigation, you hit the Combinatorial Explosion: the tree of possibilities explodes exponentially to ten to the fortieth states.
 >
-> Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to process sensory-motor perception unconsciously, but formal logic is a thin veneer invented yesterday. You cannot write down the if-else rules for recognizing a cat or understanding sarcasm. By 1973, the Lighthill Report in Britain and DARPA in the United States pulled funding, and AI froze for a decade. The dream wasn't dead, but hand-coding discrete rules had hit an evolutionary dead end."
+> Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to process sensory-motor perception unconsciously, but formal logic is a thin veneer invented yesterday. You cannot write down the if-else rules for recognizing a cat or understanding sarcasm. In 1973–1974, the Lighthill Report in Britain and DARPA restrictions in the United States triggered the First AI Winter. And after a brief 1980s commercial boom in Lisp-coded Expert Systems, brittle hand-crafted rules and the 1987 Lisp Machine crash triggered the Second AI Winter until 1993. Hand-coding discrete rules for the open world had hit an evolutionary dead end."
 
 ### Transition Cue
-> "Before we leave the 1960s symbolic era, what happened when researchers took Dartmouth's deterministic rule-manipulation paradigm and applied it directly to Alan Turing's 1950 conversational teleprinter test? In 1966 at MIT, Joseph Weizenbaum built ELIZA."
+> "To see symbolic list processing in action right after McCarthy invented Lisp in 1958, look at Slide 4: in 1966 at MIT, Joseph Weizenbaum applied parenthesized symbolic list-rewriting templates—patterns like `(0 YOU 0 ME)`—directly to Alan Turing's 1950 conversational teleprinter test, creating ELIZA."
 
 ### Anticipated Slide Q&A
 - **Question:** *"The 1956 Dartmouth proposal asserted that 'every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?"*
@@ -152,10 +160,11 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 4 — ELIZA: Symbolic Pattern Matching (1966) (`11:00 – 14:00`)
+## Slide 4 — ELIZA: Symbolic Pattern Matching in Language (1966) (`11:00 – 14:00`)
 
 ### Key Talking Points
-- Point to the authentic terminal screenshot (`eliza.png`) of **Joseph Weizenbaum's ELIZA** running the `DOCTOR` script at MIT in 1966.
+- Frame Slide 4 chronologically right after McCarthy's Lisp (1958) as **Track 1 of I (Symbolic AI)**: what happened when MIT researchers applied list-processing symbolic rules (`MAD-SLIP`, in the Lisp linked-list manipulation tradition) directly to **open-ended natural language**.
+- Point to the authentic terminal screenshot (`eliza.png`) of **Joseph Weizenbaum's ELIZA** running the `DOCTOR` script at Massachusetts Institute of Technology (MIT) in 1966.
 - Explain how ELIZA actually worked under the hood:
   1. Scan user input for a ranked keyword (e.g., `MOTHER`, `DEPRESSED`, `YOU`).
   2. Apply a decomposition template such as `(0 YOU 0 ME)`.
@@ -164,7 +173,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - Yet Weizenbaum's own secretary asked him to leave the room so she could talk to ELIZA in private! This revealed the **ELIZA Effect**: our cognitive bias to attribute deep intentionality and empathy to any system that produces grammatically coherent natural language.
 
 ### Transition Cue
-> "While symbolic logic and string-rewriting rules dominated MIT and CMU from 1956 to 1966, a rival paradigm inspired by biological neurons had emerged in parallel in 1958. Why didn't neural networks overtake symbolic AI right then? Let's look at Slide 5."
+> "ELIZA showed Track 1 of symbolic AI (I): hand-coded symbolic rules fail whenever they meet open-ended human language. Yet symbolic AI (I) also had Track 2—deterministic game-tree search in closed, mathematical worlds—where those same symbolic methods kept scaling for three more decades until May 1997 on Slide 5."
 
 ### Anticipated Slide Q&A
 - **Question:** *"How does the 'ELIZA Effect' manifest in modern enterprise engineering with Large Language Models, and how can engineers guard against it?"*
@@ -172,37 +181,18 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 5 — The Rosenblatt Perceptron & Connectionism (1958) (`14:00 – 17:00`)
+## Slide 5 — Garry Kasparov vs. IBM Deep Blue: Logic Trees in Chess (1997) (`14:00 – 17:00`)
 
 ### Key Talking Points
-- While Symbolic AI dominated MIT and CMU, **Frank Rosenblatt** at Cornell Aeronautical Laboratory pursued a rival vision in 1958: **Connectionism**.
-- Walk through the left side of the diagram (`fig_perceptron.png`): The Mark I Perceptron took a vector of pixel inputs $x_1, \dots, x_n$, multiplied them by adjustable potentiometer weights $w_i$, summed them with a bias $b$, and applied a hard Heaviside step function.
-- The New York Times famously reported in 1958 that the Perceptron was *"the embryo of an electronic computer that the Navy expects will be able to walk, talk, see, write, reproduce itself and be conscious of its existence."*
-- Walk through the right inset of the diagram: In 1969, **Marvin Minsky and Seymour Papert** published *Perceptrons*. They proved mathematically that a single-layer perceptron can only draw a single linear hyperplane—meaning it cannot even compute the 2-bit **XOR (Exclusive OR)** function!
-- Because nobody yet knew how to train multi-layer networks reliably, connectionism was sidelined for nearly twenty years.
+- Fast-forward chronologically within **I. Symbolic AI** to May 1997 in New York City: World Chess Champion **Garry Kasparov** faces **IBM Deep Blue** (both pictured on slide). Deep Blue won the six-game rematch $3.5 - 2.5$.
+- **Why Deep Blue (1997) counts as I. Symbolic AI (Contrast with Slide 4):** Even though 1990s statistical ML (II) was already emerging for noisy data, paradigms are defined by how intelligence is constructed. Deep Blue was the 47-year culmination of Turing and Shannon's 1950 symbolic chess lineage—operating on discrete board symbols, exact legal move rules, and hand-coded heuristics with zero learned statistical weights or neural networks. Whereas hand-coded rules could not understand open-domain language (ELIZA), deterministic logic trees excelled in a **closed, rule-bound game**:
+  - **Hardware-Encoded Symbolic Rules:** A 30-node IBM RS/6000 SP supercomputer augmented with **480 custom Very-Large-Scale Integration (VLSI) chess chips** hardwiring legal move generation and positional rule evaluation directly into silicon logic gates (**200 million chess positions per second**).
+  - **Deterministic Alpha-Beta Minimax Search:** Exhaustive game-tree search (**12–14 plies** baseline, up to **40 plies** in forcing tactical lines) using parallel **Alpha-Beta pruning**, quiescence search, a hand-curated opening book, and deterministic endgame tablebases.
+  - **~8,000 Hand-Written Evaluation Rules:** Leaf boards were scored via $\mathrm{Eval}(s) = \sum_{k=1}^{K} w_k f_k(s)$ encoding king safety, pawn structure, open files, pin/fork motifs, and piece mobility—manually authored and tuned with Grandmaster Joel Benjamin rather than learned from data.
+- **Closed-World Ceiling of I (Symbolic AI):** Chess is finite, discrete, and perfect-information. Deep Blue learned nothing from experience and could not generalize outside $8 \times 8$ chess.
 
 ### Transition Cue
-> "With neural networks sidelined by Minsky and Papert's 1969 XOR proof, deterministic symbolic search marched forward unchallenged in formal closed-world domains—reaching its ultimate hardware-accelerated triumph in May 1997 on Slide 6."
-
-### Anticipated Slide Q&A
-- **Question:** *"Minsky and Papert proved that single-layer perceptrons could not solve XOR in 1969. Why did it take until 1986 with Rumelhart, Hinton, and Williams for multi-layer networks to gain traction?"*
-- **Answer:** Rosenblatt and his contemporaries already hypothesized that multi-layer perceptrons with intermediate layers could compute non-linear separations. The missing piece was not architectural representation, but an efficient credit-assignment algorithm. Early perceptrons utilized the discontinuous Heaviside step activation $\Theta(z)$, which has a derivative of zero almost everywhere, making gradient-based credit assignment through hidden layers impossible. The breakthrough required two developments: substituting smooth, differentiable activation functions (such as the sigmoid $\sigma(z) = 1/(1+e^{-z})$) and applying the multivariable chain rule in reverse mode (backpropagation), enabling exact gradient computation across all layers in time proportional to the forward pass.
-
----
-
-## Slide 6 — Garry Kasparov vs. IBM Deep Blue (1997) (`17:00 – 20:00`)
-
-### Key Talking Points
-- Fast-forward to May 1997 in New York City: World Chess Champion **Garry Kasparov** faces **IBM Deep Blue** (both pictured on slide).
-- Deep Blue won the six-game rematch $3.5 - 2.5$, becoming a cultural watershed.
-- **How did Deep Blue work?** It was the ultimate culmination of **deterministic symbolic search**:
-  - A 30-node IBM RS/6000 SP supercomputer augmented with **480 custom VLSI chess chips**.
-  - Evaluated **200 million chess positions per second** using parallel **Alpha-Beta minimax pruning**, quiescent search, and an endgame tablebase.
-  - Its evaluation function had ~8,000 hand-designed features tuned with grandmaster consultation.
-- **Why wasn't Deep Blue the path to General Intelligence?** Because chess is a **finite, discrete, perfect-information, closed-world game**. Deep Blue had zero neural networks, did not learn from self-play during the match, and could not generalize a single bit of its hardware to reading a paragraph of text or recognizing a face.
-
-### Transition Cue
-> "Deep Blue proved that deterministic search could conquer a closed $8\times 8$ board game, yet its 480 custom chess chips had zero capacity to learn from noisy real-world data. To handle the ambiguous open world, AI had to pivot into Epoch 2 on our outline: Supervised Statistical Machine Learning."
+> "Deep Blue closed the chapter on symbolic AI (I): hand-coded symbolic search could conquer an $8\times 8$ board game, yet its 480 custom chess chips had zero capacity to learn from noisy real-world data. To handle the ambiguous open world, AI pivoted in the 1990s into II on Slide 6: Supervised Statistical Machine Learning."
 
 ### Anticipated Slide Q&A
 - **Question:** *"How do Deep Blue's victory over Kasparov in 1997 and AlphaZero's mastery of chess in 2017 illustrate the fundamental divide between symbolic search and deep learning?"*
@@ -210,44 +200,62 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 7 — Supervised Statistical Machine Learning (1990s–2000s) (`20:00 – 23:00`)
+## Slide 6 — Supervised Statistical Machine Learning (1990s–2000s) (`17:00 – 20:00`)
 
 ### Key Talking Points
-- In the 1990s, AI researchers realized that hand-coding deterministic rules for noisy real-world data (spam filtering, optical character recognition, credit fraud, speech) was impossible.
-- The field pivoted to **Statistical Machine Learning** and **Empirical Risk Minimization** (walk through `fig_statistical_ml.png`):
-  - **Support Vector Machines (Cortes & Vapnik, 1995):** Projected data into high-dimensional space via the **Kernel Trick** $K(x, x') = \langle \phi(x), \phi(x') \rangle$ and found the maximum-margin separating hyperplane.
+- Enter **II. Statistical Machine Learning (1990s–2011):** Grounded in Vladimir Vapnik and Alexey Chervonenkis's **Statistical Learning Theory (VC Theory)**, researchers realized hand-coding deterministic rules for noisy open-world data (spam filtering, optical character recognition, speech, credit fraud) was impossible.
+- Instead of writing rules, engineers adopted the **Statistical ML (II) recipe** (walk through `fig_statistical_ml.png`): design numerical features $\phi(x)$ and train statistical classifiers via **Regularized Empirical Risk Minimization** on labeled pairs $(x_i, y_i)$:
+  - **Logistic Regression** for calibrated probability estimation across thousands of weighted features.
+  - **Support Vector Machines (SVMs; Cortes & Vapnik, 1995):** Projected data into high-dimensional space via the **Kernel Trick** $K(x, x') = \langle \phi(x), \phi(x') \rangle$ and found the maximum-margin separating hyperplane.
   - **Ensemble Methods:** Leo Breiman's **Random Forests (2001)** and **Gradient Boosted Decision Trees (Friedman, 2001)** mastered tabular data by balancing the **Bias-Variance Tradeoff**.
-- **Point out the pipeline bottleneck on the left of the diagram:** Every statistical ML model still required a human domain expert to hand-craft the feature extractor $\phi(x)$—SIFT or HOG descriptors for computer vision, MFCCs for audio, and TF-IDF or $n$-grams for text.
+- **Point out the bottleneck in the diagram:** Every statistical ML (II) model still depended on **human feature engineering** ($\phi(x)$—hand-crafted descriptors such as Scale-Invariant Feature Transform [SIFT] and Histograms of Oriented Gradients [HOG] for vision, Mel-Frequency Cepstral Coefficients [MFCCs] for speech, and Term Frequency–Inverse Document Frequency [TF-IDF] for text).
 
 ### Transition Cue
-> "Notice the historical symmetry: just as Epoch 1 (Symbolic Search) culminated in IBM Deep Blue on the chessboard, Epoch 2 (Feature-Engineered Statistical ML) culminated in a second iconic IBM showdown on Slide 8—this time in open-domain natural language on the *Jeopardy!* stage."
+> "Look at why Slide 7—IBM Watson on *Jeopardy!*—follows directly from Slide 6: *Jeopardy!* clues are full of puns and open-ended language that broke symbolic rules (I) like ELIZA and Deep Blue. Watson solved *Jeopardy!* by running the exact Slide 6 statistical ML (II) recipe at massive scale."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Why did Support Vector Machines and ensemble methods dominate the 1990s and 2000s, and why did they hit an empirical performance ceiling that only deep learning could break?"*
-- **Answer:** SVMs (Cortes & Vapnik 1995) offered convex optimization guarantees—meaning a globally optimal separating hyperplane with no local minima—and strong theoretical bounds via VC dimension theory. In an era of limited CPU compute and modest dataset sizes, kernelized SVMs and Random Forests consistently outperformed unregularized multi-layer neural networks. However, they hit a hard wall because they depended entirely on human feature engineering: domain experts had to hand-design feature extraction functions $\phi(x)$ (SIFT for vision, TF-IDF for text). As data scale exploded, human feature design became the rate-limiting bottleneck, making end-to-end representation learning necessary.
+- **Answer:** SVMs (Cortes & Vapnik 1995) offered convex optimization guarantees—meaning a globally optimal separating hyperplane with no local minima—and strong theoretical bounds via VC dimension theory. In an era of limited CPU compute and modest dataset sizes, kernelized SVMs and Random Forests consistently outperformed unregularized multi-layer neural networks. However, they hit a hard wall because they depended entirely on human feature engineering: domain experts had to hand-design feature extraction functions $\phi(x)$ (such as SIFT for vision or TF-IDF for text). As data scale exploded, human feature design became the rate-limiting bottleneck, making end-to-end representation learning necessary.
 
 ---
 
-## Slide 8 — IBM Watson Wins *Jeopardy!* (2011) (`23:00 – 26:00`)
+## Slide 7 — IBM Watson Wins *Jeopardy!* (2011) (`20:00 – 23:00`)
 
 ### Key Talking Points
 - Point to the photo of the **IBM Watson *Jeopardy!* stage (`ibm_watson_jeopardy.png`)** from February 2011, where Watson defeated **Ken Jennings** (74-game streak) and **Brad Rutter** ($77,147 to $24,000 and $21,600).
-- Why was *Jeopardy!* vastly harder than chess? Because clues rely on **puns, metaphors, irony, riddles, and open-domain natural language**.
-- **How did David Ferrucci's DeepQA architecture work?**
-  - Watson was a massive hybrid ensemble running on **90 IBM Power 750 servers (2,880 POWER7 processor cores and 15 TB of RAM)**—storing 200 million pages of encyclopedias, dictionaries, and Wikipedia in memory without internet access.
-  - When a clue arrived, over **100 independent symbolic and statistical modules** generated hundreds of candidate hypotheses in parallel, scored them across 500+ evidence dimensions (taxonomic match, temporal alignment, passage Term-Frequency), and fed those scores into a trained **regularized Logistic Regression meta-classifier**.
-- **Historical significance:** Watson was the crowning monument of **feature-engineered statistical NLP**. Just 18 months after Watson's victory, deep neural networks rendered its entire hand-engineered pipeline obsolete.
+- **Why pure Symbolic AI (I) failed on *Jeopardy!*:** Early IBM prototypes that parsed clues into formal logic queries over knowledge bases broke immediately on puns and figurative phrasing, covered only a fraction of unstructured trivia, and returned rigid `True`/`False` verdicts instead of the calibrated confidence probabilities needed to risk money at the buzzer.
+- **Why Watson is II. Supervised Statistical ML (and not I. Symbolic AI):** David Ferrucci's Deep Question Answering (DeepQA) architecture ran Slide 6's supervised recipe on **90 IBM Power 750 servers (2,880 POWER7 cores, 15 TB RAM)** holding 200 million pages offline:
+  - **Parsers & knowledge graphs were only feature extractors $\phi_k(q, c)$:** DeepQA used dependency parsers, text search (Indri/Lucene), and knowledge graphs (DBpedia, YAGO) to generate $100$–$500$ candidate answers $c_i$ per clue $q$ and compute **500+ continuous feature scores** $x_k(q, c_i)$—but *no symbolic rule or lookup made the final answer decision*.
+  - **Supervised Logistic Regression learned the weights from data:** IBM built a training set of tens of thousands of historical *Jeopardy!* clues paired with hundreds of candidate answers labeled $y_i \in \{0, 1\}$. Unlike Deep Blue's human-tuned chess weights, a regularized Logistic Regression stack learned all $\beta_k$ weights statistically via Empirical Risk Minimization to output a calibrated probability $P(y_i = 1 \mid q, c_i)$ for buzzing and wagering.
+- **Ceiling of II (Statistical ML):** Hand-engineering 100+ feature-extraction modules took a large research team four years—distinguishing Watson from **III. Deep Learning**, which eliminates manual feature design by learning representations directly from raw text.
 
 ### Transition Cue
-> "How did computer science break through both Minsky and Papert's 1969 XOR impasse and IBM Watson's 2011 manual feature-engineering bottleneck? That brings us to Epoch 3 on our outline: Deep Representation Learning. On Slide 9, let's inspect the mathematical engine that made end-to-end learning possible."
+> "IBM Watson proved statistical ML (II) could conquer open-domain language, but at the cost of years of human feature engineering. How do we eliminate manual feature extractors so machines learn features directly from raw pixels and text? That brings us to III. Deep Learning—starting chronologically at its neural origin in 1958 on Slide 8."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Watson's DeepQA defeated the greatest Jeopardy! champions in 2011. Why couldn't that architecture evolve into a general conversational assistant like ChatGPT?"*
-- **Answer:** Watson's DeepQA was an intricate pipeline of over 100 specialized symbolic and statistical modules: separate algorithms for question parsing, named-entity recognition, relation extraction, geographic reasoning, and candidate scoring, whose outputs were combined via regularized Logistic Regression. It had no unified generative language model; it was purely an extractive information retrieval and scoring engine. It could not generate novel text, write code, or conduct multi-turn dialogue. Large Language Models rendered this heterogeneous pipeline obsolete by consolidating syntactic parsing, semantic extraction, factual knowledge, and reasoning into a single homogeneous Transformer trained end-to-end.
+- **Answer:** Watson's DeepQA was an extractive Supervised Statistical ML (II) pipeline, not a generative model: over 100 specialized parsing, information retrieval, and knowledge-graph modules acted strictly as hand-engineered feature extractors $\phi_k(q, c)$ producing 500+ numerical scores, which were fed into a hierarchical stack of $L_1/L_2$-regularized Logistic Regression classifiers trained on tens of thousands of historical labeled `(clue, candidate)` pairs. Because DeepQA had no unified generative language representation, it could not compose novel prose, write code, or sustain multi-turn dialogue. Transformers (IV) rendered that manual multi-module pipeline obsolete by learning linguistic syntax, factual knowledge, and reasoning end-to-end inside a single architecture.
 
 ---
 
-## Slide 9 — Gradient Descent & Backpropagation (`26:00 – 29:00`)
+## Slide 8 — Neural Origins: Rosenblatt Perceptron (1958) (`23:00 – 26:00`)
+
+### Key Talking Points
+- **Why a 1958 milestone starts III. Deep Learning (Mirroring Deep Blue in Slide 5):** Just as Deep Blue (1997) counted as **I. Symbolic AI** because it executed deterministic symbolic rules, **Frank Rosenblatt's 1958 Perceptron** starts **III. Deep Learning (1958 Roots $\rightarrow$ 2010s)** because paradigms follow *how intelligence is constructed* rather than calendar cutoffs. Rosenblatt's **Connectionism** rejected Dartmouth's hand-coded rules (**I**) and introduced the atomic artificial neuron ($z = w^\top x + b$) learning continuous weights directly from raw pixel inputs without manual feature engineering (**II**)—launching the three-stage deep learning arc (`1958 Perceptron -> 1986 Backpropagation -> 2012 AlexNet on GPUs`).
+- Walk through the left side of the diagram (`fig_perceptron.png`): The Mark I Perceptron at Cornell Aeronautical Laboratory took a vector of pixel inputs $x_1, \dots, x_n$, multiplied them by adjustable potentiometer weights $w_i$, summed them with a bias $b$, and applied a hard Heaviside step function $\hat{y} = \Theta(w^\top x + b)$.
+- Walk through the right inset of the diagram: In 1969, **Marvin Minsky and Seymour Papert** published *Perceptrons*. They proved mathematically that a single-layer perceptron can only draw one linear hyperplane—meaning it cannot even compute the 2-bit **exclusive-OR (XOR)** function.
+- **Decade-Long Freeze:** Learning non-linear features automatically required training **multi-layer** neural networks—something nobody yet knew how to do reliably in 1969.
+
+### Transition Cue
+> "Notice why deep learning (III) stalled in 1969: single-layer perceptrons could not solve XOR, and nobody yet had an algorithm to train multi-layer networks. Seventeen years later, on Slide 9, that mathematical engine arrives: Gradient Descent and Backpropagation in 1986."
+
+### Anticipated Slide Q&A
+- **Question:** *"Minsky and Papert proved that single-layer perceptrons could not solve XOR in 1969. Why did it take until 1986 with Rumelhart, Hinton, and Williams for multi-layer networks to gain traction?"*
+- **Answer:** Rosenblatt and his contemporaries already hypothesized that multi-layer perceptrons with intermediate layers could compute non-linear separations. The missing piece was not architectural representation, but an efficient credit-assignment algorithm. Early perceptrons utilized the discontinuous Heaviside step activation $\Theta(z)$, which has a derivative of zero almost everywhere, making gradient-based credit assignment through hidden layers impossible. The breakthrough required two developments: substituting smooth, differentiable activation functions (such as the sigmoid $\sigma(z) = 1/(1+e^{-z})$) and applying the multivariable chain rule in reverse mode (backpropagation), enabling exact gradient computation across all layers in time proportional to the forward pass.
+
+---
+
+## Slide 9 — Gradient Descent & Backpropagation (1986) (`26:00 – 29:00`)
 
 ### Key Talking Points
 - How do you escape the Minsky-Papert XOR trap and eliminate hand-crafted feature engineering? By stacking multiple layers of neurons with **smooth, differentiable activation functions** and training them end-to-end.
@@ -264,23 +272,26 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 10 — AlexNet (2012) & The Shift to Self-Supervised Learning (`29:00 – 32:30`)
+## Slide 10 — AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning (`29:00 – 32:30`)
 
 ### Key Talking Points
-- Point to the left bar chart in `fig_alexnet_shift.png`: In September 2012, **Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton** entered **AlexNet** into the ImageNet Large Scale Visual Recognition Challenge (1.2 million images across 1,000 categories).
-- Traditional computer vision (SIFT + Fisher Vectors + SVMs) was stuck around 26–28% Top-5 error. AlexNet dropped the error rate by over **10 percentage points overnight to 15.3%**!
+- Point to the $5 \times 5$ ImageNet training grid (`imagenet_grid.jpg`) alongside the left bar chart in `fig_alexnet_shift.png`: In September 2012, **Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton** entered **AlexNet** into the ImageNet Large Scale Visual Recognition Challenge (ILSVRC-2012: **1.2 million images across 1,000 Classes**, downsampled/cropped into uniform **$224 \times 224 \times 3$ RGB pixel arrays**—150,528 numeric inputs per image—for parallel GPU batching).
+- Traditional hand-engineered computer vision (Scale-Invariant Feature Transform [SIFT] + Fisher Vectors + Support Vector Machines [SVMs]) had plateaued around 26–28% Top-5 error. AlexNet (8 layers, 60M parameters) dropped error by over **10 percentage points overnight to 15.3%**, and by 2015 He et al.'s 152-layer **Residual Network (ResNet)** used shortcut skip connections to reach **3.57% error** (surpassing the 5.1% human baseline shown in the chart).
 - **Three ingredients converged in AlexNet:**
   1. **Deep Convolutional Architecture** with non-saturating **ReLU** activations ($\max(0, x)$) and **Dropout** regularization.
-  2. **Big Data:** Fei-Fei Li's labeled ImageNet dataset.
+  2. **Big Data:** Fei-Fei Li et al.'s labeled ImageNet dataset.
   3. **GPU Compute:** Trained for 6 days across two **NVIDIA GTX 580 GPUs (3 GB VRAM each)** using custom CUDA kernels.
-- **Crucial Pivot (Right Panel of Diagram) — How Unsupervised / Self-Supervised Learning Overtook Supervised Learning:**
-  - Supervised learning fueled the 2012–2016 boom, but it hit a hard ceiling: **human labeling cost**. Paying humans to label millions of radiograms, bounding boxes, or syntax trees is slow, expensive, and task-specific.
-  - How did AI break through? By shifting to **Unsupervised / Self-Supervised Representation Learning**! Instead of relying on human labels $y$, **the data itself provides the supervision signal** (masking words in BERT or predicting the next token $x_t$ given $x_{<t}$ in GPT).
-  - Self-supervision allowed models to leave behind百萬-row labeled datasets and ingest **the entire public internet (trillions of tokens)**—allowing general-purpose pretraining to overtake narrow supervised models across virtually every benchmark.
+- **Crucial Pivot (Right Panel of `fig_alexnet_shift.png`) — How Unsupervised / Self-Supervised Learning Overtook Supervised Learning:**
+  - Supervised learning fueled the 2012–2016 boom, but it hit a hard ceiling: **human labeling cost** ($\sim 10^6$–$10^7$ examples max). Paying humans to label millions of radiograms, bounding boxes, or syntax trees is slow, expensive, and task-specific.
+  - How did AI break through? By shifting to **Unsupervised / Self-Supervised Representation Learning**! Instead of relying on external human labels $y$, **the data itself provides the supervision signal** ($\mathcal{L}_{\text{SSL}}(\theta) = -\sum_t \log P_\theta(x_t \mid x_{<t})$).
+  - Self-supervision allowed models to leave behind million-row labeled datasets and ingest **tens of trillions of web tokens**—allowing general-purpose pretraining to overtake narrow supervised models across virtually every benchmark.
+
+### Transition Cue
+> "Before we see how self-supervision scaled to trillions of web tokens, let's look on Slide 11 at the three specialized neural architectures that powered the 2010s deep learning wave—and identify why sequential language models hit a severe bottleneck on GPUs."
 
 ### Anticipated Slide Q&A
 - **Question:** *"Why did the AI research community transition its primary focus from supervised learning on labeled datasets like ImageNet to self-supervised pretraining on unlabeled text?"*
-- **Answer:** Supervised learning suffers from an inescapable scaling bottleneck: human labeling cost. Curating ImageNet required years of crowd-sourcing across Amazon Mechanical Turk to label 1.4 million images across 1,000 categories. In contrast, self-supervised learning turns raw, unlabeled data into its own supervisory signal: by masking tokens or predicting the next token $x_{t+1*$ given $x_{\le t*$, the training objective uses the entire public internet (trillions of tokens) as training data without human annotation. As Richard Sutton formulated in 'The Bitter Lesson', computational methods that leverage raw scaling and general learning principles systematically outperform methods reliant on human domain knowledge and manual annotation.
+- **Answer:** Supervised learning suffers from an inescapable scaling bottleneck: human labeling cost. Curating ImageNet required years of crowd-sourcing across Amazon Mechanical Turk to label 1.4 million images across 1,000 categories. In contrast, self-supervised learning turns raw, unlabeled data into its own supervisory signal: by masking tokens or predicting the next token $x_{t+1}$ given $x_{\le t}$, the training objective uses the entire public internet (trillions of tokens) as training data without human annotation. As Richard Sutton formulated in 'The Bitter Lesson', computational methods that leverage raw scaling and general learning principles systematically outperform methods reliant on human domain knowledge and manual annotation.
 
 ---
 
@@ -292,9 +303,12 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
   2. **Recurrent Neural Networks (RNNs) & LSTMs (Hochreiter & Schmidhuber, 1997):** Designed for variable-length sequential data (speech, text, time series) by passing a hidden state $h_t = f(W h_{t-1} + U x_t)$ across time steps. Point out the **fatal flaw**: you cannot compute step $t$ until step $t-1$ finishes! This $O(T)$ sequential dependency starved massively parallel GPUs and suffered from vanishing gradients over long contexts.
   3. **Generative Adversarial Networks (GANs — Ian Goodfellow et al., 2014):** Framed unsupervised generative modeling as a two-player zero-sum game between a **Generator $G(z)$** forging synthetic samples and a **Discriminator $D(x)$** trying to catch fakes: $\min_G \max_D \mathbb{E}[\log D(x)] + \mathbb{E}[\log(1 - D(G(z)))]$. GANs proved neural nets could synthesize photorealistic worlds.
 
+### Transition Cue
+> "Having seen the core 2010s architectures—and specifically that $O(T)$ sequential bottleneck in RNNs and LSTMs—let's zoom directly into Natural Language Processing on Slide 12: how did we turn discrete words into continuous vector math?"
+
 ### Anticipated Slide Q&A
 - **Question:** *"Why did Recurrent Neural Networks (RNNs and LSTMs) lose out to Transformers for processing sequential natural language?"*
-- **Answer:** The recurrence relation $h_t = f(h_{t-1*, x_t)$ enforces strict sequential execution: step $t$ cannot be computed until step $t-1$ finishes. This sequential dependency fundamentally prevents parallelization across time during training on modern GPU clusters. Furthermore, despite gating mechanisms in LSTMs and GRUs, recurrent hidden states act as an informational bottleneck, leading to catastrophic forgetting over long context windows. Transformers completely eliminated recurrence, processing entire sequences simultaneously in parallel via self-attention and replacing sequential memory with pairwise position-aware dot-product attention.
+- **Answer:** The recurrence relation $h_t = f(h_{t-1}, x_t)$ enforces strict sequential execution: step $t$ cannot be computed until step $t-1$ finishes. This sequential dependency fundamentally prevents parallelization across time during training on modern GPU clusters. Furthermore, despite gating mechanisms in LSTMs and GRUs, recurrent hidden states act as an informational bottleneck, leading to catastrophic forgetting over long context windows. Transformers completely eliminated recurrence, processing entire sequences simultaneously in parallel via self-attention and replacing sequential memory with pairwise position-aware dot-product attention.
 
 ---
 
@@ -307,9 +321,12 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - Walk through the right panel: In 2014, **Sutskever, Vinyals, and Le** introduced **Sequence-to-Sequence (Seq2Seq)** translation using an Encoder LSTM and a Decoder LSTM.
 - **The Information Bottleneck:** Compressing a 100-word sentence into a single fixed-dimensional vector $c$ caused accuracy to collapse on long sequences—motivating **Bahdanau Attention (2015)** and setting the stage for 2017.
 
+### Transition Cue
+> "Seq2Seq LSTMs had two fatal flaws: cramming whole sentences into a single vector $c$, and processing words one-by-one in $O(T)$ serial steps that starved parallel GPUs. In June 2017, eight researchers asked: what if we throw away recurrence entirely? Welcome to IV. LLMs & Agents on Slide 13."
+
 ### Anticipated Slide Q&A
 - **Question:** *"How did Mikolov's Word2Vec (2013) lay the theoretical groundwork for modern Large Language Models?"*
-- **Answer:** Prior to Word2Vec, NLP treated words as discrete, orthogonal atomic indices (one-hot vectors), meaning the mathematical dot product between 'cat' and 'feline' was identical to that between 'cat' and 'refrigerator' (zero). Word2Vec proved that optimizing continuous distributed representations over local context windows (Skip-gram/CBOW) mapped semantic and syntactic relationships into a low-dimensional manifold where vector arithmetic captured analogical reasoning ($\vec{v*_{\text{King** - \vec{v*_{\text{Man** + \vec{v*_{\text{Woman** \approx \vec{v*_{\text{Queen**$). Modern LLMs extend this insight dynamically: instead of static word vectors, self-attention computes contextualized embeddings whose vector representation shifts depending on the full input sequence.
+- **Answer:** Prior to Word2Vec, NLP treated words as discrete, orthogonal atomic indices (one-hot vectors), meaning the mathematical dot product between 'cat' and 'feline' was identical to that between 'cat' and 'refrigerator' (zero). Word2Vec proved that optimizing continuous distributed representations over local context windows (Skip-gram/CBOW) mapped semantic and syntactic relationships into a low-dimensional manifold where vector arithmetic captured analogical reasoning ($\vec{v}_{\text{King}} - \vec{v}_{\text{Man}} + \vec{v}_{\text{Woman}} \approx \vec{v}_{\text{Queen}}$). Modern LLMs extend this insight dynamically: instead of static word vectors, self-attention computes contextualized embeddings whose vector representation shifts depending on the full input sequence.
 
 ---
 
@@ -318,35 +335,41 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 ### Key Talking Points
 - Highlight June 2017 as the single most important architectural inflection point of modern AI: **Ashish Vaswani and colleagues at Google Brain/Research** published *"Attention Is All You Need."*
 - Their radical thesis: **Throw away recurrence and convolutions completely.**
-- Walk through the left diagram in `fig_transformer.png`: **Scaled Dot-Product Self-Attention**:
-  - Every token vector is projected into a **Query ($Q$)**, a **Key ($K$)**, and a **Value ($V$)**.
-  - We compute pairwise compatibility between all tokens simultaneously via matrix multiplication $QK^\top$, scale by $\frac{1}{\sqrt{d_k}}$ to keep gradients well-behaved, apply $\text{softmax}$ to get attention weights, and take a weighted sum of Values $V$.
-- **Why did the Transformer change history? Two reasons:**
-  1. **$O(1)$ Sequential Path Length:** Token #1 and Token #10,000 interact directly in a single layer—no vanishing gradient across time steps.
-  2. **Massive GPU Parallelism:** Because every token in a training sequence is known simultaneously (using a causal mask), training turns into dense **General Matrix Multiplications (GEMMs)**—mapping 100% onto NVIDIA Tensor Cores.
+- Walk through the diagram in `fig_transformer.png`:
+  - **Scaled Dot-Product Self-Attention:** Every token vector is projected into a **Query ($Q$)**, a **Key ($K$)**, and a **Value ($V$)**. We compute all $T \times T$ pairwise affinities simultaneously via $QK^\top$, scale by $\frac{1}{\sqrt{d_k}}$ (applying causal mask $M$ in decoders), apply $\text{softmax}$, and sum weighted Values $V$.
+  - **Multi-Head Parallelism:** Instead of computing attention once, the Transformer runs $h$ heads in parallel ($\mathrm{MultiHead}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^O$), enabling separate heads to simultaneously track syntactic dependencies, coreference pronouns, and semantic relations.
+- **Why did the Transformer change history? (Monograph Table 2 Comparison):**
+  1. **$O(1)$ Sequential Operations & $O(1)$ Maximum Path Length:** Whereas RNNs require $O(n)$ sequential steps and $O(n)$ path length (and CNNs require $O(\log_k(n))$ path length), every token attends to every other token directly in a single layer at $O(n^2 \cdot d)$ per-layer cost.
+  2. **Massive GPU Parallelism:** Because every token in a training sequence is known simultaneously, training becomes dense **General Matrix Multiplications (GEMMs)**—mapping 100% onto NVIDIA Tensor Cores.
+
+### Transition Cue
+> "Once the Transformer replaced serial recurrence with $O(1)$ parallel matrix multiplications on GPU Tensor Cores, what happened when OpenAI and DeepMind scaled self-supervised Transformers across seven orders of magnitude of compute? Let's turn to Slide 14."
 
 ### Anticipated Slide Q&A
-- **Question:** *"Self-attention scales with $\mathcal{O*(N^2)$ computational complexity in sequence length $N$. If quadratic complexity is expensive, why is the Transformer still the dominant architecture for foundation models?"*
-- **Answer:** Although quadratic in sequence length, self-attention consists of dense matrix multiplications ($\mathbf{Q*\mathbf{K*^T$ and $\mathbf{A*\mathbf{V*$), which map with peak operational intensity onto GPU systolic tensor cores. Furthermore, all tokens in the sequence attend to all others in $\mathcal{O*(1)$ path length, enabling instant gradient backpropagation across the entire context window without degradation. For practical context scaling, techniques like FlashAttention optimize GPU SRAM memory hierarchy, and sparse/linear variants or hybrid models handle extreme contexts, preserving the Transformer's status as the compute-optimal architecture for pretraining.
+- **Question:** *"Self-attention scales with $\mathcal{O}(N^2)$ computational complexity in sequence length $N$. If quadratic complexity is expensive, why is the Transformer still the dominant architecture for foundation models?"*
+- **Answer:** Although quadratic in sequence length, self-attention consists of dense matrix multiplications ($\mathbf{Q}\mathbf{K}^T$ and $\mathbf{A}\mathbf{V}$), which map with peak operational intensity onto GPU systolic tensor cores. Furthermore, all tokens in the sequence attend to all others in $\mathcal{O}(1)$ path length, enabling instant gradient backpropagation across the entire context window without degradation. For practical context scaling, techniques like FlashAttention optimize GPU SRAM memory hierarchy, and sparse/linear variants or hybrid models handle extreme contexts, preserving the Transformer's status as the compute-optimal architecture for pretraining.
 
 ---
 
 ## Slide 14 — GPU Scaling Laws & Emergent Intelligence (GPT-3+) (`41:30 – 44:30`)
 
 ### Key Talking Points
-- Once the Transformer unlocked GPU parallelism, researchers at OpenAI (**Kaplan et al., 2020**) and DeepMind (**Hoffmann et al., 2022 — Chinchilla**) discovered something extraordinary (left panel of `fig_scaling_emergence.png`):
-- **Empirical Neural Scaling Laws:** Test cross-entropy loss $L(N, D, C)$ follows a smooth, predictable **power law** over more than **seven orders of magnitude** of compute $C$ (FLOPs), model parameters $N$, and dataset tokens $D$, with no sign of saturation.
-- Now contrast the smooth loss curve on the left with the sharp phase transition on the right (`fig_scaling_emergence.png` — **Wei et al., 2022**):
-  - When **GPT-3 (175 billion parameters, Brown et al., 2020)** crossed roughly $10^{23}$ training FLOPs, capabilities that were at **random chance** in smaller models (GPT-1, GPT-2)—such as **few-shot in-context learning**, multi-digit arithmetic, transliteration, and counterfactual reasoning—**emerged abruptly** without any task-specific gradient updates!
+- Once the Transformer unlocked GPU parallelism, researchers at OpenAI (**Kaplan et al., 2020**) and DeepMind (**Hoffmann et al., 2022 — Chinchilla**) discovered empirical neural scaling laws (left panel of `fig_scaling_emergence.png`):
+- **Power-Law & Chinchilla Compute-Optimal Scaling:** Test cross-entropy loss scales smoothly as a power law across **seven orders of magnitude** of compute $C \approx 6ND$ FLOPs. DeepMind's Chinchilla law, $L(N, D) = E + A/N^\alpha + B/D^\beta$ ($\alpha \approx 0.34, \beta \approx 0.28$), proved that parameters $N$ and training tokens $D$ should scale proportionally ($D^* \approx 20 N^*$).
+- Contrast the smooth loss curve on the left with the sharp phase transition on the right (`fig_scaling_emergence.png` — **Wei et al., 2022**):
+  - When **GPT-3 (175 billion parameters, Brown et al., 2020)** crossed roughly $10^{23}$ training FLOPs, capabilities that were at **random chance** in smaller models (GPT-1, GPT-2)—such as **few-shot in-context learning**, multi-digit arithmetic, and counterfactual reasoning—**emerged abruptly**!
 - Emphasize P.W. Anderson's famous physics maxim: *"More is different."* Quantitative scaling of next-token prediction produced qualitative cognitive phase transitions.
 
+### Transition Cue
+> "GPT-3 proved in 2020 that scaling unlocks emergent reasoning and in-context learning. Yet if GPT-3 arrived in May 2020, why didn't the general public experience the AI revolution until November 2022? Slide 15 shows the missing piece: Alignment via RLHF."
+
 ### Anticipated Slide Q&A
-- **Question:** *"Kaplan et al. and Chinchilla demonstrated smooth power-law scaling in cross-entropy loss, yet downstream capabilities appear suddenly as `emergent.' How do we reconcile smooth loss with sharp emergence?"*
-- **Answer:** As demonstrated by Schaeffer et al. (2023), emergence is largely an artifact of non-linear evaluation metrics rather than sudden discontinuous leaps in model representation. When evaluating tasks with discontinuous step metrics (such as exact-string match, code pass@1, or multi-step math where 4 correct steps and 1 error scores 0), a smooth, continuous improvement in token-level per-step accuracy translates mathematically into a sharp sigmoid curve on downstream task accuracy. The underlying loss and representation scale with predictable power-law precision ($L \propto C^{-\alpha*$), but downstream capabilities cross usability thresholds at critical compute scale.
+- **Question:** *"Kaplan et al. and Chinchilla demonstrated smooth power-law scaling in cross-entropy loss, yet downstream capabilities appear suddenly as 'emergent.' How do we reconcile smooth loss with sharp emergence?"*
+- **Answer:** As demonstrated by Schaeffer et al. (2023), emergence is largely an artifact of non-linear evaluation metrics rather than sudden discontinuous leaps in model representation. When evaluating tasks with discontinuous step metrics (such as exact-string match, code pass@1, or multi-step math where 4 correct steps and 1 error scores 0), a smooth, continuous improvement in token-level per-step accuracy translates mathematically into a sharp sigmoid curve on downstream task accuracy. The underlying loss and representation scale with predictable power-law precision ($L \propto C^{-\alpha}$), but downstream capabilities cross usability thresholds at critical compute scale.
 
 ---
 
-## Slide 15 — ChatGPT & Alignment via RLHF (November 2022) (`44:30 – 47:00`)
+## Slide 15 — Release of ChatGPT & Human-Feedback Alignment (Nov 2022) (`44:30 – 47:00`)
 
 ### Key Talking Points
 - Ask the audience: *"If GPT-3 came out in May 2020, why didn't the general public experience the AI revolution until November 30, 2022?"*
@@ -358,9 +381,12 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
   4. **Reinforcement Learning from Human Feedback (PPO / DPO):** The LLM policy $\pi_\theta$ maximizes human reward minus a KL-divergence penalty $\beta D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})$ so it doesn't drift into reward hacking.
 - **Result:** RLHF unlocked the latent knowledge of the base Transformer behind an intuitive conversational interface—reaching 100 million users in 60 days.
 
+### Transition Cue
+> "RLHF turned raw pretrained Transformers into helpful chatbots. But a single-turn chatbot is still trapped in an open-loop pass—it cannot run code, inspect compiler errors, or verify its answers. From 2023 to 2026, the frontier moved to Slide 16: Autonomous Agentic Workflows."
+
 ### Anticipated Slide Q&A
 - **Question:** *"GPT-3 was released in 2020 with 175 billion parameters, but ChatGPT ignited a global revolution in late 2022. What made RLHF alignment so transformative compared to raw pretraining?"*
-- **Answer:** Raw base models like GPT-3 are internet document autocompleters trained on maximum likelihood: $\max_\theta \sum_t \log P(x_t \mid x_{<t*)$. If prompted with a question, a base model might respond with another question, repeat the prompt, or generate toxic forum text, because those are statistically valid continuations of web documents. RLHF (Ouyang et al., 2022) aligned model objectives with user intent through supervised fine-tuning (SFT) and Proximal Policy Optimization (PPO) against a human preference reward model. RLHF transformed the base model from a completion engine into a compliant, instruction-following assistant.
+- **Answer:** Raw base models like GPT-3 are internet document autocompleters trained on maximum likelihood: $\max_\theta \sum_t \log P(x_t \mid x_{<t})$. If prompted with a question, a base model might respond with another question, repeat the prompt, or generate toxic forum text, because those are statistically valid continuations of web documents. RLHF (Ouyang et al., 2022) aligned model objectives with user intent through supervised fine-tuning (SFT) and Proximal Policy Optimization (PPO) against a human preference reward model. RLHF transformed the base model from a completion engine into a compliant, instruction-following assistant.
 
 ---
 
@@ -374,26 +400,31 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
   - The agent decomposes a high-level goal into sub-tasks, writes and executes code in a sandbox, queries databases or web APIs, reads compiler errors or test failures (**Environment Observation**), updates its episodic memory, and iterates until verification passes.
   - Inference-time compute scaling ("System 2" deliberative reasoning) allows agents to trade wall-clock time and token budget for dramatically higher reliability on complex software engineering and scientific research tasks.
 
+### Transition Cue
+> "Notice what an agentic workflow really is: a probabilistic neural network proposing actions inside a deterministic runtime environment of compilers, databases, and test suites. That brings our 75-year journey full circle to our Epilogue on Slide 17."
+
 ### Anticipated Slide Q&A
 - **Question:** *"What architectural components elevate an LLM from a passive conversational chatbot to an active, autonomous engineering agent?"*
-- **Answer:** A conversational chatbot operates in an open-loop, single-turn regime: input in, text out. An autonomous agent operates in a closed perception-action loop characterized by four components: (1) **Environment Tool Access* via protocols like Model Context Protocol (MCP) or function calling to query databases, edit files, and execute bash terminals; (2) **Structured State & Memory* to maintain context across multi-step plans; (3) **Grounding & Perception* to parse execution errors, compiler outputs, and test results; and (4) **Iterative Self-Correction*, allowing the agent to diagnose failure traces and refine code autonomously before reporting completion.
+- **Answer:** A conversational chatbot operates in an open-loop, single-turn regime: input in, text out. An autonomous agent operates in a closed perception-action loop characterized by four components: (1) **Environment Tool Access** via protocols like Model Context Protocol (MCP) or function calling to query databases, edit files, and execute bash terminals; (2) **Structured State & Memory** to maintain context across multi-step plans; (3) **Grounding & Perception** to parse execution errors, compiler outputs, and test results; and (4) **Iterative Self-Correction**, allowing the agent to diagnose failure traces and refine code autonomously before reporting completion.
 
 ---
 
 ## Slide 17 — Epilogue: From Determinism to Probabilistic Intelligence (`49:30 – 52:00`)
 
 ### Key Talking Points
-- Bring the entire 60-minute narrative full circle using `fig_determinism_shift.png`.
-- **The Old Paradigm (1950s–1980s Determinism):** $y = f(x)$. Every state transition was explicit, inspectable, and repeatable. It gave us rock-solid compilers, databases, and Deep Blue—but it shattered whenever it touched the messy, ambiguous, open-ended human world.
-- **The New Paradigm (Non-Deterministic LLMs):** $y \sim P_\theta(y \mid x, T)$. Knowledge is distributed across billions of continuous weights; outputs are sampled stochastically from a conditional probability distribution.
-  - That same probabilistic nature is **both a feature and a hazard**: creativity, synthesis, and open-world generalization are mathematical twins of hallucination and non-repeatability.
-- **Where the Future Holds (2026 and Beyond):**
-  - The future of computer science is **not** abandoning deterministic engineering; it is **Neuro-Symbolic Systems Engineering**—wrapping non-deterministic foundation models inside deterministic type checkers, formal verifiers, unit test harnesses, and sandboxed runtime guardrails.
+- Bring the entire 60-minute narrative full circle using `fig_determinism_shift.png` and the six comparison axes of Monograph Table 3 (**Mathematical Formulation, Knowledge Representation, Source of Competence, Domain Scope, Failure Mode, Verification Strategy**).
+- **The Deterministic Past (1950s–1980s):** Explicit function $y = f(x)$, discrete rules authored by human domain programmers, brittle closed-world scope, verified via formal proof or exhaustive branch testing.
+- **The Probabilistic Present (Non-Deterministic LLMs):** Autoregressive stochastic sampling $y_t \sim \mathrm{softmax}(z_t / T)$ over distributed weights $\theta \in \mathbb{R}^{10^{11}}$—and even when $T \to 0$, floating-point non-associativity across parallel GPU `atomicAdd` reductions introduces hardware-level non-determinism.
+- **The Duality of Non-Determinism:** Open-world creativity and plausible confabulation (hallucination) are the exact same mathematical operation, distinguished only by alignment with external ground truth.
+- **Three Structural Implications for the Future of Computing (2026+):**
+  1. **Neuro-Symbolic Synthesis:** Wrapping stochastic LLM proposers inside deterministic compilers, Lean 4 theorem provers, type systems, and unit test harnesses.
+  2. **Software Engineering as Specification & Verification:** Shifting engineering focus upward to architecture, formal invariant contracts, evaluation harnesses, and security boundaries.
+  3. **Continual Grounding & Embodied World Models:** Grounding representations directly in causal interaction with physical, scientific, and computational environments.
 - Thank the chapter and open the floor for Q&A.
 
 ### Anticipated Slide Q&A
 - **Question:** *"How must enterprise software architecture evolve when moving from deterministic functions $y = f(x)$ to non-deterministic conditional distributions $y \sim P_\theta(y \mid x)$?"*
-- **Answer:** Enterprises should adopt **Neuro-Symbolic Sandboxing*: treat the LLM as an unvalidated, stochastic proposer wrapped inside deterministic verification harnesses. Software engineers design the contracts: JSON Schema constraints, type systems, compiler checks, formal verifiers, and unit test suites. When the model proposes a code diff or database migration, the deterministic harness validates invariants before committing state. As implementation becomes automated, the discipline of software engineering shifts upward to system specification, invariant definition, and verification harness architecture.
+- **Answer:** Enterprises should adopt **Neuro-Symbolic Sandboxing**: treat the LLM as an unvalidated, stochastic proposer wrapped inside deterministic verification harnesses. Software engineers design the contracts: JSON Schema constraints, type systems, compiler checks, formal verifiers, and unit test suites. When the model proposes a code diff or database migration, the deterministic harness validates invariants before committing state. As implementation becomes automated, the discipline of software engineering shifts upward to system specification, invariant definition, and verification harness architecture.
 
 ---
 
@@ -429,8 +460,21 @@ Here is an expanded preparation guide covering anticipated questions from an ACM
 
 ---
 
-#### Question 3: On Rosenblatt's Perceptron & The Minsky-Papert XOR Critique (1958–1969)
-> **Audience Member:** "Frank Rosenblatt was heavily criticized by Minsky and Papert in 1969 for the single-layer perceptron's inability to solve XOR, triggering the first AI Winter. Was Minsky and Papert's critique an unfair setback, or was it mathematically necessary?"
+#### Question 3: On Deep Blue (1997) vs. Watson (2011) vs. AlphaZero (2017)
+> **Audience Member:** "How do Deep Blue's victory over Kasparov and Watson's victory on Jeopardy illustrate the progression from symbolic logic to statistical machine learning?"
+
+**Suggested Response:**
+- **IBM Deep Blue (1997) — Apex of I. Symbolic AI:**
+  - Chess is closed, discrete, and deterministic. Deep Blue evaluated 200 million board positions per second using 480 custom VLSI chess chips, Alpha-Beta minimax search, and ~8,000 manually authored evaluation heuristics tuned with Grandmaster Joel Benjamin—with zero statistical learning.
+- **IBM Watson (2011) — Apex of II. Supervised Statistical ML:**
+  - *Jeopardy!* clues feature open-domain puns, metaphors, and ambiguous phrasing where pure symbolic rules fail. Watson's DeepQA used 100+ parsing, retrieval, and knowledge-graph modules strictly as hand-engineered feature extractors $\phi_k(q, c)$ producing 500+ numerical scores, then trained regularized Logistic Regression classifiers on tens of thousands of labeled historical `(clue, candidate)` pairs to predict $P(y_i = 1 \mid q, c_i)$.
+- **AlphaZero / Modern Deep Learning (2017+):**
+  - AlphaZero replaced decades of hand-crafted chess heuristics with deep neural networks and Monte Carlo Tree Search trained via self-play, while Transformers replaced Watson's 100+ manual NLP feature modules with end-to-end self-attention.
+
+---
+
+#### Question 4: On Rosenblatt's Perceptron & The Minsky-Papert XOR Critique (1958–1969)
+> **Audience Member:** "Frank Rosenblatt was heavily criticized by Minsky and Papert in 1969 for the single-layer perceptron's inability to solve XOR, triggering a decade-long freeze on neural network research. Was Minsky and Papert's critique an unfair setback, or was it mathematically necessary?"
 
 **Suggested Response:**
 - Mathematically, Minsky and Papert's geometric proof in *Perceptrons* (1969) was flawless: a single-layer perceptron computes a single linear decision hyperplane:
@@ -440,19 +484,6 @@ Here is an expanded preparation guide covering anticipated questions from an ACM
   - Rosenblatt had already hypothesized that multi-layer perceptrons with intermediate layers could solve non-linear problems.
   - The missing mathematical piece in 1969 was not multi-layer architecture, but an **efficient training algorithm**: Rosenblatt's perceptron used an absolute step activation function $\Theta(z)$, which is non-differentiable (derivative zero everywhere, undefined at zero), making gradient-based credit assignment through multiple layers impossible.
   - It was not until the 1986 rediscovery of Backpropagation by Rumelhart, Hinton, and Williams—substituting smooth, differentiable activations ($\sigma(z)$) and applying the multivariable chain rule in reverse mode—that multi-layer networks became trainable in polynomial time, vindicating Rosenblatt's connectionist vision 17 years later.
-
----
-
-#### Question 4: On Deep Blue (1997) vs. Watson (2011) vs. AlphaZero (2017)
-> **Audience Member:** "How do Deep Blue's victory over Kasparov and Watson's victory on Jeopardy illustrate the progression from symbolic logic to statistical machine learning?"
-
-**Suggested Response:**
-- **IBM Deep Blue (1997) was the pinnacle of Hardware-Accelerated Symbolic AI:**
-  - Chess has complete information, static deterministic rules, and a closed board state. Deep Blue used custom VLSI chips evaluating 200 million board positions per second using alpha-beta minimax search guided by hand-crafted evaluation heuristics. It had no learning, no statistical weights, and no neural networks.
-- **IBM Watson (2011) was the pinnacle of Feature-Engineered Statistical ML:**
-  - *Jeopardy!* clues cannot be represented as closed game trees; they contain puns, slang, cultural metaphors, and open-domain knowledge. Watson's DeepQA ran over 100 parallel candidate generation pipelines, extracted 500+ syntactic/semantic features, and fed them into a regularized logistic regression meta-classifier. It proved statistical models could fuse thousands of noisy linguistic signals, but its pipeline was hand-crafted and brittle.
-- **AlphaZero / Modern Deep Learning (2017+):**
-  - Just years later, AlphaZero replaced Deep Blue's entire 40-year edifice of chess heuristics with deep neural networks and Monte Carlo Tree Search trained entirely from self-play tabula rasa, while Transformers replaced Watson's 100+ hand-engineered NLP modules with end-to-end self-attention.
 
 ---
 
