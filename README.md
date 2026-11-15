@@ -37,7 +37,7 @@ This repository contains the complete presentation deck, companion monograph, sp
 ├── slides.md                        # Legacy Marp Markdown deck draft (16:9)
 │
 ├── monograph.tex                    # Companion academic monograph in LaTeX
-├── monograph.pdf                    # Pre-compiled companion monograph PDF (38 pages)
+├── monograph.pdf                    # Pre-compiled companion monograph PDF (42 pages)
 │
 ├── speaker_notes.tex                # LaTeX source for printable 60-minute delivery guide
 ├── speaker_notes.pdf                # Pre-compiled printable speaker notes PDF (26 pages)
@@ -92,7 +92,7 @@ This repository contains the complete presentation deck, companion monograph, sp
 * **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A.
 
 ### 2. Companion Monograph & Reference Drafts
-* **`monograph.tex` & `monograph.pdf`**: 38-page companion monograph containing mathematical derivations, historical context, complexity/comparison tables, and bibliographic references.
+* **`monograph.tex` & `monograph.pdf`**: 42-page companion monograph containing an architectural and applied-mathematical survey, historical context, complexity/comparison tables, and bibliographic references.
 * **`gemini/`**: Previous monograph reference iterations (`gemini-01.pdf`, `gemini-02.pdf`, `gemini-03.pdf`).
 
 ### 3. Diagram Generation & Visual Assets (`generate_diagrams.py`, `assets/`)

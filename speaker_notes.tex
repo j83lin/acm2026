@@ -151,7 +151,7 @@
 \subsubsection*{Anticipated Slide Q\&A}
 \begin{qabox}
   \textbf{Question 1:}\ \textit{Why did you cross out `General' and replace it with `Probabilistic' on the title slide? Are you rejecting the possibility of AGI?}\\[0.15cm]
-  \textbf{Answer:}\ Striking out `General' is a deliberate epistemological distinction for this technical survey. The term `Artificial General Intelligence' carries speculative anthropomorphic baggage that often obscures the concrete mathematical transformation underway. What has actually disrupted computer science is not a generalized sentient agent, but the shift from deterministic functions $y = f(x)$ to parameterized conditional probability distributions $y \sim P_\theta(y \mid x)$. By framing the shift as probabilistic rather than general, we ground our discussion in statistical learning, high-dimensional manifolds, self-attention, and neuro-symbolic execution rather than science fiction.\\[0.25cm]
+  \textbf{Answer:}\ Striking out `General' is a deliberate epistemological distinction for this technical survey. The term `Artificial General Intelligence' carries speculative anthropomorphic baggage that often obscures the concrete engineering and applied-mathematical shift underway. What has actually disrupted computer science is not a generalized sentient agent, but the shift from deterministic functions $y = f(x)$ to learned conditional probability distributions $y \sim P_\theta(y \mid x)$. By framing the shift as probabilistic rather than general, we ground our discussion in applied statistical learning, neural representations, self-attention, and neuro-symbolic verification rather than science fiction.\\[0.25cm]
   \textbf{Question 2:}\ \textit{Why do you characterize the transition to Large Language Models as a fundamental paradigm shift in computer science rather than merely another iterative milestone in software engineering?}\\[0.15cm]
   \textbf{Answer:}\ In classical software engineering across all prior computing paradigms---from Turing machines to relational databases and early ML classifiers---the underlying execution semantics remained deterministic: $y = f(x)$. System verification relied on asserting explicit invariants, preconditions, and postconditions. LLMs fundamentally alter the computational model to conditional probabilistic sampling: $y \sim P_\theta(y \mid x)$. The system's behavior is parameterized across hundreds of billions of continuous weights rather than explicit code branches, requiring a completely new discipline of probabilistic testing, continuous evaluations, and runtime neuro-symbolic guardrails.
 \end{qabox}
@@ -229,7 +229,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
       \item Point to the third box. Newell, Shaw, and Simon arrived with the only working AI program at the workshop: the \textbf{Logic Theorist} (LT), running on the JOHNNIAC vacuum-tube computer.
       \item LT proved 38 of the first 52 theorems in Whitehead and Russell's \textit{Principia Mathematica}. For Theorem 2.85, it found a proof more elegant and concise than the authors' own manual derivation! Herbert Simon famously boasted: \textit{``Cliff Shaw and I invented a thinking machine.''}
       \item They followed this with the \textbf{General Problem Solver (GPS)} in 1957, introducing \textbf{Means-Ends Analysis (MEA)}: measure the difference between current state and goal state, search a table of operators to reduce the difference, and recurse on sub-goals.
-      \item In 1958 at MIT, \textbf{John McCarthy} invented \textbf{Lisp} (\texttt{(op arg1 arg2)} S-expressions) so symbolic rules could be represented and manipulated directly as nested linked lists (highlighted below).
+      \item In 1958 at MIT, \textbf{John McCarthy} invented \textbf{Lisp} (\texttt{(op arg1 arg2)} S-expressions) so symbolic rules could be represented and manipulated directly as nested linked lists.
     \end{itemize}
   \item \textbf{Box 4 --- Combinatorial Explosion $\longrightarrow$ AI Winters (1974, 1987):}
     \begin{itemize}
@@ -242,14 +242,17 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Key Concept to Highlight: John McCarthy \& The Invention of Lisp (1958)}
+\subsubsection*{Featured Quote to Highlight on Slide}
+\begin{scriptbox}
+  \textit{``Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.''}\par\vspace{0.15cm}
+  {\raggedleft\small --- J.\ McCarthy, M.\ L.\ Minsky, N.\ Rochester, \& C.\ E.\ Shannon (\textit{Dartmouth Summer Research Project Proposal}, August 31, 1955)\par}
+\end{scriptbox}
 \begin{itemize}
-  \item To implement symbolic AI cleanly beyond low-level IPL and numerical Fortran, McCarthy invented \textbf{Lisp} (\textit{LISt Processor}, 1958--1960) at MIT, introducing four abstractions that shaped modern Python:
+  \item \textbf{Why Spotlight This Quote on Stage:}
     \begin{enumerate}
-      \item \textbf{Homoiconicity (Code as Data):} Programs are written as nested lists (S-expressions, \texttt{(op arg1 arg2)}) with runtime \texttt{eval}---enabling both 1960s list-rewriting programs like ELIZA and Python's dynamic runtime (\texttt{ast}, \texttt{compile()}, \texttt{eval()}/\texttt{exec()}, \texttt{inspect}, decorators, and metaprogramming).
-      \item \textbf{Conditional Expressions (\texttt{cond}):} Unlike contemporary Fortran's jump-based arithmetic \texttt{IF} statement, McCarthy invented the lazy, value-returning conditional expression (\texttt{cond}, adapted into ALGOL~60's \texttt{if}-\texttt{then}-\texttt{else})---the blueprint for Python's inline expression \texttt{x if cond else y} (PEP~308).
-      \item \textbf{Automatic Garbage Collection:} McCarthy invented the 1959 mark-and-sweep collector because recursive symbolic tree traversal made manual deallocation impossible---establishing reachability-based heap management (paired with reference counting and cyclic \texttt{gc} in Python).
-      \item \textbf{Higher-Order Functions \& Lambda Calculus:} Grounded in Alonzo Church's $\lambda$-calculus, Lisp treated functions as first-class values with lexical closures, \texttt{map}, and \texttt{reduce}---directly inspiring Python's first-class callables, \texttt{lambda}, closures (\texttt{nonlocal}), \texttt{map()}, \texttt{filter()}, \texttt{functools.reduce()}, and comprehensions.
+      \item \textbf{Foundational Conjecture of the Field:} The same document that first used the term \textit{``Artificial Intelligence''} in print staked the entire discipline on one bold claim: cognitive processes (language, abstraction, problem-solving, self-improvement) are computationally formalizable.
+      \item \textbf{The Classical Epistemological Bet:} Early symbolic researchers interpreted \textit{``so precisely described''} as \textit{``manually hand-coded by humans in formal logic or Lisp.''}
+      \item \textbf{Why It Connects to the Whole Talk:} Seventy years later, modern deep learning and LLMs did not refute the Dartmouth conjecture---they fulfilled it by showing that the precise computational description must be \textbf{learned} as continuous parameters ($\theta \in \mathbb{R}^d$) from data rather than hand-written as brittle rules.
     \end{enumerate}
 \end{itemize}
 
@@ -275,7 +278,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 
 \subsubsection*{Anticipated Slide Q\&A}
 \begin{qabox}
-  \textbf{Question:}\ \textit{The 1956 Dartmouth proposal asserted that `every aspect of learning can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?}\\[0.15cm]
+  \textbf{Question:}\ \textit{The Dartmouth proposal asserted that `every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise stall for 50 years, and did deep learning disprove it?}\\[0.15cm]
   \textbf{Answer:}\ The Dartmouth founders made a profound philosophical bet but a flawed epistemological assumption: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code. This ran directly into Moravec's Paradox and the Knowledge Acquisition Bottleneck: high-level deliberative tasks like chess require few symbolic rules, but low-level unconscious tasks like vision, speech, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into \texttt{if/else} branches. Deep learning did not disprove that intelligence can be simulated; it demonstrated that the simulation cannot be constructed by manual curation, but must be learned via continuous numerical optimization over high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
 \end{qabox}
 
@@ -291,7 +294,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 
 \begin{qabox}
   \textbf{Question:}\ \textit{How does the failure of Dartmouth's symbolic paradigm explain why modern Large Language Models succeeded?}\\[0.15cm]
-  \textbf{Answer:}\ Dartmouth attempted to construct intelligence from the top down: starting with human-curated symbols and applying rigid deterministic rules. This failed because human language and perception are fundamentally ambiguous, noisy, and high-dimensional. LLMs inverted Dartmouth's direction entirely: they start from raw, uncurated data at planetary scale and learn continuous statistical distributions ($P_\theta(y \mid x)$) via gradient descent. High-level symbolic capabilities—such as grammar, deductive reasoning, and code synthesis—emerge as functional abstractions on top of continuous embedding manifolds rather than brittle hand-coded axioms.
+  \textbf{Answer:}\ Dartmouth attempted to construct intelligence from the top down: starting with human-curated symbols and applying rigid deterministic rules. This failed because human language and perception are fundamentally ambiguous, noisy, and high-dimensional. LLMs inverted Dartmouth's direction entirely: they start from raw, uncurated data at planetary scale and learn continuous statistical distributions ($P_\theta(y \mid x)$) via gradient descent. High-level symbolic capabilities---such as grammar, deductive reasoning, and code synthesis---emerge as learned abstractions over continuous embedding spaces rather than brittle hand-coded axioms.
 \end{qabox}
 
 
@@ -355,12 +358,12 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 
 \subsubsection*{Key Talking Points}
 \begin{itemize}
-  \item Enter \textbf{II. Statistical Machine Learning (1990s--2011)}: Grounded in Vladimir Vapnik and Alexey Chervonenkis's \textbf{Statistical Learning Theory (VC Theory)}, researchers realized hand-coding deterministic rules for noisy open-world data (spam filtering, optical character recognition, speech, credit fraud) was impossible.
-  \item Instead of writing rules, engineers adopted the \textbf{Statistical ML (II) recipe} (walk through \texttt{fig\_\allowbreak statistical\_\allowbreak ml.png}): design numerical features $\phi(x)$ and train statistical classifiers via \textbf{Regularized Empirical Risk Minimization} on labeled pairs $(x_i, y_i)$:
+  \item Enter \textbf{II. Statistical Machine Learning (1990s--2011)}: Guided by regularized empirical risk minimization and the \textbf{Bias--Variance Tradeoff}, researchers realized hand-coding deterministic rules for noisy open-world data (spam filtering, optical character recognition, speech, credit fraud) was impossible.
+  \item Instead of writing rules, engineers adopted the \textbf{Statistical ML (II) recipe} (walk through \texttt{fig\_\allowbreak statistical\_\allowbreak ml.png}): design numerical features $\phi(x)$ and train statistical classifiers on labeled pairs $(x_i, y_i)$:
     \begin{itemize}
-      \item \textbf{Logistic Regression} for calibrated probability estimation across thousands of weighted features.
-      \item \textbf{Support Vector Machines (SVMs; Cortes \& Vapnik, 1995):} Projected data into high-dimensional space via the \textbf{Kernel Trick} $K(x, x') = \langle \phi(x), \phi(x') \rangle$ and found the maximum-margin separating hyperplane.
-      \item \textbf{Ensemble Methods:} Leo Breiman's \textbf{Random Forests (2001)} and \textbf{Gradient Boosted Decision Trees (Friedman, 2001)} mastered tabular data by balancing the \textbf{Bias-Variance Tradeoff}.
+      \item \textbf{Logistic Regression} for convex log-loss optimization and well-calibrated probability estimation across thousands of weighted features.
+      \item \textbf{Support Vector Machines (SVMs; Cortes \& Vapnik, 1995):} Found the widest-margin dividing boundary determined solely by boundary \textbf{Support Vectors}, using the \textbf{Kernel Trick} $K(x, x')$ to measure non-linear similarity without materializing high-dimensional feature vectors.
+      \item \textbf{Ensemble Methods:} Leo Breiman's \textbf{Random Forests (2001)} reduced prediction variance by averaging decorrelated trees, while \textbf{Gradient Boosted Decision Trees (Friedman, 2001; XGBoost/LightGBM)} fit shallow trees sequentially to residual errors for structured tabular data.
     \end{itemize}
   \item \textbf{Point out the bottleneck in the diagram:} Every statistical ML (II) model still depended on \textbf{human feature engineering} ($\phi(x)$---hand-crafted descriptors such as Scale-Invariant Feature Transform [SIFT; Lowe, 2004] and Histograms of Oriented Gradients [HOG; Dalal \& Triggs, 2005] for vision, Mel-Frequency Cepstral Coefficients [MFCCs; Davis \& Mermelstein, 1980] for speech, and Term Frequency--Inverse Document Frequency [TF-IDF; Sp\"{a}rck Jones, 1972; Salton \& Buckley, 1988] for text).
 \end{itemize}
@@ -375,7 +378,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 \subsubsection*{Anticipated Slide Q\&A}
 \begin{qabox}
   \textbf{Question:}\ \textit{Why did Support Vector Machines and ensemble methods dominate the 1990s and 2000s, and why did they hit an empirical performance ceiling that only deep learning could break?}\\[0.15cm]
-  \textbf{Answer:}\ SVMs (Cortes \& Vapnik 1995) offered convex optimization guarantees---meaning a globally optimal separating hyperplane with no local minima---and strong theoretical bounds via VC dimension theory. In an era of limited CPU compute and modest dataset sizes, kernelized SVMs and Random Forests consistently outperformed unregularized multi-layer neural networks. However, they hit a hard wall because they depended entirely on human feature engineering: domain experts had to hand-design feature extraction functions $\phi(x)$ (such as SIFT for vision or TF-IDF for text). As data scale exploded, human feature design became the rate-limiting bottleneck, making end-to-end representation learning necessary.
+  \textbf{Answer:}\ SVMs (Cortes \& Vapnik 1995) offered convex optimization guarantees---a unique optimal margin with no local minima---and built-in regularization via margin maximization that resisted overfitting on modest datasets. In an era of limited CPU compute and smaller labeled datasets, kernelized SVMs and Random Forests consistently outperformed unregularized multi-layer neural networks. However, they hit a hard wall because they depended entirely on human feature engineering: domain experts had to hand-design feature extraction functions $\phi(x)$ (such as SIFT for vision or TF-IDF for text). As data scale exploded, human feature design became the rate-limiting bottleneck, making end-to-end representation learning necessary.
 \end{qabox}
 
 \subsection*{Slide 7 --- IBM Watson Wins \textit{Jeopardy!} (2011) \hfill \normalfont\small\texttt{20:00 -- 23:00}}
@@ -450,7 +453,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 \subsubsection*{Anticipated Slide Q\&A}
 \begin{qabox}
   \textbf{Question:}\ \textit{Since backpropagation and gradient descent were mathematically established in the 1980s, why did it take until the 2010s to successfully train deep networks?}\\[0.15cm]
-  \textbf{Answer:}\ Training deep architectures historically failed due to the vanishing and exploding gradient problem: repeatedly multiplying Jacobians through saturating sigmoid activations caused gradients to decay exponentially toward zero in early layers. The 2010s resolved this through four converging innovations: (1) non-saturating activation functions (ReLU: $\max(0, x)$), which preserve unit gradient flow for positive activations; (2) principled weight initialization schemes (Glorot/He); (3) residual skip connections (ResNets), allowing identity gradient highways; and (4) massively parallel NVIDIA GPUs, which allowed computing gradients over mini-batches large enough to stabilize stochastic gradient descent across millions of parameters.
+  \textbf{Answer:}\ Training deep architectures historically failed due to the vanishing and exploding gradient problem: multiplying small sigmoid activation slopes ($\sigma'(z) \le 0.25$) backward across many layers caused gradients to decay exponentially toward zero near the input layer. The 2010s resolved this through four converging engineering innovations: (1) non-saturating activation functions (ReLU: $\max(0, x)$), which preserve unit gradient flow for positive activations; (2) principled weight initialization and adaptive optimizers (such as \textbf{Adam}, which tracks smoothed gradient moments); (3) residual skip connections ($x + \mathcal{F}(x)$ in ResNets), providing an additive gradient highway; and (4) massively parallel NVIDIA GPUs for fast mini-batch training across millions of parameters.
 \end{qabox}
 
 \subsection*{Slide 10 --- AlexNet (2012) \& Shift to Unsupervised/Self-Supervised Learning \hfill \normalfont\small\texttt{29:00 -- 32:30}}
@@ -533,7 +536,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 \subsubsection*{Anticipated Slide Q\&A}
 \begin{qabox}
   \textbf{Question:}\ \textit{How did Mikolov's Word2Vec (2013) lay the theoretical groundwork for modern Large Language Models?}\\[0.15cm]
-  \textbf{Answer:}\ Prior to Word2Vec, NLP treated words as discrete, orthogonal atomic indices (one-hot vectors), meaning the mathematical dot product between 'cat' and 'feline' was identical to that between 'cat' and 'refrigerator' (zero). Word2Vec proved that optimizing continuous distributed representations over local context windows (Skip-gram/CBOW) mapped semantic and syntactic relationships into a low-dimensional manifold where vector arithmetic captured analogical reasoning ($\vec{v}_{\text{King}} - \vec{v}_{\text{Man}} + \vec{v}_{\text{Woman}} \approx \vec{v}_{\text{Queen}}$). Modern LLMs extend this insight dynamically: instead of static word vectors, self-attention computes contextualized embeddings whose vector representation shifts depending on the full input sequence.
+  \textbf{Answer:}\ Prior to Word2Vec, NLP treated words as discrete, orthogonal atomic indices (one-hot vectors), meaning the mathematical dot product between 'cat' and 'feline' was identical to that between 'cat' and 'refrigerator' (zero). Word2Vec proved that optimizing continuous distributed representations over local context windows (Skip-gram with Negative Sampling / CBOW) mapped semantic and syntactic relationships into a continuous vector space where arithmetic captured analogical reasoning ($\vec{v}_{\text{King}} - \vec{v}_{\text{Man}} + \vec{v}_{\text{Woman}} \approx \vec{v}_{\text{Queen}}$). Modern LLMs extend this insight dynamically: instead of static word vectors, self-attention computes contextualized embeddings whose vector representation shifts depending on the full input sequence.
 \end{qabox}
 
 \subsection*{Slide 13 --- Transformers: \textit{``Attention Is All You Need''} (2017) \hfill \normalfont\small\texttt{38:00 -- 41:30}}
@@ -545,8 +548,8 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \item Their radical thesis: \textbf{Throw away recurrence and convolutions completely.}
   \item Walk through the diagram in \texttt{fig\_transformer.png}:
     \begin{itemize}
-      \item \textbf{Scaled Dot-Product Self-Attention:} Every token vector is projected into a \textbf{Query ($Q$)}, a \textbf{Key ($K$)}, and a \textbf{Value ($V$)}. We compute all $T \times T$ pairwise affinities simultaneously via $QK^\top$, scale by $\frac{1}{\sqrt{d_k}}$ (applying causal mask $M$ in decoders), apply $\text{softmax}$, and sum weighted Values $V$.
-      \item \textbf{Multi-Head Parallelism:} Instead of computing attention once, the Transformer runs $h$ heads in parallel ($\mathrm{MultiHead}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^O$), enabling separate heads to simultaneously track syntactic dependencies, coreference pronouns, and semantic relations.
+      \item \textbf{Scaled Dot-Product Self-Attention:} Every token vector is projected into a \textbf{Query ($Q$)}, a \textbf{Key ($K$)}, and a \textbf{Value ($V$)}. We compute all $T \times T$ pairwise affinities simultaneously via $QK^\top$, divide by $\sqrt{d_k}$ so dot-product variance stays at $1$ (avoiding softmax saturation), apply causal mask $M$ in decoders, normalize with $\text{softmax}$, and sum weighted Values $V$.
+      \item \textbf{Multi-Head Parallelism, Position, \& Systems Efficiency:} Instead of computing attention once, the Transformer runs $h$ heads in parallel ($\mathrm{MultiHead}(Q,K,V) = \mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^O$), injects relative order via positional encodings (such as \textbf{RoPE}), and pairs \textbf{Pre-Norm} residuals with FFN layers. In production serving, \textbf{FlashAttention} tiles attention inside fast GPU SRAM to avoid memory bottlenecks, while a \textbf{KV-Cache} caches prior $(K, V)$ projections for fast token-by-token decoding.
     \end{itemize}
   \item \textbf{Why did the Transformer change history? (Monograph Table 2 Comparison):}
     \begin{enumerate}
@@ -573,7 +576,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 \subsubsection*{Key Talking Points}
 \begin{itemize}
   \item Once the Transformer unlocked GPU parallelism, researchers at OpenAI (\textbf{Kaplan et al., 2020}) and DeepMind (\textbf{Hoffmann et al., 2022 --- Chinchilla}) discovered empirical neural scaling laws:
-  \item \textbf{Power-Law \& Chinchilla Compute-Optimal Scaling:} Test cross-entropy loss scales smoothly as a power law across \textbf{seven orders of magnitude} of compute $C \approx 6ND$ FLOPs. DeepMind's Chinchilla law, $L(N, D) = E + A/N^\alpha + B/D^\beta$ ($\alpha \approx 0.34, \beta \approx 0.28$), proved that parameters $N$ and training tokens $D$ should scale proportionally ($D^* \approx 20 N^*$).
+  \item \textbf{Power-Law, Chinchilla Compute-Optimal, \& Inference-Optimal Scaling:} Test cross-entropy loss scales smoothly as a power law across \textbf{seven orders of magnitude} of compute $C \approx 6ND$ FLOPs ($2$ forward + $4$ backward multiply-add FLOPs per parameter per token). DeepMind's Chinchilla law, $L(N, D) = E + A/N^\alpha + B/D^\beta$ ($\alpha \approx 0.34, \beta \approx 0.28$), proved that parameters $N$ and training tokens $D$ should scale proportionally ($D^* \approx 20 N^*$), while modern open models often intentionally overtrain smaller networks (e.g., 8B models on 15T tokens) to lower inference latency and memory cost.
   \item Contrast the smooth loss curve on the left with the sharp phase transition on the right (\texttt{fig\_scaling\_emergence.png} --- \textbf{Wei et al., 2022}):
     \begin{itemize}
       \item When \textbf{GPT-3 (175 billion parameters, Brown et al., 2020)} crossed roughly $10^{23}$ training FLOPs, capabilities that were at \textbf{random chance} in smaller models (GPT-1, GPT-2)---such as \textbf{few-shot in-context learning}, multi-digit arithmetic, and counterfactual reasoning---\textbf{emerged abruptly}!
@@ -605,7 +608,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
       \item \textbf{Base Pretraining:} Self-supervised next-token prediction across trillions of tokens.
       \item \textbf{Supervised Fine-Tuning (SFT):} Human labelers write high-quality ideal responses to thousands of prompts.
       \item \textbf{Reward Modeling (RM):} Humans rank multiple model completions ($y_w \succ y_l$), training a reward network $r_\phi(x, y)$ via the Bradley-Terry preference loss.
-      \item \textbf{Reinforcement Learning from Human Feedback (PPO / DPO):} The LLM policy $\pi_\theta$ maximizes human reward minus a KL-divergence penalty $\beta D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})$ so it doesn't drift into reward hacking.
+      \item \textbf{Reinforcement Learning from Human Feedback (PPO / DPO):} With \textbf{PPO}, the policy $\pi_\theta$ maximizes human reward minus a KL-divergence penalty $\beta D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})$ so it does not drift into reward hacking; alternatively, \textbf{Direct Preference Optimization (DPO)} optimizes preference pairs directly in log-ratio form without training a separate reward network or running online rollouts.
     \end{enumerate}
   \item \textbf{Result:} RLHF unlocked the latent knowledge of the base Transformer behind an intuitive conversational interface---reaching 100 million users in 60 days.
 \end{itemize}
@@ -633,7 +636,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
     \begin{itemize}
       \item Instead of treating the LLM as an isolated oracle, we embed it inside a closed-loop \textbf{Perception--Reasoning--Action cycle} (\textbf{ReAct --- Yao et al., 2023; Toolformer; Model Context Protocol / MCP}).
       \item The agent decomposes a high-level goal into sub-tasks, writes and executes code in a sandbox, queries databases or web APIs, reads compiler errors or test failures (\textbf{Environment Observation}), updates its episodic memory, and iterates until verification passes.
-      \item Inference-time compute scaling (``System 2'' deliberative reasoning) allows agents to trade wall-clock time and token budget for dramatically higher reliability on complex software engineering and scientific research tasks.
+      \item Inference-time compute scaling (``System 2'' deliberation) and \textbf{Reinforcement Learning with Verifiable Rewards (RLVR)} (checking solutions against unit tests, compilers, and math verifiers) allow models to trade token budget for dramatically higher reliability, while engineering teams manage \textbf{compounding step error} ($(1-\epsilon)^k$ over $k$ steps) and \textbf{indirect prompt injection} via least-privilege sandboxing.
     \end{itemize}
 \end{itemize}
 
@@ -696,15 +699,15 @@ Anticipated questions from an ACM audience of software engineers, computer scien
     However, as Weizenbaum demonstrated in 1966 with ELIZA, superficial syntactic pattern-matching can easily deceive human psychology (the \textbf{ELIZA Effect}). Modern AI evaluation has therefore moved beyond purely conversational imitation to formalized benchmarks (MMLU, GSM8K, ARC-AGI, SWE-bench) that evaluate multi-step reasoning, mathematical proof, and verifiable code execution.
   \end{scriptbox}
 
-  \item \textbf{On the Dartmouth Workshop and The Symbolic Conjecture (1956)}\\
-  \textit{``The 1956 Dartmouth proposal asserted that `every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise fail for 50 years, and did deep learning disprove it?''}
+  \item \textbf{On the Dartmouth Workshop and The Symbolic Conjecture (1955/1956)}\\
+  \textit{``The 1955 Dartmouth workshop proposal asserted that `every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.' Why did that premise fail for 50 years, and did deep learning disprove it?''}
   \begin{scriptbox}
     The Dartmouth founders made a profound philosophical bet but a flawed \textbf{epistemological assumption}: they assumed that human cognitive capabilities could be decomposed into explicit, discrete symbolic rules that human engineers could introspect, curate, and hand-code.
 
     This ran directly into \textbf{Moravec's Paradox} and the \textbf{Knowledge Acquisition Bottleneck}:
     \begin{itemize}[itemsep=1pt]
       \item High-level deliberative tasks like formal logic and chess require few symbolic rules and were solved early (Deep Blue, 1997).
-      \item Low-level unconscious tasks like vision, speech, linguistic nuance, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into `if/else' branches.
+      \item Low-level unconscious tasks like vision, speech, linguistic nuance, and common sense rely on millions of subtle, continuous statistical correlations that cannot be codified into \texttt{if/else} branches.
     \end{itemize}
     Deep learning did not disprove the premise that intelligence can be precisely simulated; rather, it demonstrated that the simulation cannot be constructed by manual human curation. It must be learned via continuous numerical optimization across high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
   \end{scriptbox}
