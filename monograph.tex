@@ -507,7 +507,7 @@ To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \
 
 \subsection{Gradient Descent and Backpropagation (1986)}
 
-Escaping both the Minsky-Papert linear separability limit and the manual feature-engineering bottleneck required training \textbf{deep multi-layer neural networks} end-to-end. While control-theoretic precursors were derived by Linnainmaa (1970) and Werbos (1974), the watershed moment arrived in 1986 when \textbf{David Rumelhart, Geoffrey Hinton, and Ronald Williams} published \textit{``Learning representations by back-propagating errors''} in \textit{Nature}~\cite{rumelhart1986learning}.
+Escaping both the Minsky-Papert linear separability limit and the manual feature-engineering bottleneck required training \textbf{deep multi-layer neural networks} end-to-end. Reverse-mode gradient propagation for dynamic systems and neural networks was formulated by Linnainmaa~(1970) and \textbf{Paul Werbos~(1974)}~\cite{werbos1974beyond}, and reached mainstream machine learning in 1986 when \textbf{David Rumelhart, Geoffrey Hinton, and Ronald Williams} published \textit{``Learning representations by back-propagating errors''} in \textit{Nature}~\cite{rumelhart1986learning}.
 
 \begin{figure}[htbp]
   \centering
@@ -535,7 +535,17 @@ Once exact gradients are computed, \textbf{Stochastic Gradient Descent (SGD)} up
   m_t &= \beta_1 m_{t-1} + (1 - \beta_1) g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^{\odot 2}, \\
   \hat{m}_t &= \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t}, \qquad \theta_{t+1} = \theta_t - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}.
 \end{align}
-With the mathematical engine of backpropagation established in 1986, the remaining question was why deep networks required another twenty-six years to overtake feature-engineered statistical models.
+
+\paragraph{How Perceptron Layers, Softmax, Cross-Entropy Loss, Backpropagation, and Adam Connect End-to-End.}
+Every modern classifier and Large Language Model runs the same five-step training loop on each mini-batch:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Stacked Perceptron Projections $\rightarrow$ Logits:} Hidden layers stack differentiable perceptron units ($z = W x + b$ followed by smooth activations such as ReLU, GELU, or SiLU), and a final linear output head projects the top representation into unnormalized class or vocabulary scores (\textbf{logits}) $z \in \mathbb{R}^{K}$.
+  \item \textbf{Softmax Probabilities:} Softmax turns logits into a valid probability distribution summing to $1$: $p_k = \mathrm{softmax}(z)_k = \frac{\exp(z_k)}{\sum_{j=1}^{K} \exp(z_j)}$.
+  \item \textbf{Cross-Entropy Loss and the Clean Error Signal:} Given true target index $y$, \textbf{Cross-Entropy Loss} minimizes negative log-likelihood $\mathcal{L}_{\text{CE}}(z, y) = -\log p_y$. Because the logarithm in cross-entropy cancels the exponential in softmax, its output gradient collapses to the remarkably simple residual $\frac{\partial \mathcal{L}_{\text{CE}}}{\partial z} = p - e_y$ (\textit{predicted probability minus true one-hot indicator})---never saturating when confident wrong predictions occur.
+  \item \textbf{Backpropagation:} Reverse-mode autodiff (Werbos, 1974; Rumelhart et al., 1986) propagates $(p - e_y)$ backward via the chain rule to compute parameter gradients $g_t = \nabla_\theta \mathcal{L}_{\text{CE}}$ across every layer.
+  \item \textbf{Adam / AdamW Gradient Descent Update:} Adam (and its decoupled weight-decay variant \textbf{AdamW}) uses the smoothed momentum $\hat{m}_t$ and inverse-RMS curvature scaling $1/(\sqrt{\hat{v}_t} + \epsilon)$ to take well-conditioned parameter steps across millions to trillions of weights.
+\end{enumerate}
+With this complete mathematical training loop established in the late 1980s (and later refined with Adam in 2015), the remaining question was why deep networks required twenty-six years after 1986 to overtake feature-engineered statistical models.
 
 \subsection{AlexNet (2012) and How Unsupervised/Self-Supervised Learning Overtook Supervised Learning}
 
@@ -714,7 +724,7 @@ By allowing the decoder to softly align with any relevant source token regardles
 
 \subsection{The 2017 Transformer Breakthrough: \textit{``Attention Is All You Need''}}
 
-The fourth paradigm of artificial intelligence is anchored by two inseparable foundational technologies: the \textbf{Transformer architecture} and the \textbf{Graphics Processing Unit (GPU)}. While deep learning in the early 2010s proved that GPUs could accelerate 2D image convolutions (AlexNet), sequential language models (RNNs and LSTMs) remained trapped by $O(T)$ step-by-step recurrence that left thousands of parallel GPU cores idle. Unlocking planetary-scale foundation models required an architecture co-designed around dense, parallel GPU matrix multiplication.
+The fourth paradigm of artificial intelligence is anchored by two inseparable architectural and hardware innovations: the \textbf{Transformer architecture} and the \textbf{Graphics Processing Unit (GPU)}. Crucially, while Transformers and GPUs unlocked massive sequence parallelism, the underlying \textbf{mathematical training engine} of Paradigm~IV remains the loop inherited from Paradigm~III: stacked differentiable perceptron units (forming every Transformer's dense projections and FFN/MLP layers) produce vocabulary logits, \textbf{Softmax} converts those logits into next-token probabilities, \textbf{Cross-Entropy Loss} computes the error signal $(p - e_y)$, reverse-mode backpropagation (Werbos, 1974~\cite{werbos1974beyond}; Rumelhart, Hinton, \& Williams, 1986~\cite{rumelhart1986learning}) distributes gradients backward, and iterative \textbf{Adam / AdamW} gradient descent updates the weights (distinct from the internal Softmax inside attention heads that weights token mixing). While deep learning in the early 2010s proved that GPUs could accelerate 2D image convolutions (AlexNet), sequential language models (RNNs and LSTMs) remained trapped by $O(T)$ step-by-step recurrence that left thousands of parallel GPU cores idle. Unlocking planetary-scale foundation models required replacing recurrence with an architecture co-designed around dense, parallel GPU matrix multiplication.
 
 In June 2017, \textbf{Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N.\ Gomez, \L{}ukasz Kaiser, and Illia Polosukhin} published \textit{``Attention Is All You Need''} at the Neural Information Processing Systems (NeurIPS) conference~\cite{vaswani2017attention}. They posed a radical architectural question: if Bahdanau attention is how tokens route information across a sequence, why do we need recurrent networks at all?
 
@@ -840,11 +850,11 @@ While early ChatGPT popularized single-turn conversational question answering, a
 From 2023 through 2026, the frontier of AI shifted decisively from chatbots to \textbf{autonomous agentic workflows} (Figure~\ref{fig:agents}):
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Chain-of-Thought, Test-Time Compute Scaling, and RLVR:} Prompting or reinforcement-training models to emit explicit intermediate reasoning traces (\textbf{Chain-of-Thought}, Wei et al., 2022~\cite{wei2022chain}) unlocked \textbf{inference-time scaling} (``System 2'' deliberation). Rather than emitting a single reflexive answer, inference-time algorithms allocate variable compute via \textbf{Best-of-$N$ sampling} scored by a \textbf{Process Reward Model (PRM)} or tree search over intermediate steps. In parallel, \textbf{Reinforcement Learning with Verifiable Rewards (RLVR)} (exemplified by OpenAI's o1/o3 and DeepSeek-R1) replaces subjective human preference models with deterministic ground-truth verifiers---such as unit test suites, compilers, and formal math checkers---enabling policies to self-discover backtracking, verification, and error correction through pure trial-and-error RL.
-  \item \textbf{The ReAct Loop (Reason + Act):} Introduced by \textbf{Shunyu Yao et al.\ (2023)}~\cite{yao2022react} alongside \textbf{Toolformer} (Schick et al., 2023~\cite{schick2023toolformer}), an LLM agent operates inside a stateful closed control loop over its accumulated interaction context $H_{t-1} = (x_0, \tau_1, a_1, o_1, \dots, o_{t-1})$:
+  \item \textbf{The ReAct Loop (Interleaving Chain-of-Thought Reasoning with Tool Actions):} Introduced by \textbf{Shunyu Yao et al.\ (2023)}~\cite{yao2022react} alongside \textbf{Toolformer} (Schick et al., 2023~\cite{schick2023toolformer}), an LLM agent grounds Chain-of-Thought reasoning by embedding it inside a stateful closed control loop over its accumulated interaction context $H_{t-1} = (x_0, \tau_1, a_1, o_1, \dots, o_{t-1})$:
   \[
     (\tau_t, a_t) \sim \pi_\theta(\cdot \mid H_{t-1}), \qquad o_t = \mathrm{Env}(a_t), \qquad H_t = H_{t-1} \cup \{(\tau_t, a_t, o_t)\},
   \]
-  alternating internal reasoning $\tau_t$, structured tool invocation $a_t$, and deterministic environment observation $o_t$.
+  alternating internal CoT reasoning traces $\tau_t$ (\textit{Think}), structured tool invocation $a_t$ (\textit{Act}), and deterministic environment observation $o_t$ (\textit{Observe})---so symbolic tool outputs continually reality-check the reasoning chain.
   \item \textbf{Standardized Tool Ecosystems \& Systemic Reliability Limits:} Through typed JSON-schema function calling and open specifications such as the \textbf{Model Context Protocol (MCP)} (a standardized client--server interface exposing external tools, resources, and prompts), contemporary agents edit multi-file codebases, run bash sandboxes and compiler suites, query live SQL databases, and coordinate specialized sub-agents. Yet multi-step autonomy introduces two acute reliability challenges: (1) \textbf{Compounding Error}, where even a low per-step failure rate $\epsilon$ yields $k$-step trajectory reliability $(1 - \epsilon)^k \approx e^{-\epsilon k}$, collapsing exponentially on long horizons unless grounded by deterministic verifiers; and (2) \textbf{Indirect Prompt Injection}, where untrusted external observations $o_t$ share the same token stream as trusted system instructions $x_0$, requiring strict sandbox isolation and least-privilege tool gating.
 \end{itemize}
 
@@ -928,7 +938,12 @@ In an autoregressive Large Language Model, generating a sequence $y = (y_1, \dot
 \end{equation}
 where $T \ge 0$ is sampling temperature (combined with top-$k$ or nucleus top-$p$ truncation). Even when $T \to 0$ (greedy decoding), floating-point non-associativity in parallel GPU reductions (hardware \texttt{atomicAdd} operations that merge concurrent sums in arrival order) across dynamic batches introduces subtle hardware-level non-determinism.
 
-More fundamentally, because an LLM compresses an intractable open world into continuous learned weights, its capacity for creative synthesis, analogical reasoning, and zero-shot generalization is mathematically inseparable from its capacity to hallucinate. In a probabilistic generator, ``creativity'' and ``confabulation'' are the exact same operation---sampling a high-likelihood continuation from $P_\theta(y \mid x)$---distinguished only by whether the sampled trajectory happens to align with external ground truth.
+More fundamentally, because an LLM compresses an intractable open world into continuous learned weights, its capacity for creative synthesis, analogical reasoning, and zero-shot generalization is mathematically inseparable from its capacity to \textbf{hallucinate}. In a probabilistic generator, ``creativity'' and ``confabulation'' are the exact same operation---sampling a high-likelihood continuation from $P_\theta(y \mid x)$---distinguished only by whether the sampled trajectory happens to align with external ground truth. Three concrete properties of probabilistic next-token intelligence make hallucinations structural rather than an accidental bug:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Likelihood Is Not Truth Verification:} Cross-entropy pretraining rewards models for matching statistical fluency across human text ($\max_\theta \sum_t \log P_\theta(x_t \mid x_{<t})$), not for querying a verified database. When forced to answer under uncertainty, the model outputs the most plausible-sounding completion rather than halting cleanly like a deterministic assertion failure.
+  \item \textbf{Lossy Compression Across the Long Tail:} Compressing trillions of tokens into finite neural parameters blurs infrequent facts, niche citations, and conflicting sources, causing fluent interpolation between unrelated entities.
+  \item \textbf{Autoregressive Prefix Snowballing:} Because each token conditions on all previously emitted tokens $y_{<t}$, a single speculative guess in the prefix steers subsequent softmax probabilities toward coherent self-consistent rationalization of the error.
+\end{enumerate}
 
 \subsection{The Direction of AI Going Forward: Symbolic, Probabilistic, or a Combination of Both?}
 
@@ -989,6 +1004,9 @@ M.~Minsky and S.~Papert, \textit{Perceptrons: An Introduction to Computational G
 
 \bibitem{sparckjones1972statistical}
 K.~Sp\"{a}rck~Jones, ``A statistical interpretation of term specificity and its application in retrieval,'' \textit{Journal of Documentation}, vol.~28, no.~1, pp.~11--21, 1972.
+
+\bibitem{werbos1974beyond}
+P.~J. Werbos, ``Beyond regression: New tools for prediction and analysis in the behavioral sciences,'' Ph.D. dissertation, Harvard University, Cambridge, MA, 1974.
 
 \bibitem{newell1976computer}
 A.~Newell and H.~A. Simon, ``Computer science as empirical inquiry: Symbols and search,'' \textit{Communications of the ACM} (1975 ACM Turing Award Lecture), vol.~19, no.~3, pp.~113--126, Mar. 1976.

@@ -220,9 +220,9 @@
     \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_backprop_gd.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{The Engine of Representation Learning:} Replaces hand-crafted features with end-to-end optimization
-    \item \textbf{Rumelhart, Hinton, \& Williams (1986):} Applies the chain rule backward (reverse-mode autodiff) to assign exact credit across layers
-    \item \textbf{The Core of AlexNet \& Large Language Models (LLMs):} Computes exact credit assignment $\nabla_\theta \mathcal{L}$ across deep layers in $\mathcal{O}(\text{forward pass})$ time
+    \item \textbf{End-to-End Loop:} Stacked perceptrons $\rightarrow$ logits $\rightarrow$ \textbf{Softmax} probabilities $\rightarrow$ \textbf{Cross-Entropy Loss} gives error signal $(p - y)$
+    \item \textbf{Backpropagation (Werbos 1974; Rumelhart, Hinton, \& Williams 1986):} Reverse-mode chain rule assigns credit backward in $\mathcal{O}(\text{forward pass})$
+    \item \textbf{Optimizer of Paradigms III \& IV:} \textbf{SGD / Adam} gradient descent updates weights across CNNs, RNNs, and Transformer LLMs
   \end{itemize}
 \end{frame}
 
@@ -288,7 +288,8 @@
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Vaswani et al. (2017):} Replaces recurrence with parallel \textbf{Multi-Head Self-Attention}:
       $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$
-    \item \textbf{Foundational Tech of Paradigm IV (Transformers + GPUs):} $O(1)$ path length turns sequence training into parallel matrix multiplications on \textbf{GPU Tensor Cores}
+    \item \textbf{Architectural + Hardware Tech (Transformers + GPUs):} $O(1)$ path length turns sequence training into parallel matrix multiplications on \textbf{GPU Tensor Cores}
+    \item \textbf{Mathematical Engine (From Paradigm III):} Vocabulary logits $\rightarrow$ \textbf{Softmax} + \textbf{Cross-Entropy Loss}, backprop (Werbos 1974; Rumelhart et al.\ 1986), and \textbf{Adam} train stacked FFN perceptrons
   \end{itemize}
 \end{frame}
 
@@ -326,11 +327,12 @@
 \begin{frame}{From Chatbots to Autonomous Agentic Workflows}
   \framesubtitle{IV. LLMs \& Agents (2017--2026+) --- Closed-Loop Reasoning, Tools \& Verification (2023--2026+)}
   \centering
-    \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_agentic_workflows.png}
-  \vspace{0.10cm}
+    \includegraphics[width=0.82\textwidth,height=2.85cm,keepaspectratio]{assets/fig_agentic_workflows.png}
+  \vspace{0.08cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Closed-Loop Agency (Reason + Act [ReAct], Toolformer, Model Context Protocol [MCP]):} Plan $\rightarrow$ Execute Tools/Code $\rightarrow$ Observe $\rightarrow$ Reflect
-    \item \textbf{Inference-Time Scaling:} Iterative reasoning and verification over multi-step horizons
+    \item \textbf{Chain-of-Thought (CoT) Reasoning (Wei et al.\ 2022):} Allocates test-time compute to explicit step-by-step deliberation instead of one-shot guessing
+    \item \textbf{Closed-Loop ReAct (Reason + Act, Toolformer, MCP):} Interleaves CoT steps $\rightarrow$ Execute Tools/Code $\rightarrow$ Observe $\rightarrow$ Verify
+    \item \textbf{Inference-Time Scaling \& RLVR:} Deterministic checks (tests, compilers) catch multi-step errors
   \end{itemize}
 \end{frame}
 
@@ -343,8 +345,9 @@
     \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_determinism_shift.png}
   \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Deterministic Past:} $y = f(x)$ --- Exact rules, formal guarantees, brittle outside closed worlds
-    \item \textbf{Probabilistic Present:} $y \sim P_\theta(y \mid x)$ --- Open-world synthesis paired with stochastic variance
+    \item \textbf{Deterministic Past ($y = f(x)$):} Exact rules \& formal guarantees, but brittle outside closed worlds
+    \item \textbf{Probabilistic Present ($y \sim P_\theta(y \mid x)$):} Samples high-likelihood tokens from compressed weights
+    \item \textbf{Built-In Consequence --- Hallucinations:} Predicting plausible next tokens $\neq$ verifying truth
     \item \textbf{The Future:} Neuro-symbolic verification harnesses wrapping foundation models
   \end{itemize}
 \end{frame}
