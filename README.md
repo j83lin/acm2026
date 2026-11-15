@@ -65,7 +65,7 @@ This repository contains the complete presentation deck, companion monograph, sp
   * Structural Limits (Combinatorial Explosion, Frame & Qualification Problems, Moravec's Paradox) and the First (1974–1980) & Second (1987–1993) AI Winters
   * Garry Kasparov vs. IBM Deep Blue (1997) — hardware-accelerated deterministic search
 * **II. Statistical Machine Learning and Feature Engineering (1990s–2011) — Section 3 / Slides 6–7:**
-  * Supervised Statistical ML (Vapnik–Chervonenkis Theory, Logistic Regression, SVMs, Random Forests, Gradient Boosting) & manual feature descriptors (SIFT, HOG, MFCCs, TF-IDF)
+  * Supervised Statistical ML (Regularized Empirical Loss, Bias–Variance Tradeoff, Logistic Regression, SVMs, Random Forests, Gradient Boosting) & manual feature descriptors (SIFT, HOG, MFCCs, TF-IDF)
   * IBM Watson on *Jeopardy!* (2011) — DeepQA feature extraction feeding supervised regularized Logistic Regression
 * **III. Connectionism and Deep Representation Learning (1958 Roots to 2010s) — Section 4 / Slides 8–12:**
   * Frank Rosenblatt's Perceptron (1958) & the Minsky–Papert XOR Impasse (1969)
@@ -74,13 +74,13 @@ This repository contains the complete presentation deck, companion monograph, sp
   * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
   * Word Vectors (Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
 * **IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
-  * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product & Multi-Head Self-Attention) co-designed for parallel GPU Tensor Cores
-  * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$) + Emergent Abilities in GPT-3+
-  * Release of ChatGPT (Nov 2022) & Human-Feedback Alignment (SFT, Reward Modeling, RLHF via PPO/DPO)
-  * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP)
+  * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product & Multi-Head Self-Attention, RoPE, FlashAttention, KV-Cache) co-designed for parallel GPU Tensor Cores
+  * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$, inference overtraining) + Emergent Abilities in GPT-3+
+  * Release of ChatGPT (Nov 2022) & Post-Training Alignment (SFT, Reward Modeling, RLHF via PPO, DPO, RLVR)
+  * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP, compounding step error & prompt injection safety)
 * **Epilogue / Conclusion (Section 6 / Slide 17):**
   * Cross-paradigm synthesis of all four shifts (`I–IV`, including comparative synthesis Table 3 in Section 6.1)
-  * Duality of non-determinism ($y = f(x)$ vs.\ $y \sim P_\theta(y \mid x, T)$) and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
+  * Duality of non-determinism ($y = f(x)$ vs. $y \sim P_\theta(y \mid x, T)$) and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
 
 ---
 
