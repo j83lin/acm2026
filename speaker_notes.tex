@@ -105,10 +105,10 @@
 \textbf{Slide 8} & Neural Origins: Rosenblatt Perceptron (1958) & \texttt{23:00 -- 26:00} & 3.0 min \\
 \textbf{Slide 9} & Gradient Descent \& Backpropagation (1986) & \texttt{26:00 -- 29:00} & 3.0 min \\
 \textbf{Slide 10} & AlexNet (2012) \& Shift to Unsupervised/Self-Supervised Learning & \texttt{29:00 -- 32:30} & 3.5 min \\
-\textbf{Slide 11} & Core Deep Learning Architectures: CNNs, RNNs \& GANs & \texttt{32:30 -- 35:30} & 3.0 min \\
+\textbf{Slide 11} & Core Deep Learning Architectures: CNNs, RNNs, GANs \& AlphaGo & \texttt{32:30 -- 35:30} & 3.0 min \\
 \textbf{Slide 12} & Word Vectors \& Sequence-to-Sequence Models (2013--2014) & \texttt{35:30 -- 38:00} & 2.5 min \\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{\color{acmblue}IV. LLMs \& Agents (2017--2026+) --- Self-Attention, Scaling \& Agency}} \\
+\multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{\color{acmblue}IV. LLMs \& Agents (2017--2026+) --- Foundational Tech: Transformers \& GPUs, Alignment \& Agency}} \\
 \textbf{Slide 13} & Transformers: \textit{``Attention Is All You Need''} (2017) & \texttt{38:00 -- 41:30} & 3.5 min \\
 \textbf{Slide 14} & GPU Scaling Laws \& Emergent Intelligence (GPT-3+) & \texttt{41:30 -- 44:30} & 3.0 min \\
 \textbf{Slide 15} & Release of ChatGPT \& Human-Feedback Alignment (Nov 2022) & \texttt{44:30 -- 47:00} & 2.5 min \\
@@ -163,8 +163,8 @@
   \item Walk through the four explicitly delineated paradigms on the visual timeline (\texttt{fig\_\allowbreak paradigm\_\allowbreak timeline.png}).
   \item \textbf{I. Symbolic AI (1950--1997):} Hand-coded rules and search trees---from Alan Turing's Imitation Game (1950) and Dartmouth (1956) through ELIZA's pattern-matching language rules (1966) and Deep Blue's brute-force chess search (1997).
   \item \textbf{II. Statistical Machine Learning (1990s--2011):} Human-engineered features $\phi(x)$ paired with supervised classifiers (Logistic Regression, Support Vector Machines [SVMs], Random Forests)---culminating in IBM Watson winning \textit{Jeopardy!} (2011).
-  \item \textbf{III. Deep Learning (1958 Roots $\rightarrow$ 2010s):} End-to-end learned neural representations---rooted in Rosenblatt's Perceptron (1958), unlocked by Backpropagation (1986), and propelled onto GPUs via AlexNet (2012), CNNs, RNNs, and Word2Vec.
-  \item \textbf{IV. Large Language Models [LLMs] \& Agents (2017--2026+):} Parallel self-attention (Transformers), power-law GPU scaling, post-training alignment via Reinforcement Learning from Human Feedback (RLHF), and closed-loop agentic workflows.
+  \item \textbf{III. Deep Learning (1958 Roots $\rightarrow$ 2010s):} End-to-end learned neural representations---rooted in Rosenblatt's Perceptron (1958), unlocked by Backpropagation (1986), and propelled onto GPUs via AlexNet (2012), CNNs, RNNs, AlphaGo (2016), and Word2Vec.
+  \item \textbf{IV. Large Language Models [LLMs] \& Agents (2017--2026+):} Built on the twin foundational technologies of \textbf{Transformers and GPUs}---parallel self-attention, power-law GPU scaling, post-training alignment via Reinforcement Learning from Human Feedback (RLHF), and closed-loop agentic workflows.
 \end{itemize}
 
 \subsubsection*{Transition Cue}
@@ -362,7 +362,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
       \item \textbf{Support Vector Machines (SVMs; Cortes \& Vapnik, 1995):} Projected data into high-dimensional space via the \textbf{Kernel Trick} $K(x, x') = \langle \phi(x), \phi(x') \rangle$ and found the maximum-margin separating hyperplane.
       \item \textbf{Ensemble Methods:} Leo Breiman's \textbf{Random Forests (2001)} and \textbf{Gradient Boosted Decision Trees (Friedman, 2001)} mastered tabular data by balancing the \textbf{Bias-Variance Tradeoff}.
     \end{itemize}
-  \item \textbf{Point out the bottleneck in the diagram:} Every statistical ML (II) model still depended on \textbf{human feature engineering} ($\phi(x)$---hand-crafted descriptors such as Scale-Invariant Feature Transform [SIFT] and Histograms of Oriented Gradients [HOG] for vision, Mel-Frequency Cepstral Coefficients [MFCCs] for speech, and Term Frequency--Inverse Document Frequency [TF-IDF] for text).
+  \item \textbf{Point out the bottleneck in the diagram:} Every statistical ML (II) model still depended on \textbf{human feature engineering} ($\phi(x)$---hand-crafted descriptors such as Scale-Invariant Feature Transform [SIFT; Lowe, 2004] and Histograms of Oriented Gradients [HOG; Dalal \& Triggs, 2005] for vision, Mel-Frequency Cepstral Coefficients [MFCCs; Davis \& Mermelstein, 1980] for speech, and Term Frequency--Inverse Document Frequency [TF-IDF; Sp\"{a}rck Jones, 1972; Salton \& Buckley, 1988] for text).
 \end{itemize}
 
 \subsubsection*{Transition Cue}
@@ -486,15 +486,16 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
   \textbf{Answer:}\ Supervised learning suffers from an inescapable scaling bottleneck: human labeling cost. Curating ImageNet required years of crowd-sourcing across Amazon Mechanical Turk to label 1.4 million images across 1,000 categories. In contrast, self-supervised learning turns raw, unlabeled data into its own supervisory signal: by masking tokens or predicting the next token $x_{t+1}$ given $x_{\le t}$, the training objective uses the entire public internet (trillions of tokens) as training data without human annotation. As Richard Sutton formulated in 'The Bitter Lesson', computational methods that leverage raw scaling and general learning principles systematically outperform methods reliant on human domain knowledge and manual annotation.
 \end{qabox}
 
-\subsection*{Slide 11 --- Deep Learning Architectures: CNNs, RNNs \& GANs \hfill \normalfont\small\texttt{32:30 -- 35:30}}
+\subsection*{Slide 11 --- Core Deep Learning Architectures: CNNs, RNNs, GANs \& AlphaGo \hfill \normalfont\small\texttt{32:30 -- 35:30}}
 
 \subsubsection*{Key Talking Points}
 \begin{itemize}
-  \item Walk across the three architectural pillars of the 2010s shown in \texttt{fig\_cnn\_rnn\_gan.png}:
+  \item Walk across the three specialized neural architectures shown in \texttt{fig\_cnn\_rnn\_gan.png}, then highlight their synthesis with \textbf{Deep Reinforcement Learning (RL)} in \textbf{AlphaGo (March 2016)}:
     \begin{enumerate}
       \item \textbf{Convolutional Neural Networks (CNNs --- Yann LeCun):} Exploit 2D spatial locality via sliding convolutional filters and pooling. Early layers learn Gabor-like edge detectors; middle layers learn textures and parts; deep layers learn whole objects.
       \item \textbf{Recurrent Neural Networks (RNNs) \& LSTMs (Hochreiter \& Schmidhuber, 1997):} Designed for variable-length sequential data (speech, text, time series) by passing a hidden state $h_t = f(W h_{t-1} + U x_t)$ across time steps. Point out the \textbf{fatal flaw}: you cannot compute step $t$ until step $t-1$ finishes! This $O(T)$ sequential dependency starved massively parallel GPUs and suffered from vanishing gradients over long contexts.
       \item \textbf{Generative Adversarial Networks (GANs --- Ian Goodfellow et al., 2014):} Framed unsupervised generative modeling as a two-player zero-sum game between a \textbf{Generator $G(z)$} forging synthetic samples and a \textbf{Discriminator $D(x)$} trying to catch fakes: $\min_G \max_D \mathbb{E}[\log D(x)] + \mathbb{E}[\log(1 - D(G(z)))]$. GANs proved neural nets could synthesize photorealistic worlds.
+      \item \textbf{Deep RL \& AlphaGo (DeepMind, March 2016) --- Completing the Game Trilogy Across Paradigms I--III:} Note how classic game benchmarks mirror our first three paradigms: \textbf{IBM Deep Blue (1997, I. Symbolic AI)} conquered chess ($8\times 8$, $b \approx 35$) via brute-force Alpha-Beta search and $\sim 8,000$ hand-written rules; \textbf{IBM Watson (2011, II. Statistical ML)} conquered \textit{Jeopardy!} via 500+ hand-crafted NLP features and logistic regression; and \textbf{AlphaGo (2016, III. Deep Learning)} conquered Go ($19\times 19$, $b \approx 250$, $\sim 10^{170}$ states), where neither brute-force minimax search nor manual features work. AlphaGo treated the $19\times 19$ board as an image for \textbf{deep CNN Policy ($p_\sigma(a \mid s)$) and Value ($v_\theta(s)$) networks}, refined via \textbf{self-play RL} and \textbf{Monte Carlo Tree Search (MCTS)} to defeat Lee Sedol $4\text{--}1$ (famously playing \textbf{Move 37} in Game 2, a 1-in-10,000 move beyond human dogma). Highlight that this DeepMind lineage yielded \textit{tabula rasa} AlphaGo Zero / AlphaZero (2017) and AlphaFold (2020), recognized by the \textbf{2024 Nobel Prizes} in Physics (Hopfield \& Hinton) and Chemistry (Hassabis, Jumper \& Baker).
     \end{enumerate}
 \end{itemize}
 
@@ -540,6 +541,7 @@ Furthermore, they hit Moravec's Paradox: humans evolved for 500 million years to
 \subsubsection*{Key Talking Points}
 \begin{itemize}
   \item Highlight June 2017 as the single most important architectural inflection point of modern AI: \textbf{Ashish Vaswani and colleagues at Google Brain/Research} published \textit{``Attention Is All You Need.''}
+  \item \textbf{Call Out the Twin Foundational Technologies of Paradigm IV (Transformers + GPUs):} Emphasize explicitly that the Transformer and the Graphics Processing Unit (GPU) are the inseparable foundation of the fourth paradigm. RNNs and LSTMs starved GPUs because of $O(T)$ sequential recurrence; eliminating recurrence turned language modeling into massive parallel matrix multiplications (General Matrix Multiplications [GEMMs]) that saturated NVIDIA GPU Tensor Cores.
   \item Their radical thesis: \textbf{Throw away recurrence and convolutions completely.}
   \item Walk through the diagram in \texttt{fig\_transformer.png}:
     \begin{itemize}
@@ -707,13 +709,13 @@ Anticipated questions from an ACM audience of software engineers, computer scien
     Deep learning did not disprove the premise that intelligence can be precisely simulated; rather, it demonstrated that the simulation cannot be constructed by manual human curation. It must be learned via continuous numerical optimization across high-dimensional parameter spaces ($\theta \in \mathbb{R}^d$).
   \end{scriptbox}
 
-  \item \textbf{On Deep Blue (1997) vs. Watson (2011) vs. AlphaZero (2017)}\\
-  \textit{``How do Deep Blue's victory over Kasparov and Watson's victory on Jeopardy illustrate the progression from symbolic logic to statistical machine learning?''}
+  \item \textbf{On Deep Blue (1997) vs. Watson (2011) vs. AlphaGo (2016) \& AlphaZero (2017)}\\
+  \textit{``How do Deep Blue's victory over Kasparov, Watson's victory on Jeopardy!, and AlphaGo's victory over Lee Sedol illustrate the progression from symbolic logic through statistical ML to deep learning?''}
   \begin{scriptbox}
     \begin{itemize}[itemsep=1pt]
       \item \textbf{IBM Deep Blue (1997) --- Apex of I. Symbolic AI:} Chess is closed, discrete, and deterministic. Deep Blue evaluated 200 million positions per second using 480 custom VLSI chess chips, Alpha-Beta minimax search, and $\sim$8,000 manually authored evaluation heuristics tuned with Grandmaster Joel Benjamin---with zero statistical learning.
       \item \textbf{IBM Watson (2011) --- Apex of II. Supervised Statistical ML:} \textit{Jeopardy!} clues feature open-domain puns and metaphors where pure symbolic rules fail. Watson's DeepQA used 100+ parsing, retrieval, and knowledge-graph modules strictly as hand-engineered feature extractors $\phi_k(q, c)$ producing 500+ numerical scores, then trained regularized Logistic Regression classifiers on tens of thousands of labeled historical \texttt{(clue, candidate)} pairs to predict $P(y_i = 1 \mid q, c_i)$.
-      \item \textbf{AlphaZero and Transformers (2017+) --- End-to-End Deep Learning:} AlphaZero replaced decades of hand-crafted chess heuristics with deep neural networks and Monte Carlo Tree Search trained via self-play, while Transformers replaced Watson's 100+ manual NLP feature modules with end-to-end self-attention.
+      \item \textbf{AlphaGo (2016) \& AlphaZero (2017) --- Triumph of III. Deep Learning:} With a $19 \times 19$ grid and $b \approx 250$ ($\sim 10^{170}$ states), Go broke both brute-force symbolic minimax (\textbf{I}) and manual feature engineering (\textbf{II}). AlphaGo combined deep CNN Policy ($p_\sigma(a \mid s)$) and Value ($v_\theta(s)$) networks with self-play Reinforcement Learning and Monte Carlo Tree Search to defeat Lee Sedol $4\text{--}1$ (discovering \textbf{Move 37} in Game 2), while \textit{tabula rasa} AlphaGo Zero / AlphaZero learned without human game records at all.
     \end{itemize}
   \end{scriptbox}
 

@@ -57,7 +57,7 @@
 
 \begin{abstract}
 \noindent
-The path to modern artificial intelligence is defined by a fundamental shift from hand-coded logic to large-scale emergent systems. This monograph accompanies the 60-minute Orange County ACM Chapter technical presentation delivered on November 18, 2026, providing an in-depth mathematical, architectural, and historical treatment of every slide in the presentation. Beginning with Alan Turing's 1950 operational framing of machine intelligence, the 1956 Dartmouth Workshop, and Joseph Weizenbaum's symbolic ELIZA program, we examine how deterministic AI culminated in rule-guided search engines such as IBM Deep Blue (1997). We then trace the statistical machine learning revolution of the 1990s and 2000s (Support Vector Machines, Random Forests, and IBM Watson's 2011 \textit{Jeopardy!} triumph) before turning to the rival connectionist lineage---from Frank Rosenblatt's 1958 Perceptron and the 1969 XOR impasse to gradient descent, backpropagation, and AlexNet (2012)---that replaced manual feature engineering with end-to-end representation learning. Particular attention is devoted to why self-supervised (unsupervised) pretraining overtook supervised learning, the mechanics of Convolutional Neural Networks, Recurrent Neural Networks (including Long Short-Term Memory networks), Generative Adversarial Networks, and continuous word vector spaces (Word2Vec and Sequence-to-Sequence models). Finally, we dissect the twin breakthroughs that unlocked contemporary general-purpose AI: the 2017 Transformer architecture (\textit{``Attention Is All You Need''}) paired with graphics processing unit (GPU) power-law scaling and emergent capabilities in Generative Pre-trained Transformer models (GPT-3 and beyond), and the November 2022 release of ChatGPT powered by Reinforcement Learning from Human Feedback (RLHF). We conclude by charting the transition from single-turn chatbots to multi-step agentic workflows and examining the enduring software engineering implications of moving from deterministic functions $y = f(x)$ to stochastic conditional distributions $y \sim P_\theta(y \mid x)$.
+The path to modern artificial intelligence is defined by a fundamental shift from hand-coded logic to large-scale emergent systems. This monograph accompanies the 60-minute Orange County ACM Chapter technical presentation delivered on November 18, 2026, providing an in-depth mathematical, architectural, and historical treatment of every slide in the presentation. Beginning with Alan Turing's 1950 operational framing of machine intelligence, the 1956 Dartmouth Workshop, and Joseph Weizenbaum's symbolic ELIZA program, we examine how deterministic AI culminated in rule-guided search engines such as IBM Deep Blue (1997). We then trace the statistical machine learning revolution of the 1990s and 2000s (Support Vector Machines, Random Forests, and IBM Watson's 2011 \textit{Jeopardy!} triumph) before turning to the rival connectionist lineage---from Frank Rosenblatt's 1958 Perceptron and the 1969 XOR impasse to gradient descent, backpropagation, and AlexNet (2012)---that replaced manual feature engineering with end-to-end representation learning. Particular attention is devoted to why self-supervised (unsupervised) pretraining overtook supervised learning, the mechanics of Convolutional Neural Networks, Recurrent Neural Networks (including Long Short-Term Memory networks), Generative Adversarial Networks, Deep Reinforcement Learning via DeepMind's AlphaGo (2016), and continuous word vector spaces (Word2Vec and Sequence-to-Sequence models). Finally, we dissect the twin breakthroughs that unlocked contemporary general-purpose AI: the 2017 Transformer architecture (\textit{``Attention Is All You Need''}) paired with graphics processing unit (GPU) power-law scaling and emergent capabilities in Generative Pre-trained Transformer models (GPT-3 and beyond), and the November 2022 release of ChatGPT powered by Reinforcement Learning from Human Feedback (RLHF). We conclude by charting the transition from single-turn chatbots to multi-step agentic workflows and examining the enduring software engineering implications of moving from deterministic functions $y = f(x)$ to stochastic conditional distributions $y \sim P_\theta(y \mid x)$.
 \end{abstract}
 
 \vspace{0.3cm}
@@ -81,8 +81,8 @@ As illustrated in Figure~\ref{fig:timeline}, the trajectory of artificial intell
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{I. Symbolic \& Deterministic AI (1950--1997):} Human programmers supply explicit rules and axioms; the machine applies logical deduction and heuristic tree search (Alan Turing's Imitation Game, Dartmouth Workshop, ELIZA, and IBM Deep Blue).
   \item \textbf{II. Statistical Machine Learning (1990s--2011):} Human engineers hand-craft domain-specific feature extractors $\phi(x)$---such as visual keypoint and edge descriptors or word-frequency weighting schemes---while supervised optimization algorithms learn decision boundaries from labeled data (Support Vector Machines, Random Forests, Logistic Regression, and IBM Watson).
-  \item \textbf{III. Deep Representation Learning (1958 Roots $\rightarrow$ 2010s):} End-to-end differentiable neural networks (rooted in Rosenblatt's 1958 Perceptron and unlocked by 1986 Backpropagation) trained on Graphics Processing Units (GPUs) automatically learn hierarchical representations directly from raw pixels and text (AlexNet, Convolutional Neural Networks, Recurrent Neural Networks, Generative Adversarial Networks, and Word2Vec).
-  \item \textbf{IV. Self-Supervised Transformers, Scaling, and Autonomous Agents (2017--2026+):} Self-attention removes sequential bottlenecks, enabling pretraining over trillions of internet tokens, emergent in-context reasoning (GPT-3 and its successors), alignment via Reinforcement Learning from Human Feedback (RLHF, as in ChatGPT), and autonomous tool-using agents.
+  \item \textbf{III. Deep Representation Learning (1958 Roots $\rightarrow$ 2010s):} End-to-end differentiable neural networks (rooted in Rosenblatt's 1958 Perceptron and unlocked by 1986 Backpropagation) trained on Graphics Processing Units (GPUs) automatically learn hierarchical representations directly from raw pixels, game boards, and text (AlexNet, Convolutional Neural Networks, Recurrent Neural Networks, Generative Adversarial Networks, AlphaGo, and Word2Vec).
+  \item \textbf{IV. Self-Supervised Transformers, GPU Scaling, and Autonomous Agents (2017--2026+):} Built on the twin foundational technologies of the \textbf{Transformer architecture} and massively parallel \textbf{Graphics Processing Units (GPUs)}, self-attention removes sequential bottlenecks to enable pretraining over trillions of internet tokens, emergent in-context reasoning (GPT-3 and its successors), alignment via Reinforcement Learning from Human Feedback (RLHF, as in ChatGPT), and autonomous tool-using agents.
 \end{enumerate}
 
 The remainder of this monograph follows the exact structural progression of the seventeen presentation slides across these four chronological paradigms---beginning in Section~\ref{sec:epoch1} with the rise and closed-world ceiling of deterministic symbolic AI from Alan Turing (1950) through IBM Deep Blue (1997).
@@ -362,7 +362,7 @@ Looking back from the foundation model era, the 1956 Dartmouth Workshop made a p
 
 Their fatal error was assuming that these high-level capabilities could be hand-coded from the top down as discrete symbolic rules. The Large Language Model revolution inverted Dartmouth's blueprint: rather than hardcoding symbols, modern systems train continuous, differentiable neural networks on trillions of tokens through self-supervised next-token prediction. From these high-dimensional statistical representations ($\theta \in \mathbb{R}^d$), discrete symbolic reasoning, syntactic grammar, and multi-step logic emerge from the bottom up.
 
-While open-ended language (ELIZA) and commonsense perception collapsed into the AI Winters when confronted with the combinatorial explosion of the unconstrained world, symbolic AI~(I) pursued a stronger second track: \textbf{deterministic heuristic search trees}, which three decades later achieved an iconic triumph in formal, closed, rule-bound game playing.
+While open-ended language (ELIZA) and commonsense perception collapsed into the AI Winters when confronted with the combinatorial explosion of the unconstrained world, symbolic AI~(I) pursued a stronger second track: deterministic \textbf{heuristic search trees}, which three decades later achieved an iconic triumph in formal, closed, rule-bound game playing.
 
 \subsection{Garry Kasparov vs.\ IBM Deep Blue (1997)}
 
@@ -377,7 +377,7 @@ For four decades after Turing and Shannon first formulated computer chess algori
 
 Deep Blue (developed by Feng-hsiung Hsu, Murray Campbell, and Joseph Hoane at IBM Research) belonged squarely to \textbf{I. Symbolic AI} even though its match took place in 1997 alongside the rise of statistical machine learning (Figure~\ref{fig:deepblue}). Computing paradigms are defined by \textit{how intelligence is constructed} rather than strict calendar cutoffs: whereas 1990s statistical models inferred parameters from training datasets, Deep Blue represented board states as discrete symbols ($8 \times 8$ piece coordinates), executed exact rule-based state transitions along the 47-year Turing--Shannon symbolic chess lineage, and used zero neural networks or statistical learning. Its architecture combined three deterministic symbolic mechanisms:
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Hardware-Encoded Symbolic Rules (VLSI):} Deep Blue ran on a 30-node IBM RS/6000 SP parallel supercomputer augmented with \textbf{480 custom Very-Large-Scale Integration (VLSI) chess processors} (16 chips per node) whose silicon logic gates physically encoded legal chess move generation and positional rule evaluation directly in hardware, enabling the machine to evaluate \textbf{200 million chess positions per second}.
+  \item \textbf{Hardware-Encoded Symbolic Rules (VLSI):} Deep Blue ran on a 30-node IBM RS/6000 SP parallel supercomputer augmented with 480 custom \textbf{Very-Large-Scale Integration (VLSI)} chess processors (16 chips per node) whose silicon logic gates physically encoded legal chess move generation and positional rule evaluation directly in hardware, enabling the machine to evaluate 200 million chess positions per second.
   \item \textbf{Deterministic Alpha-Beta Game-Tree Search:} Rather than learning board intuition statistically, Deep Blue performed exhaustive minimax tree search to a baseline depth of 12--14 plies (and up to 40 plies along forcing tactical lines via singular extensions and quiescence search), paired with a hand-curated opening book and deterministic endgame tablebases, pruning subtrees via the deterministic minimax Alpha-Beta inequality:
   \begin{equation}
     V(s, d) = \begin{cases}
@@ -389,7 +389,7 @@ Deep Blue (developed by Feng-hsiung Hsu, Murray Campbell, and Joseph Hoane at IB
   \item \textbf{Hand-Coded Evaluation Rules ($\sim$8,000 Heuristics):} At leaf nodes, the static evaluation function $\mathrm{Eval}(s) = \sum_{k=1}^{K} w_k f_k(s)$ scored roughly 8,000 explicit positional chess rules (king safety, pawn structure, rooks on open files, pin and fork patterns, and bishop pair mobility) whose weights were written and manually tuned between games by IBM engineers and Grandmaster Joel Benjamin---with zero gradient descent or statistical training.
 \end{itemize}
 
-Deep Blue's victory demonstrated that brute-force silicon search combined with domain-engineered heuristics could surpass human intuition in a \textbf{closed-world, discrete, finite, perfect-information game}. Yet Deep Blue possessed zero capacity for statistical learning or cross-domain generalization: its 480 chess chips could not recognize spoken words, translate sentences, or adapt to a board of size $9 \times 9$. To handle the noisy, ambiguous open world, artificial intelligence had to pivot from deterministic tree search to statistical inference.
+Deep Blue's victory demonstrated that brute-force silicon search combined with domain-engineered heuristics could surpass human intuition in a closed-world, discrete, finite, perfect-information game. Yet Deep Blue possessed zero capacity for statistical learning or cross-domain generalization: its 480 chess chips could not recognize spoken words, translate sentences, or adapt to a board of size $9 \times 9$. To handle the noisy, ambiguous open world, artificial intelligence had to pivot from deterministic tree search to statistical inference.
 
 %========================================================================================
 \section{II. Statistical Machine Learning and Feature Engineering (1990s--2011)}
@@ -421,7 +421,7 @@ where $\mathcal{L}$ measures prediction error on the training set and $\lambda \
   \item \textbf{Gradient Boosted Decision Trees (Friedman, 2001)~\cite{friedman2001greedy}:} Sequentially fits shallow regression trees to the negative functional gradient of the loss, remaining the gold standard for structured tabular data.
 \end{enumerate}
 
-Crucially, however, all 1990s--2000s statistical classifiers (including Logistic Regression, Support Vector Machines, and tree ensembles) shared a critical limitation: \textbf{they could not learn representations from raw sensory inputs}. For computer vision, human researchers had to hand-design \textbf{Scale-Invariant Feature Transform (SIFT)} descriptors (which detect and summarize distinctive local image keypoints regardless of size or rotation) or \textbf{Histograms of Oriented Gradients (HOG)} (which tally the directions of local brightness edges across small image patches). For speech recognition, engineers extracted \textbf{Mel-Frequency Cepstral Coefficients (MFCCs)}, which summarize a sound's short-term frequency spectrum on a perceptual scale tuned to human hearing. For text processing, they constructed \textbf{Term Frequency--Inverse Document Frequency (TF-IDF)} matrices, which score words by how often they appear in a given document while down-weighting common words that appear across the whole collection. Just as deterministic search (I) reached its zenith with IBM Deep Blue on the chessboard, feature-engineered supervised statistical learning (II) culminated in a second historic televised showdown in 2011---\textbf{IBM Watson}---which directly applied supervised feature extraction and Logistic Regression to the open-domain natural language riddles that had defeated both ELIZA and Deep Blue.
+Crucially, however, all 1990s--2000s statistical classifiers (including Logistic Regression, Support Vector Machines, and tree ensembles) shared a critical limitation: they could not learn representations from raw sensory inputs. For computer vision, human researchers had to hand-design \textbf{Scale-Invariant Feature Transform (SIFT)} descriptors~\cite{lowe2004distinctive} (which detect and summarize distinctive local image keypoints regardless of size or rotation) or \textbf{Histograms of Oriented Gradients (HOG)}~\cite{dalal2005histograms} (which tally the directions of local brightness edges across small image patches). For speech recognition, engineers extracted \textbf{Mel-Frequency Cepstral Coefficients (MFCCs)}~\cite{davis1980comparison}, which summarize a sound's short-term frequency spectrum on a perceptual scale tuned to human hearing. For text processing, they constructed \textbf{Term Frequency--Inverse Document Frequency (TF-IDF)} matrices~\cite{sparckjones1972statistical,salton1988term}, which score words by how often they appear in a given document while down-weighting common words that appear across the whole collection. Just as deterministic search (I) reached its zenith with IBM Deep Blue on the chessboard, feature-engineered supervised statistical learning (II) culminated in a second historic televised showdown in 2011---\textbf{IBM Watson}---which directly applied supervised feature extraction and Logistic Regression to the open-domain natural language riddles that had defeated both ELIZA and Deep Blue.
 
 \subsection{IBM Watson and \textit{Jeopardy!} (2011)}
 
@@ -436,7 +436,7 @@ In February 2011, IBM's \textbf{Watson} system (led by Principal Investigator Da
 
 Unlike chess, \textit{Jeopardy!} clues demand open-domain question answering over complex natural language rife with puns, double entendres, rhyming clues, and multi-hop relational constraints. Before building Watson, IBM tested traditional \textbf{Symbolic AI (I)} question-answering pipelines that parsed questions into formal logical queries over structured knowledge bases; those rule-based systems failed on \textit{Jeopardy!} because natural language phrasing rarely maps cleanly onto rigid ontology schemas, structured databases covered only a small fraction of encyclopedia trivia, and deterministic logic outputs binary truth values ($\mathrm{True}/\mathrm{False}$) rather than the calibrated probabilities needed to decide whether buzzing in risks losing money.
 
-Watson overcame this barrier by recasting question answering as a \textbf{Supervised Statistical Machine Learning (II)} problem through the \textbf{DeepQA (Deep Question Answering) architecture}, running offline on 90 IBM Power 750 servers (\textbf{2,880 IBM POWER7 processor cores and 15 terabytes of RAM} holding 200 million pages of unstructured and structured reference text). Crucially, although DeepQA used linguistic parsers and knowledge graphs inside its pipeline, \textbf{no rule or knowledge base made the final decision}; instead, every linguistic and database module served strictly as a \textbf{numerical feature extractor} $\phi_k(q, c) \in \mathbb{R}$ feeding a supervised classifier:
+Watson overcame this barrier by recasting question answering as a \textbf{Supervised Statistical Machine Learning (II)} problem through the \textbf{DeepQA (Deep Question Answering)} architecture, running offline on 90 IBM Power 750 servers (2,880 IBM POWER7 processor cores and 15 terabytes of RAM holding 200 million pages of unstructured and structured reference text). Crucially, although DeepQA used linguistic parsers and knowledge graphs inside its pipeline, no rule or knowledge base made the final decision; instead, every linguistic and database module served strictly as a \textbf{numerical feature extractor} $\phi_k(q, c) \in \mathbb{R}$ feeding a supervised classifier:
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Question Analysis \& Candidate Recall:} Dependency parsers and predicate-argument analyzers identified the clue's \textbf{Focus} and \textbf{Lexical Answer Type} (e.g., person, city, or year), while search engines (Indri, Apache Lucene), knowledge-graph queries (SPARQL over DBpedia and YAGO), and lexical frames (PRISMATIC) generated $100$--$500$ candidate answers $c_i$ per clue $q$ with high recall (over $85\%$ of correct answers appeared somewhere in the candidate list, alongside hundreds of wrong candidates).
   \item \textbf{Hand-Engineered Feature Extraction ($\phi(q, c_i) \in \mathbb{R}^{500+}$):} More than 100 independent annotators evaluated each clue-candidate pair $(q, c_i)$ to produce over $M > 500$ continuous feature scores $x_k(q, c_i)$---including TF-IDF and BM25 passage overlap, syntactic dependency tree alignment, taxonomic type-matching scores in WordNet/YAGO, and temporal or geospatial distance checks.
@@ -530,7 +530,7 @@ For twenty-five years after 1986, deep neural networks struggled on large-scale 
   \label{fig:alexnet}
 \end{figure}
 
-As shown in Figure~\ref{fig:alexnet} (\textit{left}), traditional hand-engineered vision pipelines (combining Scale-Invariant Feature Transform descriptors, Fisher Vector encodings, and Support Vector Machines) had plateaued near 26\%--28\% Top-5 error. AlexNet---an 8-layer, 60-million-parameter Convolutional Neural Network trained for six days across \textbf{two NVIDIA GeForce GTX 580 Graphics Processing Units (3~GB of video memory each)}---slashed Top-5 error to \textbf{15.3\%}. AlexNet introduced three decisive innovations:
+As shown in Figure~\ref{fig:alexnet} (\textit{left}), traditional hand-engineered vision pipelines (combining Scale-Invariant Feature Transform descriptors, Fisher Vector encodings, and Support Vector Machines) had plateaued near 26\%--28\% Top-5 error. AlexNet---an 8-layer, 60-million-parameter Convolutional Neural Network trained for six days across two NVIDIA GeForce GTX 580 Graphics Processing Units (3~GB of video memory each)---slashed Top-5 error to 15.3\%. AlexNet introduced three decisive innovations:
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Rectified Linear Units (ReLU):} Replacing saturating $\tanh/\text{sigmoid}$ units with $\mathrm{ReLU}(z) = \max(0, z)$ preserved constant unit gradients ($\sigma'(z)=1$ for $z>0$), accelerating training $6\times$.
   \item \textbf{GPU Parallelism:} Mapping 2D convolutions and matrix multiplications directly onto massively parallel GPU cores turned weeks of CPU training into days.
@@ -538,7 +538,7 @@ As shown in Figure~\ref{fig:alexnet} (\textit{left}), traditional hand-engineere
 \end{enumerate}
 
 \subsubsection*{How Unsupervised / Self-Supervised Learning Overtook Supervised Learning}
-Between 2012 and 2016, supervised deep learning dominated AI (culminating in He et al.'s 152-layer \textbf{Residual Network (ResNet)} in 2015~\cite{he2016deep}, which introduced shortcut ``skip connections'' so gradients could flow cleanly through deep networks and achieved 3.57\% error on ImageNet). Yet supervised learning harbored a fundamental scaling ceiling: \textbf{every training example required a human-annotated label $y_i$}. Annotating bounding boxes, medical scans, or parse trees is slow, expensive, noisy, and bounded at roughly $10^6$ to $10^7$ examples. Moreover, a model trained via supervised cross-entropy on 1,000 ImageNet classes learns a narrow discriminative boundary that fails when transferred to novel open-world tasks.
+Between 2012 and 2016, supervised deep learning dominated AI (culminating in He et al.'s 152-layer \textbf{Residual Network (ResNet)} in 2015~\cite{he2016deep}, which introduced shortcut ``skip connections'' so gradients could flow cleanly through deep networks and achieved 3.57\% error on ImageNet). Yet supervised learning harbored a fundamental scaling ceiling: every training example required a human-annotated label $y_i$. Annotating bounding boxes, medical scans, or parse trees is slow, expensive, noisy, and bounded at roughly $10^6$ to $10^7$ examples. Moreover, a model trained via supervised cross-entropy on 1,000 ImageNet classes learns a narrow discriminative boundary that fails when transferred to novel open-world tasks.
 
 The paradigm shift that unlocked modern Foundation Models was the transition from supervised learning to \textbf{Unsupervised / Self-Supervised Representation Learning} (Figure~\ref{fig:alexnet}, \textit{right}):
 \begin{itemize}[leftmargin=1.5em]
@@ -546,20 +546,20 @@ The paradigm shift that unlocked modern Foundation Models was the transition fro
   \begin{equation}
     \mathcal{L}_{\text{SSL}}(\theta) = -\sum_{t=1}^{T} \log P_\theta(x_t \mid x_1, x_2, \dots, x_{t-1}).
   \end{equation}
-  \item \textbf{Breaking the Data Ceiling ($10^6 \rightarrow 10^{13}$ Tokens):} Because raw text, code, audio, and video exist in virtually limitless supply across the global internet without human annotation, self-supervised models scaled from millions of labeled examples to \textbf{tens of trillions of tokens}.
+  \item \textbf{Breaking the Data Ceiling ($10^6 \rightarrow 10^{13}$ Tokens):} Because raw text, code, audio, and video exist in virtually limitless supply across the global internet without human annotation, self-supervised models scaled from millions of labeled examples to tens of trillions of tokens.
   \item \textbf{Rich Generative World Models:} As Ilya Sutskever observed, accurately predicting the next word in a complex mystery novel or software repository requires the neural network to implicitly compress syntax, semantics, causal world knowledge, and reasoning into its hidden weights---allowing a single pretrained foundation model to overtake bespoke supervised models across hundreds of downstream tasks via zero-shot or few-shot prompting.
 \end{itemize}
 
 Before examining how the 2017 Transformer unlocked planetary-scale self-supervision, we first survey the three specialized neural architectures that powered the 2010s deep learning wave---and identify why recurrent sequence models became a hardware bottleneck on GPUs.
 
-\subsection{Core Deep Learning Architectures: Convolutional, Recurrent, and Adversarial Networks}
+\subsection{Core Deep Learning Architectures: Convolutional, Recurrent, Adversarial, and Deep Reinforcement Learning Networks}
 
-During the 2010s, three foundational neural architectures specialized in spatial, sequential, and generative domains (Figure~\ref{fig:cnnrnngan}):
+During the 2010s, four foundational neural paradigms specialized across spatial, sequential, generative, and decision-making domains (Figure~\ref{fig:cnnrnngan}):
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{assets/fig_cnn_rnn_gan.png}
-  \caption{The three foundational deep architectures of the 2010s: Convolutional Neural Networks (CNNs) for spatial grids, Recurrent Neural Networks (RNNs/LSTMs) for sequential streams, and Generative Adversarial Networks (GANs) for adversarial distribution synthesis.}
+  \caption{Core deep architectures of the 2010s: Convolutional Neural Networks (CNNs) for spatial grids, Recurrent Neural Networks (RNNs/LSTMs) for sequential streams, and Generative Adversarial Networks (GANs) for adversarial distribution synthesis (complemented by Deep Reinforcement Learning systems such as AlphaGo).}
   \label{fig:cnnrnngan}
 \end{figure}
 
@@ -573,15 +573,70 @@ During the 2010s, three foundational neural architectures specialized in spatial
   \begin{equation}
     c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, \qquad h_t = o_t \odot \tanh(c_t).
   \end{equation}
-  Despite easing vanishing gradients over dozens of tokens, RNNs and LSTMs remained fundamentally bottlenecked by their \textbf{$O(T)$ sequential execution dependency}: step $t$ cannot be computed until step $t-1$ completes, preventing parallelization across sequence length on GPUs.
+  Despite easing vanishing gradients over dozens of tokens, RNNs and LSTMs remained fundamentally bottlenecked by their $O(T)$ sequential execution dependency: step $t$ cannot be computed until step $t-1$ completes, preventing parallelization across sequence length on GPUs.
   \item \textbf{Generative Adversarial Networks (GANs --- Goodfellow et al., 2014)~\cite{goodfellow2014generative}:} To synthesize high-dimensional data distributions without explicit density estimation, Goodfellow et al.\ pitted a \textbf{Generator network $G(z; \theta_g)$} (mapping latent noise $z \sim p_z$ to synthetic samples) against an adversarial \textbf{Discriminator network $D(x; \theta_d)$} (estimating the probability that $x$ came from real training data $p_{\text{data}}$ rather than $G$) in a two-player minimax game:
   \begin{equation}
     \min_G \max_D V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_z(z)}[\log(1 - D(G(z)))].
   \end{equation}
   At the global Nash equilibrium ($p_g = p_{\text{data}}$), the discriminator outputs $D^*(x) = \frac{1}{2}$ everywhere, minimizing the Jensen-Shannon divergence between real and synthetic distributions.
+  \item \textbf{Deep Reinforcement Learning (MDP Control \& Self-Play Search):} Extending deep representation learning to sequential decision-making modeled as a Markov Decision Process $(\mathcal{S}, \mathcal{A}, \mathcal{P}, R, \gamma)$, Deep Reinforcement Learning replaces hand-crafted game heuristics with neural \textbf{policy networks} $\pi_\theta(a \mid s)$ (selecting candidate actions) and \textbf{value networks} $V_\phi(s)$ (estimating expected cumulative future return $G_t = \sum_{k=0}^\infty \gamma^k R_{t+k+1}$). Rather than relying on human annotations, the agent generates its own curriculum via trial-and-error interaction or self-play, pairing learned spatial intuition with Monte Carlo lookahead search---an architecture whose watershed triumph came in March 2016 with \textbf{DeepMind's AlphaGo}~\cite{silver2016mastering}, examined in detail in Subsection~\ref{subsec:alphago}.
 \end{enumerate}
 
-Applying these deep recurrent architectures to human language required solving two domain-specific challenges: mapping discrete vocabulary tokens into continuous geometric spaces and translating variable-length sequences without losing long-range context.
+\subsection{DeepMind's AlphaGo vs.\ Lee Sedol (2016): Deep Reinforcement Learning and Neural Tree Search}
+\label{subsec:alphago}
+
+Just as \textbf{IBM Deep Blue (1997)} marked the pinnacle of \textbf{I.\ Symbolic AI} on the $8 \times 8$ chessboard and \textbf{IBM Watson (2011)} marked the summit of \textbf{II.\ Statistical Machine Learning} on open-domain trivia, the ancient $19 \times 19$ board game of \textbf{Go} long stood as artificial intelligence's most formidable grand challenge. Played across 361 intersections with black and white stones vying for territory and influence, Go defeated both deterministic search and manual feature engineering for decades until DeepMind's \textbf{AlphaGo} solved it cleanly inside \textbf{III.\ Connectionism and Deep Representation Learning} (Figure~\ref{fig:alphago})~\cite{silver2016mastering}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{assets/alphago_match.png}
+  \caption{Eighteen-time world champion Lee Sedol (9-dan) contemplating the Go board across from DeepMind operator Aja Huang during the historic March 2016 Challenge Match in Seoul, where AlphaGo's deep convolutional policy/value networks and Monte Carlo Tree Search prevailed $4\text{--}1$.}
+  \label{fig:alphago}
+\end{figure}
+
+\subsubsection*{Why Go Broke Both Symbolic Search (I) and Manual Feature Engineering (II)}
+
+Go resists prior paradigms for two coupled reasons---search-tree intractability and evaluation intractability:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Combinatorial Search Explosion:} Whereas chess has an average branching factor of $b \approx 35$ and typical game length of $d \approx 80$ plies, Go exhibits a branching factor of $b \approx 250$ and average game length of $d \approx 150$ moves. Because the total number of search paths grows exponentially as $b^d$ (yielding roughly $2.08 \times 10^{170}$ legal board configurations---vastly exceeding the $\sim 10^{80}$ atoms in the observable universe), Deep Blue's brute-force hardware Alpha-Beta minimax search (\textbf{I}) is physically impossible regardless of silicon speed.
+  \item \textbf{Failure of Hand-Engineered Heuristics and Features:} In chess, piece values (queen $= 9$, rook $= 5$, pawn $= 1$) provide a strong local evaluation baseline. In Go, every stone has identical unit value and remains immobile once placed; positional strength depends on holistic, non-linear global geometry---stone ``shape,'' latent tactical potential (\textit{aji}), group life-and-death (\textit{tsumego}), and whole-board territorial balance. Adding or removing a single distant stone can flip the life-and-death status of groups across the board, defeating both hand-coded symbolic evaluation rules (\textbf{I}) and shallow hand-designed feature descriptors $\phi(s)$ (\textbf{II}).
+\end{itemize}
+
+\subsubsection*{AlphaGo's Four-Stage Deep Neural and Tree-Search Pipeline}
+
+Silver et al.~\cite{silver2016mastering} conquered Go by treating the $19 \times 19$ board as a $19 \times 19 \times 48$ multi-channel spatial image (encoding stone colors, liberties, capture histories, and legality planes) processed by \textbf{deep Convolutional Neural Networks (CNNs)} coupled with \textbf{self-play Reinforcement Learning} and \textbf{Monte Carlo Tree Search (MCTS)}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Supervised Learning (SL) Policy Network $p_\sigma(a \mid s)$ \& Fast Rollout Policy $p_\pi(a \mid s)$:} A 13-layer CNN (Conv + ReLU blocks) was first trained via supervised maximum-likelihood stochastic gradient ascent ($\Delta \sigma \propto \partial \log p_\sigma(a \mid s) / \partial \sigma$) on $30$~million board positions from human expert games on the KGS Go Server, predicting the next expert move with $57.0\%$ top-1 accuracy (surpassing prior sparse linear baselines at $44.4\%$). Alongside $p_\sigma$, a lightweight linear softmax \textbf{fast rollout policy} $p_\pi(a \mid s)$ achieved $24.2\%$ accuracy in just $2\,\mu\text{s}$ per evaluation (compared to $3\,\text{ms}$ for $p_\sigma$), enabling rapid simulated playouts to the end of the game.
+  \item \textbf{Reinforcement Learning (RL) Policy Network $p_\rho(a \mid s)$ via Self-Play:} Copying the 13-layer architecture and initializing weights at $\rho = \sigma$, AlphaGo pit the current network against randomly selected past snapshots of itself in millions of simulated games, updating parameters via REINFORCE policy gradients whenever terminal outcomes $z_t \in \{-1, +1\}$ were observed:
+  \begin{equation}
+    \Delta \rho \propto \frac{\partial \log p_\rho(a_t \mid s_t)}{\partial \rho} z_t.
+  \end{equation}
+  Pure self-play eliminated dependence on human annotations and elevated strategic strength decisively: the RL policy $p_\rho$ defeated the human-supervised network $p_\sigma$ in over $80\%$ of games, and won $85\%$ against top traditional MCTS engines even without lookahead search.
+  \item \textbf{Deep Value Network $v_\theta(s) \in [-1, +1]$:} To evaluate non-terminal boards without unrolling full games, a separate 13-layer CNN was trained via mean-squared error regression $\mathcal{L}(\theta) = \mathbb{E}_{(s, z)}\!\left[(z - v_\theta(s))^2\right]$ to predict the self-play value function $v^{p_\rho}(s) = \mathbb{E}[z_t \mid s_t = s, a_{t\dots T} \sim p_\rho]$. Crucially, to prevent overfitting to strongly correlated positions from within single games, DeepMind constructed a dataset of $30$~million distinct board states each sampled from a \textit{separate} self-play game.
+  \item \textbf{Monte Carlo Tree Search with PUCT Selection:} During live play, AlphaGo integrated learned intuition with explicit forward lookahead via asynchronous \textbf{MCTS}. Each simulation traversed the search tree from the root state by choosing the move maximizing action value $Q(s, a)$ plus an exploration bonus $u(s, a)$ proportional to the neural prior $P(s, a) = p_\sigma(a \mid s)$:
+  \begin{equation}
+    a_t = \arg\max_a \left( Q(s_t, a) + u(s_t, a) \right), \qquad u(s, a) = c_{\text{puct}}\, P(s, a)\, \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)}.
+  \end{equation}
+  Upon reaching a leaf node $s_L$, AlphaGo blended the deep value network's holistic estimate $v_\theta(s_L)$ with a complete fast rollout outcome $z_L \sim p_\pi$, and propagated that score back up to refine $Q(s, a)$ across $N(s, a)$ visits:
+  \begin{equation}
+    V(s_L) = (1 - \lambda) v_\theta(s_L) + \lambda z_L \;\; (\lambda = 0.5), \qquad Q(s, a) = \frac{1}{N(s, a)} \sum_{i=1}^{n} \mathbb{I}(s, a, i)\, V(s_L^i).
+  \end{equation}
+  Whereas Deep Blue required evaluating 200~million positions per second in hardware, neural pruning allowed AlphaGo to evaluate roughly four orders of magnitude fewer positions while vastly outperforming brute-force search: the Policy Network compressed search \textit{breadth} ($b \approx 250$) to plausible moves, while the Value Network truncated search \textit{depth} ($d \approx 150$), running in parallel across 48 CPUs and 8 GPUs (and scaling to 1,920 CPUs and 280 GPUs---alongside custom Google Cloud Tensor Processing Units---in the distributed match version).
+\end{enumerate}
+
+\subsubsection*{The March 2016 Seoul Challenge Match ($4\text{--}1$): Move~37 and ``God's Touch''}
+
+After sweeping three-time European Champion Fan Hui $5\text{--}0$ in October 2015, AlphaGo faced 18-time world champion \textbf{Lee Sedol} (9-dan) in a five-game match watched by roughly 200~million viewers worldwide from March 9--15, 2016, in Seoul (Figure~\ref{fig:alphago}). AlphaGo stunned professional commentators by winning $4\text{--}1$, with two moves etching the match into AI history:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Game~2, Move~37 (Machine Creativity Beyond Human Canon):} Playing Black, AlphaGo placed a fifth-line shoulder hit on the right side of the board---a move that violated centuries of classical Go opening theory (\textit{joseki}), which held that fifth-line placements cede too much stable fourth-line territory to the opponent. Post-match telemetry revealed that AlphaGo's human-trained network assigned Move~37 a probability of roughly 1-in-10,000; yet self-play Reinforcement Learning and deep MCTS recognized how that single distant stone would connect an unassailable center framework dozens of moves later.
+  \item \textbf{Game~4, Move~78 (Lee Sedol's ``God's Touch'' / \textit{Shin-ui Han Su}):} Trailing $0\text{--}3$, Lee Sedol uncovered an extraordinary central wedge (\textit{tesuji}) at Move~78---coincidentally also estimated by AlphaGo's own policy prior at roughly 1-in-10,000. Because the forcing tactical sequence lay beyond the effective horizon of AlphaGo's value estimates and initial rollouts, AlphaGo misjudged the position until several moves later, when its internal win-rate collapsed and forced resignation---giving humanity its only regulation win over AlphaGo.
+\end{itemize}
+
+\subsubsection*{Legacy: From \textit{Tabula Rasa} AlphaGo Zero (2017) to AlphaFold and the 2024 Nobel Prizes}
+
+Lee Sedol's Game~4 brilliance highlighted one remaining dependence on human data in the 2016 system. In October 2017, DeepMind introduced \textbf{AlphaGo Zero}~\cite{silver2017mastering}, removing human game records, separate policy/value networks, and fast rollouts altogether. Starting \textit{tabula rasa} from random weights knowing only the legal rules of Go, a single two-headed 40-block \textbf{Residual Network} $(p, v) = f_\theta(s)$ trained purely via self-play defeated the 2016 Lee Sedol version $100\text{--}0$ within 72 hours, and \textbf{AlphaZero} soon generalized the identical algorithm to master Go, Chess, and Shogi within hours. This synthesis of deep geometric representation learning and iterative search directly propelled \textbf{AlphaFold~2 (2020)}~\cite{jumper2021highly} to solve the 50-year protein structure prediction grand challenge, culminating in the \textbf{2024 Nobel Prizes} in Physics (John Hopfield and Geoffrey Hinton) and Chemistry (Demis Hassabis, John Jumper, and David Baker).
+
+Applied to human language and sequence modeling alongside Go, recurrent and convolutional deep architectures next confronted two domain-specific hurdles: mapping discrete vocabulary tokens into continuous geometric spaces and translating variable-length sentences without losing long-range context.
 
 \subsection{Turning Language into Math: Word Vectors and Sequence-to-Sequence Models (2013--2014)}
 
@@ -608,10 +663,12 @@ In 2014, \textbf{Ilya Sutskever, Oriol Vinyals, and Quoc V.\ Le} combined word e
 However, cramming a 50- or 500-word passage into a single fixed-dimensional vector $c \in \mathbb{R}^d$ created a severe \textbf{information bottleneck}. In 2015, \textbf{Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio} introduced the \textbf{Attention Mechanism}~\cite{bahdanau2014neural}, allowing the decoder at each step to dynamically query a soft weighted combination of all encoder hidden states $(h_1, \dots, h_T)$ rather than relying on a single vector $c$.
 
 %========================================================================================
-\section{IV. Transformers, Scaling Laws, and Autonomous Agents (2017--2026+)}
+\section{IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017--2026+)}
 %========================================================================================
 
 \subsection{The 2017 Transformer Breakthrough: \textit{``Attention Is All You Need''}}
+
+The fourth paradigm of artificial intelligence is anchored by two inseparable foundational technologies: the \textbf{Transformer architecture} and the \textbf{Graphics Processing Unit (GPU)}. While deep learning in the early 2010s proved that GPUs could accelerate 2D image convolutions (AlexNet), sequential language models (RNNs and LSTMs) remained trapped by $O(T)$ step-by-step recurrence that left thousands of parallel GPU cores idle. Unlocking planetary-scale foundation models required an architecture co-designed around dense, parallel GPU matrix multiplication.
 
 In June 2017, \textbf{Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N.\ Gomez, \L{}ukasz Kaiser, and Illia Polosukhin} published \textit{``Attention Is All You Need''} at the Neural Information Processing Systems (NeurIPS) conference~\cite{vaswani2017attention}. They posed a radical architectural question: if Bahdanau attention is how tokens route information across a sequence, why do we need recurrent networks at all?
 
@@ -656,7 +713,7 @@ The \textbf{Transformer} dispensed entirely with recurrence and convolutions, pr
   \end{tabularx}
 \end{table}
 
-As summarized in Table~\ref{tab:complexity}, the Transformer reduced both \textbf{sequential operations} and \textbf{maximum information path length between any two tokens} to \textbf{$O(1)$}. Because every token in a training sequence is processed simultaneously via dense matrix multiplications (known in numerical computing as General Matrix Multiplications, or GEMMs), Transformers achieved near-ideal hardware utilization on NVIDIA Tensor Core GPUs, unlocking unprecedented training scale.
+As summarized in Table~\ref{tab:complexity}, the Transformer reduced both sequential operations and the maximum information path length between any two tokens to $O(1)$. Because every token in a training sequence is processed simultaneously via dense matrix multiplications (known in numerical computing as General Matrix Multiplications, or GEMMs), Transformers achieved near-ideal hardware utilization on NVIDIA Tensor Core GPUs, unlocking unprecedented training scale.
 
 \subsection{GPU Scaling Laws and Emergent Intelligence in GPT-3+}
 
@@ -725,7 +782,7 @@ While early ChatGPT popularized single-turn conversational question answering, a
   \label{fig:agents}
 \end{figure}
 
-From 2023 through 2026, the frontier of AI shifted decisively from \textbf{chatbots to autonomous agentic workflows} (Figure~\ref{fig:agents}):
+From 2023 through 2026, the frontier of AI shifted decisively from chatbots to \textbf{autonomous agentic workflows} (Figure~\ref{fig:agents}):
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Chain-of-Thought \& Test-Time Compute Scaling:} Prompting or reinforcement-training models to emit explicit intermediate reasoning traces (\textbf{Chain-of-Thought}, Wei et al., 2022~\cite{wei2022chain}) unlocked \textbf{inference-time scaling} ("System 2" deliberation), where allocating additional compute tokens during inference allows models to search, backtrack, and verify complex mathematical and coding proofs.
   \item \textbf{The ReAct Loop (Reason + Act):} Introduced by \textbf{Shunyu Yao et al.\ (2023)}~\cite{yao2022react} alongside \textbf{Toolformer} (Schick et al., 2023~\cite{schick2023toolformer}), an LLM agent operates inside a closed control loop over discrete time steps $t$:
@@ -735,13 +792,48 @@ From 2023 through 2026, the frontier of AI shifted decisively from \textbf{chatb
   \item \textbf{Standardized Tool Ecosystems \& Multi-Agent Orchestration:} Through structured function calling and open specifications such as the \textbf{Model Context Protocol (MCP)} (a standardized interface for connecting language models to external data sources and tools), contemporary agents read and edit multi-file codebases, run bash sandboxes and compiler suites, query live Structured Query Language (SQL) databases, orchestrate sub-agents, and self-correct upon observing unit test failures.
 \end{itemize}
 
-By coupling stochastic neural reasoning with deterministic external execution environments (compilers, interpreters, and formal verifiers), autonomous agents bring our seventy-five-year survey full circle---motivating a concluding synthesis of the shift from determinism to probabilistic intelligence.
+By coupling stochastic neural reasoning with deterministic external execution environments (compilers, interpreters, and formal verifiers), autonomous agents bring our seventy-five-year survey full circle---motivating a concluding synthesis of all four paradigm shifts and an examination of whether AI's future path is symbolic, probabilistic, or a fusion of both.
 
 %========================================================================================
 \section{Conclusion: From Determinism to Probabilistic Intelligence and the Future Ahead}
 %========================================================================================
 
-Standing in November 2026, we can view the 75-year trajectory from Alan Turing's 1950 paper to modern autonomous agents as a profound epistemological transformation in computer science (Figure~\ref{fig:determinism}).
+\subsection{Synthesis of the Four Paradigm Shifts (1950--2026+)}
+
+Standing in November 2026, we can view the 75-year trajectory from Alan Turing's 1950 paper to autonomous agents not as a sequence of unrelated engineering trends, but as four fundamental inversions in what human engineers supply versus what the machine computes or learns. Each paradigm solved the mathematical ceiling of its predecessor before encountering a structural limit of its own (Table~\ref{tab:four_paradigms}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{I.\ Symbolic \& Deterministic AI (1950--1997):} Starting from Turing's teleprinter Imitation Game, the 1956 Dartmouth Workshop, McCarthy's Lisp, and Weizenbaum's ELIZA, engineers encoded world knowledge directly as explicit logical axioms, production rules, and evaluation heuristics ($y = f(x)$), culminating in \textbf{IBM Deep Blue's} 1997 chess victory over Garry Kasparov using 480 custom VLSI processors executing deterministic Alpha-Beta minimax tree search. \textit{Primary Ceiling:} Outside closed, finite rule systems, hand-coded symbolic search shattered against combinatorial explosion ($b^d$), the Frame and Qualification Problems, and Moravec's Paradox---triggering the First (1974--1980) and Second (1987--1993) AI Winters.
+  \item \textbf{II.\ Statistical Machine Learning \& Feature Engineering (1990s--2011):} To tame open-world ambiguity probabilistically via Regularized Empirical Risk Minimization, engineers abandoned hand-coded decision logic and instead trained statistical models (SVMs, Random Forests, Gradient Boosting, Logistic Regression) on labeled data---culminating in \textbf{IBM Watson's} 2011 \textit{Jeopardy!} triumph via 500+ DeepQA feature extractors. \textit{Primary Ceiling:} Performance remained bottlenecked by human-designed feature descriptors $\phi(x)$ (SIFT, HOG, MFCCs, TF-IDF), preventing automatic feature discovery from raw sensory grids, $19 \times 19$ Go geometry, or unconstrained language.
+  \item \textbf{III.\ Connectionism \& Deep Representation Learning (1958 Roots $\rightarrow$ 2010s):} Rooted in Frank Rosenblatt's 1958 Perceptron (blocked in 1969 by XOR non-separability until Rumelhart, Hinton, and Williams's 1986 Backpropagation) and catalyzed by GPU compute in \textbf{AlexNet (2012)}, multi-layer networks replaced manual features $\phi(x)$ with end-to-end hierarchical representations learned directly from raw inputs via CNNs, ResNets, RNNs/LSTMs, GANs, Word2Vec/Seq2Seq, and self-play Deep Reinforcement Learning paired with Monte Carlo Tree Search in \textbf{DeepMind's AlphaGo (2016)} and \textit{tabula rasa} \textbf{AlphaGo Zero / AlphaFold}. \textit{Primary Ceiling:} Supervised deep learning hit a human-annotation bottleneck ($10^6\text{--}10^7$ labels), while RNNs suffered an $O(T)$ sequential execution dependency that blocked massive GPU parallelization across sequence length.
+  \item \textbf{IV.\ Self-Supervised Transformers, GPU Scaling Laws, and Autonomous Agents (2017--2026+):} Co-designed for massively parallel GPU Tensor Cores, the \textbf{2017 Transformer} collapsed sequential execution and attention path length to $O(1)$, unlocking self-supervised next-token pretraining across tens of trillions of raw internet tokens, power-law and Chinchilla compute scaling ($C \approx 6ND$, $D^* \approx 20N^*$), emergent reasoning capabilities in GPT-3+, instruction alignment via \textbf{RLHF (PPO/DPO)} in \textbf{ChatGPT (2022)}, and closed-loop \textbf{autonomous agents} combining Chain-of-Thought deliberation, ReAct tool execution, and standardized protocols (MCP).
+\end{enumerate}
+
+\begin{table}[!htbp]
+  \centering
+  \begingroup
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Synthesis of the four major AI paradigm shifts (1950--2026+), tracing how each era transferred responsibility from human hand-coding to data-driven computation.}
+  \label{tab:four_paradigms}
+  \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Paradigm \& Era} & \textbf{Human Supplied vs.\ Machine Learned} & \textbf{Core Mathematical Mechanism} & \textbf{Flagship Milestone} & \textbf{Primary Ceiling / Bottleneck} \\
+    \midrule
+    \textbf{I.\ Symbolic AI} (1950--1997) & Humans supply rules \& evaluation logic; machine searches states & Exact logic, Lisp symbol trees, Alpha-Beta minimax $V(s, d)$ & Turing Test, Dartmouth, ELIZA, \textbf{IBM Deep Blue (1997)} & Combinatorial explosion ($b^d$), Frame Problem, Moravec's Paradox \\
+    \addlinespace[4pt]
+    \textbf{II.\ Statistical ML} (1990s--2011) & Humans craft features $\phi(x)$; machine fits decision weights & Regularized ERM, SVM margins, trees, Logistic Regression & SVMs, Random Forests, \textbf{IBM Watson (2011)} & Manual feature-engineering ceiling (SIFT, HOG, MFCC, TF-IDF) \\
+    \addlinespace[4pt]
+    \textbf{III.\ Deep Learning} (1958 Roots $\rightarrow$ 2010s) & Machine learns layered features directly from raw inputs & Backprop SGD on GPUs; CNNs, LSTMs, GANs, Deep RL + MCTS & Perceptron, \textbf{AlexNet (2012)}, \textbf{AlphaGo (2016)} & Human label cost ($10^6\text{--}10^7$); RNN $O(T)$ sequential GPU bottleneck \\
+    \addlinespace[4pt]
+    \textbf{IV.\ LLMs \& Agents} (2017--2026+) & Self-supervision on $10^{13}$ tokens + alignment \& tool feedback & Transformer attention $O(1)$, scaling laws ($C \approx 6ND$), RLHF, ReAct & Attention (2017), GPT-3, \textbf{ChatGPT (2022)}, \textbf{Agents} & Stochastic hallucination; finite pretraining text corpora \\
+    \bottomrule
+  \end{tabularx}
+  \endgroup
+\end{table}
+
+\subsection{The Duality of Non-Determinism}
+
+Across all four paradigms, the decisive engineering rupture lies between Paradigm~I's deterministic evaluation and Paradigm~IV's stochastic conditional generation (Figure~\ref{fig:determinism} and Table~\ref{tab:determinism}).
 
 \begin{figure}[htbp]
   \centering
@@ -774,23 +866,37 @@ Standing in November 2026, we can view the 75-year trajectory from Alan Turing's
   \end{tabularx}
 \end{table}
 
-\subsection{The Duality of Non-Determinism}
-
 In an autoregressive Large Language Model, generating a sequence $y = (y_1, \dots, y_M)$ given context $x$ consists of repeatedly sampling from a temperature-scaled categorical distribution:
 \begin{equation}
   P_\theta(y_t = v \mid x, y_{<t}) = \frac{\exp(z_{t,v} / T)}{\sum_{v' \in V} \exp(z_{t,v'} / T)},
 \end{equation}
 where $T \ge 0$ is sampling temperature (combined with top-$k$ or nucleus top-$p$ truncation). Even when $T \to 0$ (greedy decoding), floating-point non-associativity in parallel GPU reductions (hardware \texttt{atomicAdd} operations that merge concurrent sums in arrival order) across dynamic batches introduces subtle hardware-level non-determinism.
 
-More fundamentally, because an LLM compresses an intractable open world into a continuous parametric manifold, \textbf{its capacity for creative synthesis, analogical reasoning, and zero-shot generalization is mathematically inseparable from its capacity to hallucinate}. In a probabilistic generator, "creativity" and "confabulation" are the exact same operation---sampling a high-likelihood continuation from $P_\theta(y \mid x)$---distinguished only by whether the sampled trajectory happens to align with external ground truth.
+More fundamentally, because an LLM compresses an intractable open world into a continuous parametric manifold, its capacity for creative synthesis, analogical reasoning, and zero-shot generalization is mathematically inseparable from its capacity to hallucinate. In a probabilistic generator, ``creativity'' and ``confabulation'' are the exact same operation---sampling a high-likelihood continuation from $P_\theta(y \mid x)$---distinguished only by whether the sampled trajectory happens to align with external ground truth.
 
-\subsection{Implications for the Future of Computing}
+\subsection{The Direction of AI Going Forward: Symbolic, Probabilistic, or a Combination of Both?}
 
-Where does this paradigm shift take computer science over the next decade? Three structural implications stand out:
+This mathematical duality raises the defining architectural question for the next era of computing: \textit{is the future trajectory of artificial intelligence purely symbolic, purely probabilistic, or a combination of both?}
+
+Historical evidence across all four paradigms establishes that neither pure extreme can sustain reliable general intelligence on its own; the direction of AI going forward is a principled combination of both---a \textbf{Neuro-Symbolic Synthesis} uniting probabilistic neural intuition (``System~1'') with symbolic search, formal logic, and deterministic execution (``System~2''):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Why Purely Symbolic AI Cannot Scale Alone:} Classical GOFAI proved unmatched at exact deduction within formal specifications, yet failed whenever perception or ambiguity intervened. Hand-written symbolic rules cannot parse raw camera pixels, interpret messy acoustic signals, or formalize open-world common sense without collapsing under Moravec's Paradox and the knowledge-acquisition bottleneck.
+  \item \textbf{Why Purely Probabilistic AI Cannot Stand Alone:} Unconstrained autoregressive token sampling $y_t \sim P_\theta(y_t \mid x, y_{<t})$ provides no hard soundness invariant. Over long $k$-step reasoning or software workflows, even small per-step hallucination probabilities compound exponentially, causing fragile silent failures unless grounded and verified externally.
+  \item \textbf{Why the Future Combines Both (The Neuro-Symbolic Loop):} Rather than treating symbolic logic and deep learning as mutually exclusive rivals---as the field did from 1956 through 2010---frontier architectures separate labor between two complementary substrates, a synthesis directly foreshadowed when \textbf{AlphaGo (2016)} and \textbf{AlphaZero (2017)} paired continuous convolutional neural networks ($p_\sigma, v_\theta$) with discrete symbolic Monte Carlo Tree Search:
+  \begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Probabilistic Proposer ($\pi_\theta$):} Foundation models absorb unstructured open-world context, perform intuitive pattern association across modalities, and translate ambiguous human intent into candidate hypotheses, executable code patches, API calls, or formal proof tactics.
+    \item \textbf{Symbolic Verifier and Search Harness ($V_{\text{sym}}$):} Deterministic symbolic engines---compilers, static type checkers, unit test suites, SQL/database constraint engines, SMT/SAT solvers, formal theorem provers (such as Lean~4), grammar-constrained finite-state decoding automata, and explicit tree-search controllers---evaluate proposed outputs rigorously, reject invalid states, and return exact diagnostic feedback for iterative self-correction.
+  \end{enumerate}
+\end{itemize}
+
+\subsubsection*{Structural Implications for the Next Decade of Computing}
+
+Viewed through this hybrid neuro-symbolic lens, four concrete transformations define software engineering and AI research going forward:
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Neuro-Symbolic Synthesis (Stochastic Proposers + Deterministic Verifiers):} The future does not belong to unconstrained probabilistic sampling alone, nor does it return to hand-coded expert systems. Instead, high-reliability engineering wraps \textbf{non-deterministic LLM proposers} inside \textbf{deterministic verification harnesses}---type systems, compiler checks, formal theorem provers (Lean 4), unit test suites, and database constraints. When the stochastic proposer generates a candidate solution, the deterministic verifier either certifies its correctness or returns a precise error trace for iterative refinement.
-  \item \textbf{Software Engineering as Specification and Verification:} As agentic workflows automate routine implementation, the core discipline of software engineering shifts upward in abstraction: toward rigorous system architecture, formal specification of invariants, evaluation harness design, and security boundary enforcement.
-  \item \textbf{Continual Grounding and Embodied World Models:} Extending beyond static text corpora, future foundation models increasingly ground their probabilistic representations in direct causal interaction with physical, scientific, and computational environments---bridging Alan Turing's 1950 teleprinter with open-ended scientific discovery.
+  \item \textbf{Verification-First System Architecture:} High-reliability engineering treats the foundation model as an untrusted probabilistic proposer wrapped inside deterministic verification harnesses. Grammar-constrained decoding guarantees syntactic adherence (such as strict JSON schemas or typed tool interfaces), while deterministic sandboxes validate runtime behavior before state transitions commit.
+  \item \textbf{Inference-Time Search and Verified Synthetic Self-Play:} As static human web text corpora saturate, compute scaling shifts toward test-time tree search and self-play against symbolic verifiers. Just as AlphaGo Zero transcended human game records by pairing neural networks with exact rules of Go, modern reasoning models learn from millions of machine-verified code executions and formal mathematical proofs filtered deterministically rather than crowdsourced on unconstrained prose.
+  \item \textbf{Software Engineering as Specification and Invariant Design:} As autonomous agents automate line-by-line code generation, human engineering responsibility moves upward in abstraction: defining unambiguous domain invariants, system boundaries, security sandboxes, property-based test suites, and rigorous evaluation harnesses that anchor stochastic generation.
+  \item \textbf{Continual Grounding and Embodied World Models:} Extending beyond text-only teleprinter interaction, future foundation systems increasingly bind their probabilistic latent manifolds directly to causal feedback from physical robotics, laboratory simulation, and live software execution environments---completing Alan Turing's 1950 vision through a disciplined marriage of statistical learning and symbolic rigor.
 \end{enumerate}
 
 \newpage
@@ -825,14 +931,23 @@ J.~Weizenbaum, ``ELIZA---A computer program for the study of natural language co
 \bibitem{minsky1969perceptrons}
 M.~Minsky and S.~Papert, \textit{Perceptrons: An Introduction to Computational Geometry}. Cambridge, MA: MIT Press, 1969.
 
+\bibitem{sparckjones1972statistical}
+K.~Sp\"{a}rck~Jones, ``A statistical interpretation of term specificity and its application in retrieval,'' \textit{Journal of Documentation}, vol.~28, no.~1, pp.~11--21, 1972.
+
 \bibitem{newell1976computer}
 A.~Newell and H.~A. Simon, ``Computer science as empirical inquiry: Symbols and search,'' \textit{Communications of the ACM} (1975 ACM Turing Award Lecture), vol.~19, no.~3, pp.~113--126, Mar. 1976.
 
 \bibitem{weizenbaum1976computer}
 J.~Weizenbaum, \textit{Computer Power and Human Reason: From Judgment to Calculation}. San Francisco, CA: W.~H. Freeman, 1976.
 
+\bibitem{davis1980comparison}
+S.~B. Davis and P.~Mermelstein, ``Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences,'' \textit{IEEE Transactions on Acoustics, Speech, and Signal Processing}, vol.~28, no.~4, pp.~357--366, Aug. 1980.
+
 \bibitem{rumelhart1986learning}
 D.~E. Rumelhart, G.~E. Hinton, and R.~J. Williams, ``Learning representations by back-propagating errors,'' \textit{Nature}, vol.~323, pp.~533--536, Oct. 1986.
+
+\bibitem{salton1988term}
+G.~Salton and C.~Buckley, ``Term-weighting approaches in automatic text retrieval,'' \textit{Information Processing \& Management}, vol.~24, no.~5, pp.~513--523, 1988.
 
 \bibitem{cortes1995support}
 C.~Cortes and V.~Vapnik, ``Support-vector networks,'' \textit{Machine Learning}, vol.~20, no.~3, pp.~273--297, 1995.
@@ -854,6 +969,12 @@ J.~H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' 
 
 \bibitem{campbell2002deep}
 M.~Campbell, A.~J. Hoane~Jr., and F.-h. Hsu, ``Deep Blue,'' \textit{Artificial Intelligence}, vol.~134, no.~1--2, pp.~57--83, Jan. 2002.
+
+\bibitem{lowe2004distinctive}
+D.~G. Lowe, ``Distinctive image features from scale-invariant keypoints,'' \textit{International Journal of Computer Vision}, vol.~60, no.~2, pp.~91--110, Nov. 2004.
+
+\bibitem{dalal2005histograms}
+N.~Dalal and B.~Triggs, ``Histograms of oriented gradients for human detection,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, vol.~1, 2005, pp.~886--893.
 
 \bibitem{deng2009imagenet}
 J.~Deng, W.~Dong, R.~Socher, L.-J. Li, K.~Li, and L.~Fei-Fei, ``ImageNet: A large-scale hierarchical image database,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2009, pp.~248--255.
@@ -885,6 +1006,12 @@ D.~P. Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' in \text
 \bibitem{he2016deep}
 K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2016, pp.~770--778.
 
+\bibitem{silver2016mastering}
+D.~Silver \textit{et al.}, ``Mastering the game of {Go} with deep neural networks and tree search,'' \textit{Nature}, vol.~529, no.~7587, pp.~484--489, Jan. 2016.
+
+\bibitem{silver2017mastering}
+D.~Silver \textit{et al.}, ``Mastering the game of {Go} without human knowledge,'' \textit{Nature}, vol.~550, no.~7676, pp.~354--359, Oct. 2017.
+
 \bibitem{vaswani2017attention}
 A.~Vaswani \textit{et al.}, ``Attention is all you need,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, 2017, pp.~5998--6008.
 
@@ -902,6 +1029,9 @@ T.~B. Brown \textit{et al.}, ``Language models are few-shot learners,'' in \text
 
 \bibitem{kaplan2020scaling}
 J.~Kaplan \textit{et al.}, ``Scaling laws for neural language models,'' \textit{arXiv preprint arXiv:2001.08361}, 2020.
+
+\bibitem{jumper2021highly}
+J.~Jumper \textit{et al.}, ``Highly accurate protein structure prediction with {AlphaFold},'' \textit{Nature}, vol.~596, no.~7873, pp.~583--589, Aug. 2021.
 
 \bibitem{hoffmann2022training}
 J.~Hoffmann \textit{et al.}, ``Training compute-optimal large language models,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022, pp.~30016--30030.

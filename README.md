@@ -14,6 +14,7 @@ This repository contains the complete presentation deck, companion monograph, sp
 ├── .vscode/
 │   └── settings.json                # Workspace LaTeX/editor build settings
 ├── assets/                          # Visual assets: archival media and generated diagrams
+│   ├── alphago_match.png            # Lee Sedol vs. DeepMind AlphaGo match (March 2016)
 │   ├── dartmouth.jpg                # 1956 Dartmouth Workshop / John McCarthy photo
 │   ├── deepblue.jpg                 # IBM Deep Blue hardware photo
 │   ├── eliza.png                    # ELIZA terminal transcript (1966)
@@ -36,10 +37,10 @@ This repository contains the complete presentation deck, companion monograph, sp
 ├── slides.md                        # Legacy Marp Markdown deck draft (16:9)
 │
 ├── monograph.tex                    # Companion academic monograph in LaTeX
-├── monograph.pdf                    # Pre-compiled companion monograph PDF (32 pages)
+├── monograph.pdf                    # Pre-compiled companion monograph PDF (38 pages)
 │
 ├── speaker_notes.tex                # LaTeX source for printable 60-minute delivery guide
-├── speaker_notes.pdf                # Pre-compiled printable speaker notes PDF (25 pages)
+├── speaker_notes.pdf                # Pre-compiled printable speaker notes PDF (26 pages)
 ├── speaker_notes.md                 # Markdown 60-minute delivery guide with pacing & Q&A
 │
 ├── GEMINI.md                        # Project workspace instructions & style rules
@@ -70,15 +71,16 @@ This repository contains the complete presentation deck, companion monograph, sp
   * Frank Rosenblatt's Perceptron (1958) & the Minsky–Papert XOR Impasse (1969)
   * Gradient Descent & Backpropagation (1986)
   * AlexNet (2012, ImageNet 1,000 classes at 224x224x3 RGB), ResNet (2015), & the Shift to Unsupervised/Self-Supervised Learning
-  * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs)
+  * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
   * Word Vectors (Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
-* **IV. Transformers, Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
-  * The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product & Multi-Head Self-Attention)
+* **IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
+  * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product & Multi-Head Self-Attention) co-designed for parallel GPU Tensor Cores
   * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$) + Emergent Abilities in GPT-3+
   * Release of ChatGPT (Nov 2022) & Human-Feedback Alignment (SFT, Reward Modeling, RLHF via PPO/DPO)
   * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP)
 * **Epilogue / Conclusion (Section 6 / Slide 17):**
-  * Structural transition from determinism ($y = f(x)$) to non-deterministic conditional sampling ($y \sim P_\theta(y \mid x, T)$) and Neuro-Symbolic verification harnesses
+  * Cross-paradigm synthesis of all four shifts (`I–IV`, including comparative synthesis Table 3 in Section 6.1)
+  * Duality of non-determinism ($y = f(x)$ vs.\ $y \sim P_\theta(y \mid x, T)$) and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
 
 ---
 
@@ -90,7 +92,7 @@ This repository contains the complete presentation deck, companion monograph, sp
 * **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A.
 
 ### 2. Companion Monograph & Reference Drafts
-* **`monograph.tex` & `monograph.pdf`**: 32-page companion monograph containing mathematical derivations, historical context, complexity/comparison tables, and bibliographic references.
+* **`monograph.tex` & `monograph.pdf`**: 38-page companion monograph containing mathematical derivations, historical context, complexity/comparison tables, and bibliographic references.
 * **`gemini/`**: Previous monograph reference iterations (`gemini-01.pdf`, `gemini-02.pdf`, `gemini-03.pdf`).
 
 ### 3. Diagram Generation & Visual Assets (`generate_diagrams.py`, `assets/`)
@@ -108,7 +110,7 @@ This repository contains the complete presentation deck, companion monograph, sp
   * `fig_rlhf_chatgpt.png`: Four-stage post-training RLHF alignment pipeline (SFT, RM, PPO/DPO)
   * `fig_agentic_workflows.png`: Open-loop chatbot vs. closed-loop agentic ReAct workflow
   * `fig_determinism_shift.png`: Classical deterministic computing vs. stochastic LLM sampling
-* **`assets/` archival & dataset media**: `turing.jpg`, `dartmouth.jpg`, `eliza.png`, `kasparov.jpg`, `deepblue.jpg`, `kasparov_deepblue_match.png`, `ibm_watson_jeopardy.png`, and `imagenet_grid.jpg`.
+* **`assets/` archival & dataset media**: `turing.jpg`, `dartmouth.jpg`, `eliza.png`, `kasparov.jpg`, `deepblue.jpg`, `kasparov_deepblue_match.png`, `ibm_watson_jeopardy.png`, `imagenet_grid.jpg`, and `alphago_match.png`.
 
 ---
 

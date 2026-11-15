@@ -48,8 +48,8 @@ def make_paradigm_timeline():
     eras = [
         (0.3, "I. Symbolic AI\n(1950–1997)", "Hand-Coded Rules & Search\nTuring, Dartmouth, ELIZA\nDeep Blue (Chess Trees)", "#dbeafe", BLUE),
         (2.7, "II. Statistical ML\n(1990s–2011)", "Human Feature Engineering\nSVMs, Random Forests\nIBM Watson (Jeopardy!)", "#ccfbf1", TEAL),
-        (5.1, "III. Deep Learning\n(1958→2010s)", "Learned Neural Features\nPerceptron & Backprop\nAlexNet, CNNs, RNNs, Word2Vec", "#fef3c7", AMBER),
-        (7.5, "IV. LLMs & Agents\n(2017–2026+)", "Self-Attention & Scaling\nTransformers, GPT-3, RLHF\nChatGPT & Agentic Workflows", "#f3e8ff", PURPLE),
+        (5.1, "III. Deep Learning\n(1958→2010s)", "Learned Neural Features\nPerceptron, Backprop, AlexNet\nCNNs, RNNs, Word2Vec, AlphaGo", "#fef3c7", AMBER),
+        (7.5, "IV. LLMs & Agents\n(2017–2026+)", "Transformers + GPU Compute\nSelf-Attention & Scaling Laws\nChatGPT, RLHF & Agents", "#f3e8ff", PURPLE),
     ]
     for x, title, sub, fc, ec in eras:
         box(ax, x, 1.9, 2.1, 1.8, title, fc=fc, ec=ec, fontsize=10.2)
