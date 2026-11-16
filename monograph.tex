@@ -129,7 +129,7 @@ Equally important, Section~6 of Turing's 1950 paper systematically dismantled ni
   \item \textbf{The Argument from Informality of Behavior:} Critics observed that it is impossible to write down a complete set of rules specifying how a human should behave in every conceivable circumstance (e.g., ``stop at a red light unless an emergency vehicle approaches''). Turing's answer anticipated the entire transition from \textbf{Symbolic AI (I)} to \textbf{Statistical Learning (II--IV)}: rigid ``laws of behavior'' fail in the open world, whereas ``rules of conduct'' acquired statistically through experience can generalize continuously.
 \end{itemize}
 
-At the same time, Turing's behavioral teleprinter benchmark proved vulnerable to human psychological projection (later exposed by ELIZA in 1966), prompting modern AI evaluation to evolve from conversational imitation toward verifiable benchmarks of multi-step reasoning, mathematical proof, and executable software engineering (such as MMLU, GSM8K, ARC-AGI, and SWE-bench). Turing's 1950 paper thus established the operational target for machine intelligence, leaving open the architectural question of \textit{how} to construct such a thinking machine. Six years later, a small gathering of mathematicians and engineers at Dartmouth College answered Turing's challenge by placing a decisive bet on formal symbolic logic.
+At the same time, Turing's behavioral teleprinter benchmark proved vulnerable to human psychological projection (later exposed by ELIZA in 1966), prompting modern AI evaluation to evolve from conversational imitation toward verifiable benchmarks of multi-step reasoning, mathematical proof, and executable software engineering---such as Massive Multitask Language Understanding (MMLU), Grade School Math 8K (GSM8K), the Abstraction and Reasoning Corpus (ARC-AGI), and the Software Engineering benchmark (SWE-bench). Turing's 1950 paper thus established the operational target for machine intelligence, leaving open the architectural question of \textit{how} to construct such a thinking machine. Six years later, a small gathering of mathematicians and engineers at Dartmouth College answered Turing's challenge by placing a decisive bet on formal symbolic logic.
 
 \subsection{The 1956 Dartmouth Workshop: The Dawn of Symbolic AI}
 
@@ -286,7 +286,7 @@ While Newell, Shaw, and Simon had built the Logic Theorist and GPS in their low-
 Formally, an S-expression is defined recursively from only two primitives (Figure~\ref{fig:sexpr}):
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Atoms (Indivisible Leaves):} Atomic primitives that cannot be subdivided further---including numbers (\texttt{42}), symbolic identifiers (\texttt{+}, \texttt{MOTHER}, \texttt{x}), character strings, and the empty list sentinel \texttt{()} (written \texttt{nil}).
-  \item \textbf{Dotted Pairs (\textit{Cons} Cells) and Lists:} Any two S-expressions $a$ and $b$ can be joined into an ordered pair \texttt{(a .\ b)}, stored in memory as a two-pointer \textit{cons cell} whose head pointer (\texttt{car}) addresses $a$ and whose tail pointer (\texttt{cdr}) addresses $b$. A standard parenthesized list such as \texttt{(A B C)} is simply syntactic shorthand for a right-nested chain of dotted pairs terminated by the empty list:
+  \item \textbf{Dotted Pairs (\textit{Cons} Cells) and Lists:} Any two S-expressions $a$ and $b$ can be joined into an ordered pair \texttt{(a .\ b)}, stored in memory as a two-pointer \textit{cons cell} whose head pointer (\texttt{car}) addresses $a$ and whose tail pointer (\texttt{cdr}) addresses $b$. A standard parenthesized list such as \texttt{(A B C)} is simply syntactic shorthand (defined identically, denoted $\equiv$) for a right-nested chain of dotted pairs terminated by the empty list:
   \begin{equation}
     \texttt{(A B C)} \;\equiv\; \texttt{(A .\ (B .\ (C .\ ())))}.
   \end{equation}
@@ -295,7 +295,7 @@ Formally, an S-expression is defined recursively from only two primitives (Figur
     \texttt{(operator operand\_1 operand\_2 \dots\ operand\_k)} \quad\text{--- e.g.,}\quad \texttt{(+ 1 (* 2 3))},
   \end{equation}
   eliminates infix operator-precedence rules: whereas $1 + 2 \times 3$ requires grammar rules to decide whether $+$ or $\times$ binds tighter, \texttt{(+ 1 (* 2 3))} \textit{already is} the Abstract Syntax Tree (AST).
-  \item \textbf{Homoiconicity in Practice and Modern Descendants:} Because Lisp code and runtime data share this single pair-and-list representation, a program can quote a list (\texttt{'(+ 1 2)}) to manipulate it as data, traverse or rewrite its branches symbolically, and pass the modified list directly to \texttt{eval} for execution---enabling macros, metaprogramming, and rule-rewriting scripts such as ELIZA's \texttt{(0 YOU 0 ME)} templates. Contemporary descendants inherit pieces of this idea: \textbf{JSON} serializes arbitrary nested data trees without code evaluation, compilers parse languages such as Python (\texttt{ast}) into internal syntax trees, and WebAssembly's human-readable text format (\texttt{.wat}, e.g., \texttt{(i32.add (local.get \$x) (i32.const 1))}) uses S-expressions directly.
+  \item \textbf{Homoiconicity in Practice and Modern Descendants:} Because Lisp code and runtime data share this single pair-and-list representation, a program can quote a list (\texttt{'(+ 1 2)}) to manipulate it as data, traverse or rewrite its branches symbolically, and pass the modified list directly to \texttt{eval} for execution---enabling macros, metaprogramming, and rule-rewriting scripts such as ELIZA's \texttt{(0 YOU 0 ME)} templates. Contemporary descendants inherit pieces of this idea: \textbf{JavaScript Object Notation (JSON)} serializes arbitrary nested data trees without code evaluation, compilers parse languages such as Python (\texttt{ast}) into internal syntax trees, and WebAssembly's human-readable text format (\texttt{.wat}, e.g., \texttt{(i32.add (local.get \$x) (i32.const 1))}) uses S-expressions directly.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -590,7 +590,31 @@ where $\hat{f}(x)$ is the model trained on one random data split, $\mathbb{E}[\h
   \item \textbf{Gradient Boosted Decision Trees (Friedman, 2001)~\cite{friedman2001greedy}:} Builds an additive ensemble $F_M(x) = \sum_{m=1}^M \nu h_m(x)$ sequentially: at each round $m$, a shallow regression tree $h_m$ is trained to predict the remaining prediction errors (negative loss gradients) left by $F_{m-1}(x)$, scaled by a learning rate (shrinkage) $\nu \in (0, 1]$. Engineered implementations such as \textbf{XGBoost} and \textbf{LightGBM} remain standard in production for structured tabular data.
 \end{enumerate}
 
-Crucially, however, all 1990s--2000s statistical classifiers (including Logistic Regression, Support Vector Machines, and tree ensembles) shared a critical limitation: they could not learn representations from raw sensory inputs. For computer vision, human researchers had to hand-design \textbf{Scale-Invariant Feature Transform (SIFT)} descriptors~\cite{lowe2004distinctive} (which detect and summarize distinctive local image keypoints regardless of size or rotation) or \textbf{Histograms of Oriented Gradients (HOG)}~\cite{dalal2005histograms} (which tally the directions of local brightness edges across small image patches). For speech recognition, engineers extracted \textbf{Mel-Frequency Cepstral Coefficients (MFCCs)}~\cite{davis1980comparison}, which summarize a sound's short-term frequency spectrum on a perceptual scale tuned to human hearing. For text processing, they constructed \textbf{Term Frequency--Inverse Document Frequency (TF-IDF)} matrices~\cite{sparckjones1972statistical,salton1988term}, which score words by how often they appear in a given document while down-weighting common words that appear across the whole collection. Just as deterministic search (I) reached its zenith with IBM Deep Blue on the chessboard, feature-engineered supervised statistical learning (II) culminated in a second historic televised showdown in 2011---\textbf{IBM Watson}---which directly applied supervised feature extraction and Logistic Regression to the open-domain natural language riddles that had defeated both ELIZA and Deep Blue.
+Crucially, however, all 1990s--2000s statistical classifiers (including Logistic Regression, Support Vector Machines, and tree ensembles) shared a critical limitation: they could not learn representations directly from raw sensory inputs. Before any classifier could run, human domain specialists had to hand-engineer explicit mathematical pipelines $\phi(x)$ to convert raw pixels, audio waveforms, or text into fixed numeric vectors:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Scale-Invariant Feature Transform (SIFT --- Lowe, 2004)~\cite{lowe2004distinctive}:} Detects distinctive image keypoints invariant to scale by blurring a grayscale image $I(x, y)$ with Gaussian filters $G(x, y, \sigma) = \frac{1}{2\pi\sigma^2}\exp\!\big(-(x^2 + y^2)/(2\sigma^2)\big)$ across consecutive blur widths $\sigma$ and $k\sigma$ ($k > 1$) and taking their Difference-of-Gaussians (DoG):
+  \begin{equation}
+    D(x, y, \sigma) = \big(G(x, y, k\sigma) - G(x, y, \sigma)\big) * I(x, y),
+  \end{equation}
+  where $(x,y)$ are pixel coordinates and $*$ denotes 2D spatial convolution. Extrema of $D(x, y, \sigma)$ pinpoint keypoints across image sizes; aligning to the dominant edge direction and binning local gradient strengths over a $4 \times 4$ spatial grid of $8$ angle bins produces SIFT's hand-crafted $128$-dimensional vector $\phi_{\text{SIFT}} \in \mathbb{R}^{128}$.
+  \item \textbf{Histograms of Oriented Gradients (HOG --- Dalal \& Triggs, 2005)~\cite{dalal2005histograms}:} Measures local brightness edges by taking horizontal and vertical pixel differences $g_x(x,y) = I(x+1,y) - I(x-1,y)$ and $g_y(x,y) = I(x,y+1) - I(x,y-1)$, converting them into edge strength $m$ and edge angle $\theta$, and contrast-normalizing the resulting cell histogram vector $v$:
+  \begin{gather}
+    m(x, y) = \sqrt{g_x(x,y)^2 + g_y(x,y)^2}, \qquad \theta(x, y) = \operatorname{atan2}\big(g_y(x,y),\, g_x(x,y)\big), \\
+    v_{\text{norm}} = \frac{v}{\sqrt{\|v\|_2^2 + \epsilon^2}},
+  \end{gather}
+  where $\epsilon > 0$ prevents division by zero on flat regions, $\operatorname{atan2}(g_y, g_x)$ gives the full $360^\circ$ directional angle of edge vector $(g_x, g_y)$, and normalized block vector $v_{\text{norm}}$ keeps pedestrian or object silhouettes stable under changing illumination.
+  \item \textbf{Mel-Frequency Cepstral Coefficients (MFCCs --- Davis \& Mermelstein, 1980)~\cite{davis1980comparison}:} For speech recognition, engineers warped physical frequency $f$ (in Hertz) onto the human-auditory \textbf{Mel scale}, summed short-time Fourier spectrum energy $S_m$ inside $M$ overlapping triangular Mel filters, and applied a Discrete Cosine Transform (DCT) to decorrelate log-energies into $K$ cepstral coefficients $c_k$:
+  \begin{equation}
+    \mathrm{Mel}(f) = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right), \qquad c_k = \sum_{m=1}^{M} \log(S_m)\, \cos\!\left(\frac{\pi k (m - 0.5)}{M}\right),
+  \end{equation}
+  capturing the smooth vocal-tract resonance shape while discarding raw waveform phase noise.
+  \item \textbf{Term Frequency--Inverse Document Frequency (TF-IDF --- Sp\"arck Jones, 1972; Salton \& Buckley, 1988)~\cite{sparckjones1972statistical,salton1988term}:} For text search and classification, engineers turned each document $d$ in a corpus $C$ of $|C|$ total documents into a sparse vocabulary vector whose entry for word $t$ multiplies local count by global rarity:
+  \begin{equation}
+    \mathrm{tf\text{-}idf}(t, d, C) = \mathrm{tf}(t, d) \cdot \log\!\left(\frac{|C|}{1 + |\{d' \in C : t \in d'\}|}\right),
+  \end{equation}
+  where $\mathrm{tf}(t, d)$ measures how often term $t$ appears in document $d$ and $|\{d' \in C : t \in d'\}|$ counts how many documents contain $t$ ($+1$ smoothing prevents zero denominators)---down-weighting ubiquitous filler words such as \textit{``the''} while boosting topical keywords.
+\end{itemize}
+Just as deterministic search (I) reached its zenith with IBM Deep Blue on the chessboard, feature-engineered supervised statistical learning (II) culminated in a second historic televised showdown in 2011---\textbf{IBM Watson}---which directly applied supervised feature extraction and Logistic Regression to the open-domain natural language riddles that had defeated both ELIZA and Deep Blue.
 
 \subsection{IBM Watson and \textit{Jeopardy!} (2011)}
 
@@ -605,10 +629,10 @@ In February 2011, IBM's \textbf{Watson} system (led by Principal Investigator Da
 
 Unlike chess, \textit{Jeopardy!} clues demand open-domain question answering over complex natural language rife with puns, double entendres, rhyming clues, and multi-hop relational constraints. Before building Watson, IBM tested traditional \textbf{Symbolic AI (I)} question-answering pipelines that parsed questions into formal logical queries over structured knowledge bases; those rule-based systems failed on \textit{Jeopardy!} because natural language phrasing rarely maps cleanly onto rigid ontology schemas, structured databases covered only a small fraction of encyclopedia trivia, and deterministic logic outputs binary truth values ($\mathrm{True}/\mathrm{False}$) rather than the calibrated probabilities needed to decide whether buzzing in risks losing money.
 
-Watson overcame this barrier by recasting question answering as a \textbf{Supervised Statistical Machine Learning (II)} problem through the \textbf{DeepQA (Deep Question Answering)} architecture, running offline on 90 IBM Power 750 servers (2,880 IBM POWER7 processor cores and 15 terabytes of RAM holding 200 million pages of unstructured and structured reference text). Crucially, although DeepQA used linguistic parsers and knowledge graphs inside its pipeline, no rule or knowledge base made the final decision; instead, every linguistic and database module served strictly as a \textbf{numerical feature extractor} $\phi_k(q, c) \in \mathbb{R}$ feeding a supervised classifier:
+Watson overcame this barrier by recasting question answering as a \textbf{Supervised Statistical Machine Learning (II)} problem through the \textbf{DeepQA (Deep Question Answering)} architecture, running offline on 90 IBM Power 750 servers (2,880 IBM POWER7 processor cores and 15 terabytes of Random-Access Memory [RAM] holding 200 million pages of unstructured and structured reference text). Crucially, although DeepQA used linguistic parsers and knowledge graphs inside its pipeline, no rule or knowledge base made the final decision; instead, every linguistic and database module served strictly as a \textbf{numerical feature extractor} $\phi_k(q, c) \in \mathbb{R}$ feeding a supervised classifier:
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Question Analysis \& Candidate Recall:} Dependency parsers and predicate-argument analyzers identified the clue's \textbf{Focus} and \textbf{Lexical Answer Type} (e.g., person, city, or year), while search engines (Indri, Apache Lucene), knowledge-graph queries (SPARQL over DBpedia and YAGO), and lexical frames (PRISMATIC) generated $100$--$500$ candidate answers $c_i$ per clue $q$ with high recall (over $85\%$ of correct answers appeared somewhere in the candidate list, alongside hundreds of wrong candidates).
-  \item \textbf{Hand-Engineered Feature Extraction ($\phi(q, c_i) \in \mathbb{R}^{500+}$):} More than 100 independent annotators evaluated each clue-candidate pair $(q, c_i)$ to produce over $M > 500$ continuous feature scores $x_k(q, c_i)$---including TF-IDF and BM25 passage overlap, syntactic dependency tree alignment, taxonomic type-matching scores in WordNet/YAGO, and temporal or geospatial distance checks.
+  \item \textbf{Question Analysis \& Candidate Recall:} Dependency parsers and predicate-argument analyzers identified the clue's \textbf{Focus} and \textbf{Lexical Answer Type} (e.g., person, city, or year), while search engines (Indri, Apache Lucene), knowledge-graph queries (SPARQL Protocol and RDF Query Language over DBpedia and Yet Another Great Ontology [YAGO]), and lexical frames (PRISMATIC) generated $100$--$500$ candidate answers $c_i$ per clue $q$ with high recall (over $85\%$ of correct answers appeared somewhere in the candidate list, alongside hundreds of wrong candidates).
+  \item \textbf{Hand-Engineered Feature Extraction ($\phi(q, c_i) \in \mathbb{R}^{500+}$):} More than 100 independent annotators evaluated each clue-candidate pair $(q, c_i)$ to produce over $M > 500$ continuous feature scores $x_k(q, c_i)$---including TF-IDF and Best Matching 25 (BM25) passage overlap, syntactic dependency tree alignment, taxonomic type-matching scores in WordNet/YAGO, and temporal or geospatial distance checks.
   \item \textbf{Supervised Training on Labeled Historical Clues:} Rather than humans hand-coding rules or manually tuning weights (as in Deep Blue), IBM constructed a supervised training set of tens of thousands of historical \textit{Jeopardy!} clues paired with hundreds of candidate answers per clue, labeled $y_i \in \{0, 1\}$ ($1$ if $c_i$ was the official correct answer, $0$ otherwise). DeepQA fit a hierarchical stack of \textbf{$L_1/L_2$-regularized Logistic Regression classifiers} via Empirical Risk Minimization to learn the feature weights $\beta_1, \dots, \beta_M$:
   \begin{equation}
     P(y_i = 1 \mid q, c_i) = \sigma\!\left(\sum_{k=1}^{M} \beta_k x_k(q, c_i) + \beta_0\right), \quad \sigma(z) = \frac{1}{1 + e^{-z}}.
@@ -635,9 +659,9 @@ Following Warren McCulloch and Walter Pitts's 1943 binary threshold neuron~\cite
   \label{fig:perceptron}
 \end{figure}
 
-Mathematically, for an input feature vector $x \in \mathbb{R}^d$, weight vector $w \in \mathbb{R}^d$, and scalar bias $b \in \mathbb{R}$, the Perceptron computes a linear pre-activation $z = w^\top x + b$ followed by a Heaviside step activation (Figure~\ref{fig:perceptron}):
+Mathematically, for an input feature vector $x \in \mathbb{R}^d$, weight vector $w \in \mathbb{R}^d$, and scalar bias $b \in \mathbb{R}$, the Perceptron computes a linear pre-activation $z = w^\top x + b$ followed by a Heaviside step activation $\Theta(\cdot)$ (Figure~\ref{fig:perceptron}):
 \begin{equation}
-  \hat{y} = f(w^\top x + b) = \begin{cases}
+  \hat{y} = \Theta(w^\top x + b) = \begin{cases}
     1 & \text{if } \sum_{i=1}^d w_i x_i + b > 0, \\
     0 & \text{otherwise.}
   \end{cases}
@@ -646,13 +670,13 @@ Given a labeled training pair $(x, y)$ with $y \in \{0, 1\}$, the \textbf{Percep
 \begin{equation}
   w \leftarrow w + \eta (y - \hat{y}) x, \qquad b \leftarrow b + \eta (y - \hat{y}),
 \end{equation}
-where $\eta > 0$ is the learning rate. Novikoff (1962) proved the \textbf{Perceptron Convergence Theorem}: if the training dataset is \textit{linearly separable} with margin $\gamma > 0$ and bounded norm $\|x\| \le R$, the Perceptron algorithm is guaranteed to converge to a zero-error separating hyperplane in at most $(R / \gamma)^2$ updates.
+where $\eta > 0$ is the learning rate. Novikoff (1962) proved the \textbf{Perceptron Convergence Theorem}: if the training dataset is \textit{linearly separable} with margin $\gamma > 0$ and bounded norm $\|x\|_2 \le R$, the Perceptron algorithm is guaranteed to converge to a zero-error separating hyperplane in at most $(R / \gamma)^2$ updates.
 
 However, in 1969, Marvin Minsky and Seymour Papert published their influential book \textit{Perceptrons: An Introduction to Computational Geometry}~\cite{minsky1969perceptrons}. They demonstrated that single-layer perceptrons are restricted to half-space linear decision boundaries $\{x \in \mathbb{R}^d : w^\top x + b = 0\}$ and therefore cannot represent fundamental non-linear boolean predicates such as \textbf{Exclusive OR (XOR)} (which outputs $1$ only when its two binary inputs differ):
 \[
   \mathrm{XOR}(0,0)=0, \quad \mathrm{XOR}(1,1)=0, \quad \mathrm{XOR}(0,1)=1, \quad \mathrm{XOR}(1,0)=1.
 \]
-To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \le 0$ and $w_1 + w_2 + b \le 0$, whereas $\hat{y}(1,0)=1$ and $\hat{y}(0,1)=1$ require $w_1 + b > 0$ and $w_2 + b > 0$. Summing the latter two inequalities yields $w_1 + w_2 + 2b > 0$, which directly contradicts $w_1 + w_2 + b \le 0$ when $b \le 0$. Constructively, a single hidden layer with two threshold units resolves this topological obstruction by mapping $(x_1, x_2)$ to $h_1 = f(x_1 + x_2 - 0.5)$ (\texttt{OR}) and $h_2 = f(x_1 + x_2 - 1.5)$ (\texttt{AND}), after which a second linear layer computes $\mathrm{XOR}(x_1, x_2) = f(h_1 - h_2 - 0.5)$. Because an effective gradient-based algorithm for learning hidden-layer weights from data was not yet widely known, Minsky and Papert's critique dried up neural network funding for over a decade---delaying the neural alternative until general multi-layer optimization emerged.
+To have $\hat{y}(0,0)=0$ and $\hat{y}(1,1)=0$, a linear classifier requires $b \le 0$ and $w_1 + w_2 + b \le 0$, whereas $\hat{y}(1,0)=1$ and $\hat{y}(0,1)=1$ require $w_1 + b > 0$ and $w_2 + b > 0$. Summing the latter two inequalities yields $w_1 + w_2 + 2b > 0$, which directly contradicts $w_1 + w_2 + b \le 0$ when $b \le 0$. Constructively, a single hidden layer with two threshold units resolves this topological obstruction by mapping $(x_1, x_2)$ to $h_1 = \Theta(x_1 + x_2 - 0.5)$ (\texttt{OR}) and $h_2 = \Theta(x_1 + x_2 - 1.5)$ (\texttt{AND}), after which a second linear layer computes $\mathrm{XOR}(x_1, x_2) = \Theta(h_1 - h_2 - 0.5)$. Because an effective gradient-based algorithm for learning hidden-layer weights from data was not yet widely known, Minsky and Papert's critique dried up neural network funding for over a decade---delaying the neural alternative until general multi-layer optimization emerged.
 
 \subsection{Gradient Descent and Backpropagation (1986)}
 
@@ -669,32 +693,104 @@ Consider an $L$-layer feed-forward network where layer $l \in \{1, \dots, L\}$ t
 \begin{equation}
   z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}, \qquad a^{(l)} = \sigma(z^{(l)}), \qquad a^{(0)} = x.
 \end{equation}
-Given a differentiable scalar loss $\mathcal{L}(a^{(L)}, y)$ and $P$ total parameters $\theta$, finite-difference perturbation or forward-mode differentiation requires $O(P)$ forward evaluations per gradient step---intractable when $P \sim 10^6$ to $10^{12}$. \textbf{Backpropagation} (reverse-mode automatic differentiation) instead computes $\nabla_\theta \mathcal{L}$ in a single backward sweep whose cost is within a small constant factor of one forward pass, $O(\text{forward pass})$ (Figure~\ref{fig:backprop}). Defining the backpropagated error signal $\delta^{(l)} \equiv \nabla_{z^{(l)}} \mathcal{L}$, the multivariable chain rule yields the exact recurrence:
+Given a differentiable scalar loss $\mathcal{L}(a^{(L)}, y)$ measuring prediction error and $P$ total parameters $\theta = (\theta_1, \dots, \theta_P)$, we need the \textbf{gradient} $\nabla_\theta \mathcal{L} \equiv \big(\frac{\partial \mathcal{L}}{\partial \theta_1}, \dots, \frac{\partial \mathcal{L}}{\partial \theta_P}\big)^\top$: the vector collecting how sensitive loss $\mathcal{L}$ is to a tiny nudge in every weight (pointing uphill, so stepping in $-\nabla_\theta \mathcal{L}$ lowers error). Nudging one weight at a time via finite differences requires $O(P)$ forward evaluations per step---intractable when $P \sim 10^6$ to $10^{12}$. \textbf{Backpropagation} instead computes $\nabla_\theta \mathcal{L}$ in a single backward sweep whose cost matches one forward pass, $O(\text{forward pass})$ (Figure~\ref{fig:backprop}).
+
+Recall the elementary \textbf{calculus chain rule}: when one quantity depends on another through an intermediate step ($y = g(u)$ with $u = h(x)$), the end-to-end rate of change simply multiplies the local slopes, $\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$. Backpropagation applies this same rule layer by layer from the output $L$ back toward the input, using two compact vector operators: the \textbf{gradient} $\nabla_u \mathcal{L}$ (sensitivity of $\mathcal{L}$ to vector $u$) and the \textbf{element-wise (Hadamard) product $\odot$}, which multiplies two same-sized vectors coordinate by coordinate, $(u \odot v)_i = u_i v_i$ (as opposed to matrix multiplication), alongside transpose $(\cdot)^\top$. Defining each layer's local error signal $\delta^{(l)} \equiv \nabla_{z^{(l)}} \mathcal{L}$ (how much nudging layer $l$'s pre-activation $z^{(l)}$ changes final loss), the chain rule yields:
 \begin{align}
   \delta^{(L)} &= \nabla_{a^{(L)}} \mathcal{L} \odot \sigma'(z^{(L)}), \\
   \delta^{(l)} &= \left((W^{(l+1)})^\top \delta^{(l+1)}\right) \odot \sigma'(z^{(l)}) \quad \text{for } l = L-1, \dots, 1, \\
-  \frac{\partial \mathcal{L}}{\partial W^{(l)}} &= \delta^{(l)} (a^{(l-1)})^\top, \qquad \frac{\partial \mathcal{L}}{\partial b^{(l)}} = \delta^{(l)}.
+  \frac{\partial \mathcal{L}}{\partial W^{(l)}} &= \delta^{(l)} (a^{(l-1)})^\top, \qquad \frac{\partial \mathcal{L}}{\partial b^{(l)}} = \delta^{(l)},
 \end{align}
-For example, in a 2-layer smooth network solving XOR with logistic activations $\sigma(z) = (1+e^{-z})^{-1}$ and squared loss $\mathcal{L} = \frac{1}{2}(\hat{y} - y)^2$, the output sensitivity $\delta^{(2)} = (\hat{y} - y)\,\hat{y}(1 - \hat{y})$ propagates backward through $W^{(2)}$ to adjust the hidden-layer hyperplane weights via $\delta^{(1)} = ((W^{(2)})^\top \delta^{(2)}) \odot a^{(1)} \odot (1 - a^{(1)})$, automatically discovering the linearly separable hidden representation.
+where $\sigma'(z^{(l)})$ is the local slope (derivative) of activation $\sigma$ at layer $l$. Conceptually, $\odot\,\sigma'(z^{(l)})$ scales each neuron's error by its activation slope, $(W^{(l+1)})^\top \delta^{(l+1)}$ routes downstream layer-$(l+1)$ errors back along incoming connections, and $\delta^{(l)} (a^{(l-1)})^\top$ yields the gradient table $\frac{\partial \mathcal{L}}{\partial W^{(l)}}$ for every weight matrix entry. For example, in a 2-layer smooth network solving XOR with logistic activations $\sigma(z) = (1+e^{-z})^{-1}$ and squared loss $\mathcal{L} = \frac{1}{2}(\hat{y} - y)^2$, the output sensitivity $\delta^{(2)} = (\hat{y} - y)\,\hat{y}(1 - \hat{y})$ propagates backward through $W^{(2)}$ to adjust the hidden-layer hyperplane weights via $\delta^{(1)} = ((W^{(2)})^\top \delta^{(2)}) \odot a^{(1)} \odot (1 - a^{(1)})$, automatically discovering the linearly separable hidden representation.
 
 However, passing gradients backward across many layers reveals why early deep sigmoid networks stalled: because each layer multiplies the incoming error signal by the activation slope $\sigma'(z^{(l)})$ and $(W^{(l+1)})^\top$, and the logistic sigmoid slope satisfies $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \le 0.25$ everywhere (approaching $0$ whenever activations saturate near $0$ or $1$), multiplying factors smaller than $0.25$ across $L$ layers shrinks early-layer gradients exponentially (e.g., $0.25^{10} < 10^{-6}$)---\textbf{Vanishing Gradients}---while oversized weights cause the product to blow up (\textbf{Exploding Gradients}).
 
-Once exact gradients are computed, \textbf{Stochastic Gradient Descent (SGD)} updates all parameters over mini-batches $\mathcal{B} \subset \mathcal{D}$ with gradient estimate $g_t = \frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} \nabla_\theta \mathcal{L}(f_\theta(x_i), y_i)$ via $\theta_{t+1} = \theta_t - \eta g_t$. In ill-conditioned loss landscapes where curvature differs sharply across parameter directions, adaptive optimizers such as \textbf{Adam} (Adaptive Moment Estimation; Kingma \& Ba, 2015~\cite{kingma2014adam}) maintain exponential moving averages of the first and second moments with bias correction:
+Once exact gradients are computed, \textbf{Stochastic Gradient Descent (SGD)} steps all weights downhill over a mini-batch $\mathcal{B} \subset \mathcal{D}$ using average gradient $g_t = \frac{1}{|\mathcal{B}|} \sum_{i \in \mathcal{B}} \nabla_\theta \mathcal{L}(f_\theta(x_i), y_i)$ via $\theta_{t+1} = \theta_t - \eta g_t$ (with step-size learning rate $\eta > 0$). Where loss valleys are steep in one direction and flat in another, \textbf{Adam} (Adaptive Moment Estimation; Kingma \& Ba, 2015~\cite{kingma2014adam}) maintains exponentially decayed moving averages of the gradient $m_t$ and coordinate-wise squared gradient $v_t$ (where $g_t^{\odot 2} = g_t \odot g_t$ squares each parameter's gradient independently), with decay knobs $\beta_1, \beta_2 \in [0,1)$ and bias-correction factors $1/(1-\beta_k^t)$:
 \begin{align}
   m_t &= \beta_1 m_{t-1} + (1 - \beta_1) g_t, \qquad v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^{\odot 2}, \\
-  \hat{m}_t &= \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t}, \qquad \theta_{t+1} = \theta_t - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}.
+  \hat{m}_t &= \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t}, \qquad \theta_{t+1} = \theta_t - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon},
 \end{align}
+where $\epsilon > 0$ (e.g., $10^{-8}$) prevents division by zero and dividing by $\sqrt{\hat{v}_t}$ rescales each parameter's step size automatically.
 
 \paragraph{How Perceptron Layers, Softmax, Cross-Entropy Loss, Backpropagation, and Adam Connect End-to-End.}
 Every modern classifier and Large Language Model runs the same five-step training loop on each mini-batch:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Stacked Perceptron Projections $\rightarrow$ Logits:} Hidden layers stack differentiable perceptron units ($z = W x + b$ followed by smooth activations such as ReLU, GELU, or SiLU), and a final linear output head projects the top representation into unnormalized class or vocabulary scores (\textbf{logits}) $z \in \mathbb{R}^{K}$.
+  \item \textbf{Stacked Perceptron Projections $\rightarrow$ Logits:} Hidden layers stack differentiable perceptron units ($z = W x + b$ followed by nonlinear activations such as ReLU, GELU, or SiLU; Figure~\ref{fig:activations}), and a final linear output head projects the top representation into unnormalized class or vocabulary scores (\textbf{logits}) $z \in \mathbb{R}^{K}$.
   \item \textbf{Softmax Probabilities:} Softmax turns logits into a valid probability distribution summing to $1$: $p_k = \mathrm{softmax}(z)_k = \frac{\exp(z_k)}{\sum_{j=1}^{K} \exp(z_j)}$.
-  \item \textbf{Cross-Entropy Loss and the Clean Error Signal:} Given true target index $y$, \textbf{Cross-Entropy Loss} minimizes negative log-likelihood $\mathcal{L}_{\text{CE}}(z, y) = -\log p_y$. Because the logarithm in cross-entropy cancels the exponential in softmax, its output gradient collapses to the remarkably simple residual $\frac{\partial \mathcal{L}_{\text{CE}}}{\partial z} = p - e_y$ (\textit{predicted probability minus true one-hot indicator})---never saturating when confident wrong predictions occur.
+  \item \textbf{Cross-Entropy Loss and the Clean Error Signal:} Given true target index $y$ with one-hot target indicator vector $e_y$, \textbf{Cross-Entropy Loss} minimizes negative log-likelihood $\mathcal{L}_{\text{CE}}(z, y) = -\log p_y$. Because the logarithm in cross-entropy cancels the exponential in softmax, its output gradient collapses to the remarkably simple residual $\frac{\partial \mathcal{L}_{\text{CE}}}{\partial z} = p - e_y$ (\textit{predicted probability minus true one-hot indicator})---never saturating when confident wrong predictions occur.
   \item \textbf{Backpropagation:} Reverse-mode autodiff (Werbos, 1974; Rumelhart et al., 1986) propagates $(p - e_y)$ backward via the chain rule to compute parameter gradients $g_t = \nabla_\theta \mathcal{L}_{\text{CE}}$ across every layer.
-  \item \textbf{Adam / AdamW Gradient Descent Update:} Adam (and its decoupled weight-decay variant \textbf{AdamW}) uses the smoothed momentum $\hat{m}_t$ and inverse-RMS curvature scaling $1/(\sqrt{\hat{v}_t} + \epsilon)$ to take well-conditioned parameter steps across millions to trillions of weights.
+  \item \textbf{Adam / AdamW Gradient Descent Update:} Adam (and its decoupled weight-decay variant \textbf{AdamW}) uses the smoothed momentum $\hat{m}_t$ and inverse Root Mean Square (RMS) curvature scaling $1/(\sqrt{\hat{v}_t} + \epsilon)$ to take well-conditioned parameter steps across millions to trillions of weights.
 \end{enumerate}
 With this complete mathematical training loop established in the late 1980s (and later refined with Adam in 2015), the remaining question was why deep networks required twenty-six years after 1986 to overtake feature-engineered statistical models.
+
+\paragraph{Modern Activation Functions: ReLU, GELU, and SiLU.}
+Why replace the classic 1986 logistic sigmoid with \textbf{ReLU}, \textbf{GELU}, or \textbf{SiLU} between perceptron layers? Each activation applies a scalar nonlinearity $y = \sigma(x)$ coordinate-by-coordinate so stacked layers can bend decision boundaries instead of collapsing into a single linear matrix product (Figure~\ref{fig:activations}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{ReLU (Rectified Linear Unit):} $y = \max(0, x)$ zeroes out negative inputs and passes positive inputs unchanged with constant slope $1$, curing positive-side vanishing gradients---at the cost of a sharp corner at $x=0$ and zero gradient whenever $x < 0$ (``dead neurons'').
+  \item \textbf{GELU (Gaussian Error Linear Unit; Hendrycks \& Gimpel, 2016):} $y = x \cdot \Phi(x) \approx 0.5\,x\,\big(1 + \tanh(\sqrt{2/\pi}(x + 0.044715 x^3))\big)$, where $\Phi(x)$ is the standard Gaussian cumulative distribution function (how likely a random Gaussian draw lies below $x$). Rather than cutting off sharply at $x=0$, GELU weights inputs smoothly by percentile, producing a gentle negative dip before saturating smoothly toward $0$---making it standard in GPT-2, GPT-3, and BERT Transformers.
+  \item \textbf{SiLU / Swish (Sigmoid Linear Unit; Ramachandran et al., 2017):} $y = x \cdot \sigma(x) = \frac{x}{1 + e^{-x}}$ multiplies $x$ by its own smooth logistic gate $\sigma(x) \in (0, 1)$, creating a smooth, non-monotonic curve everywhere differentiable at $x=0$; paired with multiplicative gating in a Swish-Gated Linear Unit (\textbf{SwiGLU}), SiLU powers LLaMA, Mistral, Gemma, and DeepSeek Transformers.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    >=Stealth,
+    scale=0.92,
+    transform shape,
+    ptitle/.style={font=\scriptsize\bfseries\sffamily, text=acmblue},
+    psub/.style={font=\tiny\sffamily, text=slate},
+    tick/.style={font=\tiny\sffamily, text=slate}
+  ]
+    % Panel 1: ReLU
+    \begin{scope}[xshift=0cm, x=0.62cm, y=0.62cm]
+      \node[ptitle] at (0, 4.35) {ReLU: $y = \max(0, x)$};
+      \draw[gray!20, very thin] (-3,-1) grid (3,3);
+      \draw[->, slate, thick] (-3.3, 0) -- (3.4, 0) node[right, tick] {$x$};
+      \draw[->, slate, thick] (0, -0.9) -- (0, 3.35) node[above, tick] {$y$};
+      \foreach \xt in {-2,-1,1,2} \draw[slate] (\xt, 0.1) -- (\xt, -0.1) node[below, tick] {\xt};
+      \foreach \yt in {1,2,3} \draw[slate] (0.1, \yt) -- (-0.1, \yt) node[left, tick] {\yt};
+      \draw[domain=-3:0, samples=10, very thick, accentblue] plot (\x, {0});
+      \draw[domain=0:3, samples=10, very thick, accentblue] plot (\x, {\x});
+      \fill[accentblue] (0, 0) circle (2pt);
+      \node[psub, align=center] (rnote) at (-1.85, 1.35) {Sharp corner\\at $(0,0)$};
+      \draw[->, slate, thin] (rnote.south east) -- (-0.12, 0.12);
+    \end{scope}
+
+    % Panel 2: GELU
+    \begin{scope}[xshift=5.2cm, x=0.62cm, y=0.62cm]
+      \node[ptitle] at (0, 4.35) {GELU: $y = x\,\Phi(x)$};
+      \draw[gray!20, very thin] (-3,-1) grid (3,3);
+      \draw[->, slate, thick] (-3.3, 0) -- (3.4, 0) node[right, tick] {$x$};
+      \draw[->, slate, thick] (0, -0.9) -- (0, 3.35) node[above, tick] {$y$};
+      \foreach \xt in {-2,-1,1,2} \draw[slate] (\xt, 0.1) -- (\xt, -0.1) node[below, tick] {\xt};
+      \foreach \yt in {1,2,3} \draw[slate] (0.1, \yt) -- (-0.1, \yt) node[left, tick] {\yt};
+      \draw[domain=-3:0, samples=5, gray!55, dashed, thick] plot (\x, {0});
+      \draw[domain=0:3, samples=5, gray!55, dashed, thick] plot (\x, {\x});
+      \draw[domain=-3:3, samples=81, very thick, accentblue] plot (\x, {0.5*\x*(1 + (exp(2*0.79788456*(\x + 0.044715*\x*\x*\x)) - 1)/(exp(2*0.79788456*(\x + 0.044715*\x*\x*\x)) + 1))});
+      \node[psub, align=center] (gnote) at (-1.85, 1.35) {Gentle dip\\below $0$};
+      \draw[->, slate, thin] (gnote.south) -- (-0.80, -0.22);
+      \node[psub, right] at (0.3, 2.75) {\color{gray!70}-- ReLU ref.};
+    \end{scope}
+
+    % Panel 3: SiLU / Swish
+    \begin{scope}[xshift=10.4cm, x=0.62cm, y=0.62cm]
+      \node[ptitle] at (0, 4.35) {SiLU: $y = x\,\sigma(x)$};
+      \draw[gray!20, very thin] (-3,-1) grid (3,3);
+      \draw[->, slate, thick] (-3.3, 0) -- (3.4, 0) node[right, tick] {$x$};
+      \draw[->, slate, thick] (0, -0.9) -- (0, 3.35) node[above, tick] {$y$};
+      \foreach \xt in {-2,-1,1,2} \draw[slate] (\xt, 0.1) -- (\xt, -0.1) node[below, tick] {\xt};
+      \foreach \yt in {1,2,3} \draw[slate] (0.1, \yt) -- (-0.1, \yt) node[left, tick] {\yt};
+      \draw[domain=-3:0, samples=5, gray!55, dashed, thick] plot (\x, {0});
+      \draw[domain=0:3, samples=5, gray!55, dashed, thick] plot (\x, {\x});
+      \draw[domain=-3:3, samples=81, very thick, green!55!black] plot (\x, {\x / (1 + exp(-\x))});
+      \node[psub, align=center] (snote) at (-1.85, 1.35) {Smooth dip\\below $0$};
+      \draw[->, slate, thin] (snote.south) -- (-1.30, -0.32);
+      \node[psub, right] at (0.3, 2.75) {\color{gray!70}-- ReLU ref.};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{2D $(x, y)$ coordinate graphs comparing three standard hidden-layer activation functions: ReLU ($\max(0,x)$), GELU ($x\,\Phi(x)$), and SiLU / Swish ($x\,\sigma(x)$), with ReLU shown as a dashed gray reference behind GELU and SiLU.}
+  \label{fig:activations}
+\end{figure}
 
 \subsection{AlexNet (2012) and How Unsupervised/Self-Supervised Learning Overtook Supervised Learning}
 
@@ -730,15 +826,21 @@ The paradigm shift that unlocked modern Foundation Models was the transition fro
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Data IS the Supervision Signal:} Instead of requiring external human labels $y$, self-supervised learning masks, corrupts, or pairs portions of the raw input $x$ and trains the network to predict or align the missing structure across three principal formulations:
   \begin{enumerate}[leftmargin=1.5em]
-    \item \textbf{Causal Autoregressive Modeling (GPT family):} Factorizing the joint sequence probability via the chain rule and predicting each next token from its causal prefix:
+    \item \textbf{Causal Autoregressive Modeling (Causal Language Modeling [CLM], GPT family):} Factorizing the joint sequence probability via the chain rule and predicting each next token from its causal prefix:
     \begin{equation}
       \mathcal{L}_{\mathrm{CLM}}(\theta) = -\sum_{t=1}^{T} \log P_\theta(x_t \mid x_1, x_2, \dots, x_{t-1}).
     \end{equation}
-    \item \textbf{Masked Modeling (BERT / MAE):} Corrupting a random subset $\mathcal{M} \subset \{1, \dots, T\}$ of tokens or image patches and reconstructing them from bidirectional context $x_{\setminus \mathcal{M}}$ via $\mathcal{L}_{\mathrm{MLM}}(\theta) = -\sum_{t \in \mathcal{M}} \log P_\theta(x_t \mid x_{\setminus \mathcal{M}})$.
-    \item \textbf{Contrastive Learning (SimCLR / CLIP):} Pulling representations $(z_i, z_i^+)$ of positive pairs (augmented views or matching image--text pairs) together while pushing apart $K-1$ negative distractors via the \textbf{InfoNCE} objective:
+    \item \textbf{Masked Modeling (Masked Language Modeling [MLM] --- Bidirectional Encoder Representations from Transformers [BERT] / Masked Autoencoders [MAE]):} Picks a random subset $\mathcal{M} \subset \{1, \dots, T\}$ of masked indices out of $T$ positions and reconstructs them via $\mathcal{L}_{\mathrm{MLM}}(\theta) = -\sum_{t \in \mathcal{M}} \log P_\theta(x_t \mid x_{\setminus \mathcal{M}})$, where the set-difference subscript $\setminus \mathcal{M}$ denotes ``all positions except $\mathcal{M}$'' (so $x_{\setminus \mathcal{M}}$ is the remaining unmasked surrounding context).
+    \item \textbf{Contrastive Learning (Simple Framework for Contrastive Learning [SimCLR] / Contrastive Language--Image Pre-training [CLIP]):} Trains the model like a $K$-way multiple-choice matching game without human labels: given an anchor feature vector $z_i$ (for example, a photo's embedding) and its true matching partner $z_i^+$ (where superscript $+$ labels the \textit{positive} match---such as another crop of the same photo or its matching caption), the model must identify $z_i^+$ out of a batch of $K$ candidates $\{z_1, \dots, z_K\}$ containing that $1$ true match plus $K - 1$ unrelated distractors via the \textbf{Information Noise-Contrastive Estimation (InfoNCE)} loss:
     \begin{equation}
-      \mathcal{L}_{\mathrm{InfoNCE}} = -\log \frac{\exp(\mathrm{sim}(z_i, z_i^+) / \tau)}{\sum_{j=1}^K \exp(\mathrm{sim}(z_i, z_j) / \tau)}.
+      \mathcal{L}_{\mathrm{InfoNCE}} = -\log \frac{\exp\!\big(\mathrm{sim}(z_i, z_i^+) / \tau\big)}{\sum_{j=1}^K \exp\!\big(\mathrm{sim}(z_i, z_j) / \tau\big)},
     \end{equation}
+    where:
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+      \item $\mathrm{sim}(u, v) = \frac{u^\top v}{\|u\|_2 \|v\|_2} \in [-1, +1]$ is \textbf{cosine similarity} (scoring $1$ when two vectors point in the same direction and $0$ when unrelated);
+      \item $\tau > 0$ is a \textbf{temperature knob} (e.g., $\tau = 0.07$) that magnifies small similarity differences before exponentiating via $\exp(x) = e^x$;
+      \item the fraction turns similarities into a \textbf{Softmax multiple-choice probability} in $(0, 1)$ over all $K$ candidates ($1$ true match $z_i^+$ plus $K - 1$ mismatched items), so minimizing $-\log(\text{probability})$ drives error toward $0$ when the true match scores highest and penalizes wrong matches.
+    \end{itemize}
   \end{enumerate}
   \item \textbf{Breaking the Data Ceiling ($10^6 \rightarrow 10^{13}$ Tokens):} Because raw text, code, audio, and video exist in virtually limitless supply across the global internet without human annotation, self-supervised models scaled from millions of labeled examples to tens of trillions of tokens.
   \item \textbf{Rich Generative World Models:} Accurately predicting the next token in a complex mystery novel or software repository requires the neural network to implicitly compress syntax, semantics, causal world knowledge, and reasoning into its hidden weights---allowing a single pretrained foundation model to overtake bespoke supervised models across hundreds of downstream tasks via zero-shot or few-shot prompting.
@@ -758,24 +860,233 @@ During the 2010s, four foundational neural paradigms specialized across spatial,
 \end{figure}
 
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Convolutional Neural Networks (CNNs --- LeCun et al., 1989/1998)~\cite{lecun1998gradient}:} Designed for grid-structured signals, a 2D convolutional layer slides a bank of learnable filter kernels $K \in \mathbb{R}^{k \times k \times C_{\text{in}}}$ across an input tensor $I \in \mathbb{R}^{H \times W \times C_{\text{in}}}$:
+  \item \textbf{Convolutional Neural Networks (CNNs --- LeCun et al., 1989/1998)~\cite{lecun1998gradient}:} Designed for grid-structured signals such as images, a 2D convolutional layer acts like a small $k \times k$ sliding stencil (for example, an edge detector) dragged across an input image array $I$ of height $H$, width $W$, and $C_{\text{in}}$ input channels (such as $C_{\text{in}} = 3$ for Red, Green, Blue color planes, written $I \in \mathbb{R}^{H \times W \times C_{\text{in}}}$). Using $C_{\text{out}}$ different learned filter stencils packed into $K \in \mathbb{R}^{k \times k \times C_{\text{in}} \times C_{\text{out}}}$, each output grid pixel $S(i, j, c_{\text{out}})$ multiplies overlapping entries and sums them up (Figure~\ref{fig:cnn_conv}):
   \begin{equation}
+    \label{eq:cnn_conv}
     S(i, j, c_{\text{out}}) = \sum_{c=1}^{C_{\text{in}}} \sum_{m=0}^{k-1} \sum_{n=0}^{k-1} I(i \cdot s + m - p, j \cdot s + n - p, c)\, K(m, n, c, c_{\text{out}}),
   \end{equation}
-  yielding an output feature map of spatial dimension $\lfloor (W - k + 2p)/s \rfloor + 1$ for stride $s$ and padding $p$. Whereas a dense layer connecting $H \times W \times C_{\text{in}}$ inputs to $H \times W \times C_{\text{out}}$ outputs requires $O(H^2 W^2 C_{\text{in}} C_{\text{out}})$ parameters, spatial weight sharing reduces this to $O(k^2 C_{\text{in}} C_{\text{out}})$ independent of image resolution, enforcing translation equivariance and composing hierarchical receptive fields from edges to objects.
-  \item \textbf{Recurrent Neural Networks (RNNs) and LSTMs (Hochreiter \& Schmidhuber, 1997)~\cite{hochreiter1997long}:} To process variable-length sequences $(x_1, \dots, x_T)$, vanilla RNNs maintain a hidden state $h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$. Under \textbf{Backpropagation Through Time (BPTT)}, repeated multiplication by $W_{hh}$ over long sequences causes gradients to vanish or explode as $T$ grows. \textbf{Long Short-Term Memory (LSTM)} networks resolved this by maintaining an additive memory cell $c_t$ regulated by learned forget ($f_t$), input ($i_t$), and output ($o_t$) gates:
+  where every index and parameter has a direct visual meaning:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item $(i, j)$ are the row and column coordinates of one pixel inside the output grid $S$, and $c_{\text{out}} \in \{1, \dots, C_{\text{out}}\}$ selects which learned pattern detector produced that map;
+    \item $(m, n)$ run from $0$ to $k-1$ over rows and columns inside the $k \times k$ stencil, while $c \in \{1, \dots, C_{\text{in}}\}$ sums across input channels (e.g., Red + Green + Blue);
+    \item $s$ is the \textbf{stride} (how many pixels the stencil jumps per step) and $p$ is border zero-\textbf{padding} (extra rings of $0$s around $I$), so $i \cdot s + m - p$ simply locates the input pixel sitting directly under stencil slot $(m, n)$.
+  \end{itemize}
+  This produces an output feature map of width $\lfloor (W - k + 2p)/s \rfloor + 1$ (where the floor brackets $\lfloor \cdot \rfloor$ round down to the nearest integer). Whereas connecting every $H \times W \times C_{\text{in}}$ input pixel to every $H \times W \times C_{\text{out}}$ output pixel densely requires $O(H^2 W^2 C_{\text{in}} C_{\text{out}})$ weights, reusing the same small $k \times k$ stencil across every location shrinks parameters to $O(k^2 C_{\text{in}} C_{\text{out}})$ independent of image size---automatically enforcing \textbf{translation equivariance} (shifting an object in $I$ shifts its detected activation proportionally in $S$).
+
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      scale=0.92,
+      transform shape,
+      cell/.style={draw=slate!70, fill=white, minimum size=0.58cm, outer sep=0pt, font=\scriptsize\ttfamily},
+      hi/.style={draw=accentblue, fill=blue!10, minimum size=0.58cm, outer sep=0pt, font=\scriptsize\bfseries\ttfamily},
+      kcell/.style={draw=orange!80!black, fill=orange!10, minimum size=0.58cm, outer sep=0pt, font=\scriptsize\bfseries\ttfamily},
+      ocell/.style={draw=slate!70, fill=white, minimum size=0.68cm, outer sep=0pt, font=\scriptsize\ttfamily},
+      owi/.style={draw=green!55!black, fill=green!12, very thick, minimum size=0.68cm, outer sep=0pt, font=\scriptsize\bfseries\ttfamily},
+      ptitle/.style={font=\scriptsize\bfseries\sffamily, text=acmblue},
+      psub/.style={font=\scriptsize\sffamily, text=slate}
+    ]
+      % Panel 1: 4x4 Input Image I (H=4, W=4, C_in=1)
+      \node[ptitle] at (1.16, 1.45) {Input Image $I$ ($4 \times 4$)};
+      \def\Irows{{ {3,2,0,1}, {3,1,0,2}, {2,1,0,1}, {1,0,1,0} }}
+      \foreach \r in {0,1,2,3}{
+        \foreach \col in {0,1,2,3}{
+          \pgfmathtruncatemacro{\val}{\Irows[\r][\col]}
+          \ifnum\r<3
+            \ifnum\col<3
+              \node[hi] (I-\r-\col) at (\col*0.58 + 0.29, -\r*0.58 + 0.87) {\val};
+            \else
+              \node[cell] (I-\r-\col) at (\col*0.58 + 0.29, -\r*0.58 + 0.87) {\val};
+            \fi
+          \else
+            \node[cell] (I-\r-\col) at (\col*0.58 + 0.29, -\r*0.58 + 0.87) {\val};
+          \fi
+        }
+      }
+      % Highlight 3x3 top-left sliding window (i=0, j=0)
+      \draw[accentblue, very thick] (0, 1.16) rectangle (1.74, -0.58);
+      \node[psub, align=center] at (1.16, -1.72) {Active $3\times 3$ patch\\($i=0,\; j=0$)};
+
+      % Element-wise sliding symbol
+      \node[font=\Large\bfseries\sffamily, text=slate] at (3.55, 0.0) {$*$};
+
+      % Panel 2: 3x3 Kernel K (k=3)
+      \node[ptitle, text=orange!75!black] at (5.60, 1.45) {Filter Stencil $K$ ($3 \times 3$)};
+      \def\Krows{{ {1,0,-1}, {1,0,-1}, {1,0,-1} }}
+      \foreach \r in {0,1,2}{
+        \foreach \col in {0,1,2}{
+          \pgfmathtruncatemacro{\kval}{\Krows[\r][\col]}
+          \node[kcell] (K-\r-\col) at (4.73 + \col*0.58 + 0.29, -\r*0.58 + 0.58) {\kval};
+        }
+      }
+      \node[psub, align=center] at (5.60, -1.72) {Vertical-edge stencil\\($k=3$)};
+
+      % Equals arrow ->
+      \draw[->, very thick, accentblue] (7.05, 0.0) -- node[above, font=\scriptsize\bfseries\sffamily, text=acmblue] {sum} (8.35, 0.0);
+
+      % Panel 3: 2x2 Output S (stride s=1, padding p=0)
+      \node[ptitle, text=green!45!black] at (9.75, 1.45) {Output Map $S$ ($2 \times 2$)};
+      \node[owi]  at (9.41,  0.34) {8};
+      \node[ocell] at (10.09,  0.34) {0};
+      \node[ocell] at (9.41, -0.34) {5};
+      \node[ocell] at (10.09, -0.34) {-1};
+      \node[psub, align=center] at (9.75, -1.72) {Width $\lfloor (4-3+0)/1 \rfloor + 1 = 2$\\($s=1,\; p=0$)};
+
+      % Worked arithmetic callout below
+      \node[draw=accentblue!40, fill=blue!3, rounded corners=4pt, font=\scriptsize\sffamily, align=center, inner sep=5pt] at (5.45, -2.85) {
+        \textbf{Dot product at $(i=0, j=0)$:} \;
+        $S(0,0) = \underbrace{(3\cdot 1 + 2\cdot 0 + 0\cdot(-1))}_{\text{row } m=0} + \underbrace{(3\cdot 1 + 1\cdot 0 + 0\cdot(-1))}_{\text{row } m=1} + \underbrace{(2\cdot 1 + 1\cdot 0 + 0\cdot(-1))}_{\text{row } m=2} = \mathbf{8}$.\\[-1pt]
+        \scriptsize\color{slate}Sliding right by stride $s=1$ computes $S(0,1)=0$; sliding down by $s=1$ computes $S(1,0)=5$ and $S(1,1)=-1$.
+      };
+    \end{tikzpicture}
+    \caption{Concrete numerical trace of Equation~(\ref{eq:cnn_conv}) with $H=W=4$, stencil size $k=3$, stride $s=1$, padding $p=0$, and $C_{\text{in}}=C_{\text{out}}=1$. Each output pixel $S(i,j)$ multiplies the active $3\times 3$ patch of $I$ entry-by-entry with the vertical-edge filter $K$ and sums the nine products.}
+    \label{fig:cnn_conv}
+  \end{figure}
+  \item \textbf{Recurrent Neural Networks (RNNs) and LSTMs (Hochreiter \& Schmidhuber, 1997)~\cite{hochreiter1997long}:} Designed for ordered sequences $(x_1, \dots, x_T)$ such as words or audio frames, a vanilla RNN reads one step $t$ at a time while carrying forward a running summary vector (hidden state) $h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$. Under \textbf{Backpropagation Through Time (BPTT)}, propagating gradients backward across $T$ steps multiplies repeatedly by $W_{hh}$, causing signals to vanish or explode over long passages. \textbf{Long Short-Term Memory (LSTM)} networks solved this by adding a persistent long-term memory lane $c_t$ regulated by learned gates (Figure~\ref{fig:lstm_cell}):
   \begin{align}
     f_t &= \sigma(W_f [h_{t-1}, x_t] + b_f), & i_t &= \sigma(W_i [h_{t-1}, x_t] + b_i), \\
     o_t &= \sigma(W_o [h_{t-1}, x_t] + b_o), & \tilde{c}_t &= \tanh(W_c [h_{t-1}, x_t] + b_c), \\
-    c_t &= f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, & h_t &= o_t \odot \tanh(c_t).
+    c_t &= f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, & h_t &= o_t \odot \tanh(c_t),
   \end{align}
-  When $f_t \approx 1$, the additive update $c_t = f_t \odot c_{t-1} + \dots$ lets information and error signals pass cleanly across many time steps. Nevertheless, RNNs and LSTMs remained fundamentally bottlenecked by their $O(T)$ sequential execution dependency: step $t$ cannot be computed until step $t-1$ completes, preventing parallelization across sequence length on GPUs.
-  \item \textbf{Generative Adversarial Networks (GANs --- Goodfellow et al., 2014)~\cite{goodfellow2014generative}:} To synthesize high-dimensional data such as realistic images without explicit density formulas, Goodfellow et al.\ pitted a \textbf{Generator network $G(z; \theta_g)$} (mapping random noise $z \sim p_z$ to synthetic samples) against an adversarial \textbf{Discriminator network $D(x; \theta_d)$} (estimating the probability that $x$ is real training data rather than generated) in a two-player minimax game:
+  where every gate and symbol plays an intuitive role:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item $[h_{t-1}, x_t]$ simply \textbf{concatenates} (stacks end-to-end) the previous hidden summary $h_{t-1}$ with the current input $x_t$; $W_f, W_i, W_o, W_c$ and $b_f, b_i, b_o, b_c$ are learned weights and biases;
+    \item $\sigma(\cdot) \in (0, 1)$ acts as a smooth \textbf{valve} ($0$ blocks, $1$ lets through), whereas $\tanh(\cdot) \in (-1, +1)$ supplies candidate content values;
+    \item the \textbf{forget gate} $f_t$ erases stale entries from $c_{t-1}$ ($f_t \odot c_{t-1}$), the \textbf{input gate} $i_t$ writes new candidate content $\tilde{c}_t$ ($i_t \odot \tilde{c}_t$), and the \textbf{output gate} $o_t$ filters the updated memory $c_t$ into the step output $h_t$.
+  \end{itemize}
+  When $f_t \approx 1$, the additive highway $c_t = f_t \odot c_{t-1} + \dots$ lets information and error gradients travel cleanly across many steps. Nevertheless, RNNs and LSTMs remained bottlenecked by their $O(T)$ sequential execution dependency: step $t$ cannot run until step $t-1$ finishes, leaving parallel GPU cores underutilized.
+
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      scale=0.88,
+      transform shape,
+      gate/.style={rectangle, rounded corners=3pt, draw=accentblue, fill=blue!7, thick, minimum width=1.15cm, minimum height=0.62cm, align=center, font=\scriptsize\bfseries\sffamily},
+      tanhg/.style={rectangle, rounded corners=3pt, draw=orange!80!black, fill=orange!10, thick, minimum width=1.15cm, minimum height=0.62cm, align=center, font=\scriptsize\bfseries\sffamily},
+      op/.style={circle, draw=slate, fill=gray!8, thick, minimum size=0.52cm, inner sep=0pt, font=\scriptsize\bfseries\sffamily},
+      io/.style={rectangle, rounded corners=3pt, draw=slate, fill=white, thick, minimum width=0.95cm, minimum height=0.52cm, align=center, font=\scriptsize\bfseries\ttfamily},
+      ptitle/.style={font=\scriptsize\bfseries\sffamily, text=acmblue},
+      psub/.style={font=\scriptsize\sffamily, text=slate}
+    ]
+      % Left panel: Inside one LSTM cell at step t
+      \node[ptitle] at (4.1, 2.55) {Inside One LSTM Cell (Time Step $t$)};
+
+      % Cell state highway (top)
+      \node[io] (cm1) at (0.0, 1.65) {$c_{t-1}$};
+      \node[op] (mulF) at (1.95, 1.65) {$\odot$};
+      \node[op] (addC) at (4.55, 1.65) {$+$};
+      \node[io] (ct) at (7.65, 1.65) {$c_t$};
+      \draw[->, very thick, accentblue] (cm1) -- (mulF);
+      \draw[->, very thick, accentblue] (mulF) -- (addC);
+      \draw[->, very thick, accentblue] (addC) -- (ct);
+      \node[psub, above=2pt] at (3.25, 1.85) {\scriptsize Additive Cell-State Highway};
+
+      % Four gates row
+      \node[gate]  (gf) at (1.95, 0.0) {$f_t\;(\sigma)$\\[-1pt]\tiny Forget};
+      \node[gate]  (gi) at (3.65, 0.0) {$i_t\;(\sigma)$\\[-1pt]\tiny Input};
+      \node[tanhg] (gc) at (5.35, 0.0) {$\tilde{c}_t\;(\tanh)$\\[-1pt]\tiny Candidate};
+      \node[gate]  (go) at (7.05, 0.0) {$o_t\;(\sigma)$\\[-1pt]\tiny Output};
+
+      % Multiply i_t * c~_t and tanh(c_t) * o_t
+      \node[op] (mulI) at (4.55, 0.90) {$\odot$};
+      \node[tanhg, minimum width=0.85cm, minimum height=0.46cm] (thC) at (6.20, 1.00) {$\tanh$};
+      \node[op] (mulO) at (7.05, 1.00) {$\odot$};
+
+      % Input bus from [h_{t-1}, x_t]
+      \node[io, minimum width=1.45cm] (inp) at (0.15, -1.05) {$[h_{t-1},\, x_t]$};
+      \node[io] (ht) at (8.45, 1.00) {$h_t$};
+
+      % Bus wiring
+      \draw[thick, slate] (inp.east) -- (7.05, -1.05);
+      \draw[->, thick, slate] (1.95, -1.05) -- (gf.south);
+      \draw[->, thick, slate] (3.65, -1.05) -- (gi.south);
+      \draw[->, thick, slate] (5.35, -1.05) -- (gc.south);
+      \draw[->, thick, slate] (7.05, -1.05) -- (go.south);
+
+      % Gate outputs upward
+      \draw[->, thick, accentblue] (gf.north) -- (mulF.south);
+      \draw[->, thick, accentblue] (gi.north) |- (mulI.west);
+      \draw[->, thick, orange!80!black] (gc.north) |- (mulI.east);
+      \draw[->, thick, accentblue] (mulI.north) -- (addC.south);
+      \draw[->, thick, orange!80!black] (6.20, 1.65) -- (thC.north);
+      \draw[->, thick, orange!80!black] (thC.east) -- (mulO.west);
+      \draw[->, thick, accentblue] (go.north) -- (mulO.south);
+      \draw[->, very thick, green!55!black] (mulO.east) -- (ht.west);
+
+      % Divider
+      \draw[dashed, gray!55, thick] (9.25, 2.65) -- (9.25, -1.35);
+
+      % Right panel: O(T) sequential bottleneck
+      \node[ptitle, text=red!70!black] at (12.15, 2.55) {$O(T)$ Serial Bottleneck};
+      \node[draw=orange!75!black, fill=yellow!10, rounded corners=3pt, thick, minimum width=0.95cm, minimum height=0.65cm, font=\scriptsize\bfseries\sffamily] (s1) at (10.35, 0.75) {Step $1$};
+      \node[draw=orange!75!black, fill=yellow!10, rounded corners=3pt, thick, minimum width=0.95cm, minimum height=0.65cm, font=\scriptsize\bfseries\sffamily] (s2) at (12.15, 0.75) {Step $2$};
+      \node[draw=orange!75!black, fill=yellow!10, rounded corners=3pt, thick, minimum width=0.95cm, minimum height=0.65cm, font=\scriptsize\bfseries\sffamily] (s3) at (13.95, 0.75) {Step $T$};
+      \node[io, minimum width=0.7cm] (x1) at (10.35, -0.45) {$x_1$};
+      \node[io, minimum width=0.7cm] (x2) at (12.15, -0.45) {$x_2$};
+      \node[io, minimum width=0.7cm] (x3) at (13.95, -0.45) {$x_T$};
+      \draw[->, thick, slate] (x1) -- (s1);
+      \draw[->, thick, slate] (x2) -- (s2);
+      \draw[->, thick, slate] (x3) -- (s3);
+      \draw[->, very thick, red!70!black] (s1) -- node[above, font=\tiny\sffamily, text=red!70!black] {wait} (s2);
+      \draw[->, very thick, red!70!black, dashed] (s2) -- node[above, font=\tiny\sffamily, text=red!70!black] {wait} (s3);
+      \node[psub, align=center] at (12.15, 1.75) {\scriptsize Cannot run $t$ until\\[-1pt]\scriptsize $t-1$ finishes on GPU};
+    \end{tikzpicture}
+    \caption{\textit{Left:} Internal gate routing of an LSTM cell at time step $t$, showing how the additive cell-state highway $c_{t-1} \to c_t$ preserves long-range signals via learned forget ($f_t$), input ($i_t$), candidate ($\tilde{c}_t$), and output ($o_t$) gates. \textit{Right:} Unrolled sequential dependency forcing $O(T)$ serial execution across sequence length $T$.}
+    \label{fig:lstm_cell}
+  \end{figure}
+
+  \item \textbf{Generative Adversarial Networks (GANs --- Goodfellow et al., 2014)~\cite{goodfellow2014generative}:} To synthesize realistic images without writing down an explicit probability formula, Goodfellow et al.\ framed generation as a two-player game between a \textbf{Forger (Generator $G$)} and an \textbf{Art Detective (Discriminator $D$)} (Figure~\ref{fig:gan_game}):
   \begin{equation}
-    \min_G \max_D V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_z(z)}[\log(1 - D(G(z)))].
+    \min_G \max_D V(D, G) = \mathbb{E}_{x \sim p_{\text{data}}(x)}[\log D(x)] + \mathbb{E}_{z \sim p_z(z)}[\log(1 - D(G(z)))],
   \end{equation}
-  At equilibrium, the synthetic distribution matches the real data distribution and $D(x) = \frac{1}{2}$. In practice, because $\log(1 - D(G(z)))$ provides weak gradients early in training when $D$ easily rejects poor samples, engineers train $G$ with the non-saturating objective $\max_G \mathbb{E}_z[\log D(G(z))]$; even then, GANs frequently suffer \textbf{mode collapse} (generating only a narrow subset of outputs) and require careful hyperparameter balancing between $G$ and $D$.
-  \item \textbf{Deep Reinforcement Learning (MDP Control \& Self-Play Search):} Extending deep representation learning to sequential decision-making modeled as a Markov Decision Process (board states $\mathcal{S}$, legal actions $\mathcal{A}$, transition dynamics $\mathcal{P}$, step rewards $R$, and future-reward discount factor $\gamma \in [0, 1]$), Deep Reinforcement Learning replaces hand-crafted game heuristics with neural \textbf{policy networks} $\pi_\theta(a \mid s)$ (probability of choosing action $a$ in state $s$, parameterized by weights $\theta$) and \textbf{value networks} $V_\phi(s)$ (estimating expected discounted cumulative future reward $G_t = \sum_{k=0}^\infty \gamma^k R_{t+k+1}$). Rather than relying on human annotations, the agent generates its own curriculum via trial-and-error interaction or self-play, pairing learned spatial intuition with Monte Carlo lookahead search---an architecture whose watershed triumph came in March 2016 with \textbf{DeepMind's AlphaGo}~\cite{silver2016mastering}, examined in detail in Subsection~\ref{subsec:alphago}.
+  where every piece captures one side of the contest:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item $z \sim p_z$ is a random noise seed drawn from a simple distribution (e.g., Gaussian noise), which Generator $G(z; \theta_g)$ transforms into a synthetic sample $G(z)$;
+    \item Discriminator $D(x; \theta_d) \in [0, 1]$ scores any sample $x$ by how likely it is to be genuine ($1$ = real museum piece, $0$ = fake);
+    \item $\max_D$ trains $D$ to push $D(x) \to 1$ on real data ($\log D(x) \to 0$) and $D(G(z)) \to 0$ on fakes ($\log(1 - D(G(z))) \to 0$), while $\min_G$ trains $G$ to fool $D$ into outputting $D(G(z)) \to 1$ ($\log(1 - D(G(z))) \to -\infty$).
+  \end{itemize}
+  At equilibrium, synthetic samples match real data and $D(x) = \frac{1}{2}$ (pure 50/50 guessing). In practice, because $\log(1 - D(G(z)))$ has tiny gradients early in training when $D$ easily spots poor fakes, engineers train $G$ with $\max_G \mathbb{E}_z[\log D(G(z))]$; even then, GANs can suffer \textbf{mode collapse} (for example, $G$ memorizing one single digit that fools $D$ instead of generating diverse outputs) and require careful step-size balancing between $G$ and $D$.
+
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      scale=0.92,
+      transform shape,
+      nbox/.style={rectangle, rounded corners=4pt, draw=slate, fill=gray!8, thick, minimum width=2.3cm, minimum height=0.72cm, align=center, font=\scriptsize\bfseries\sffamily},
+      gbox/.style={rectangle, rounded corners=4pt, draw=purple!70!black, fill=purple!8, thick, minimum width=2.7cm, minimum height=0.80cm, align=center, font=\scriptsize\bfseries\sffamily},
+      rbox/.style={rectangle, rounded corners=4pt, draw=green!55!black, fill=green!8, thick, minimum width=2.7cm, minimum height=0.80cm, align=center, font=\scriptsize\bfseries\sffamily},
+      dbox/.style={rectangle, rounded corners=4pt, draw=red!70!black, fill=red!8, thick, minimum width=2.9cm, minimum height=1.10cm, align=center, font=\scriptsize\bfseries\sffamily},
+      sbox/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!6, thick, minimum width=2.3cm, minimum height=0.85cm, align=center, font=\scriptsize\bfseries\sffamily},
+      elbl/.style={font=\scriptsize\sffamily, text=slate}
+    ]
+      % Top track: Noise -> Generator -> Fake
+      \node[nbox] (noise) at (0.0, 1.05) {Random Noise\\$z \sim p_z$};
+      \node[gbox] (gen)   at (3.5, 1.05) {Generator (Forger)\\$G(z;\, \theta_g)$};
+
+      % Bottom track: Real Data
+      \node[rbox] (real)  at (3.5, -1.05) {Real Training Data\\$x \sim p_{\text{data}}$};
+
+      % Discriminator + Output
+      \node[dbox] (disc)  at (7.6, 0.0) {Discriminator (Detective)\\$D(\cdot;\, \theta_d) \in [0, 1]$};
+      \node[sbox] (score) at (11.2, 0.0) {Authenticity Score\\$1 = \text{Real},\; 0 = \text{Fake}$};
+
+      % Forward arrows
+      \draw[->, thick, slate] (noise) -- (gen);
+      \draw[->, very thick, purple!70!black] (gen.east) -- node[above=2pt, elbl, sloped] {Fake $G(z)$} (disc.north west);
+      \draw[->, very thick, green!55!black] (real.east) -- node[below=2pt, elbl, sloped] {Real $x$} (disc.south west);
+      \draw[->, very thick, accentblue] (disc) -- (score);
+
+      % Feedback update arcs
+      \draw[->, thick, red!70!black, dashed] (score.north) |- node[pos=0.75, above, font=\scriptsize\bfseries\sffamily, text=red!70!black] {$\max_D$: push $D(x)\to 1,\; D(G(z))\to 0$} (disc.north);
+      \draw[->, thick, purple!70!black, dashed] (score.south) -- ++(0, -1.45) -- node[pos=0.5, below, font=\scriptsize\bfseries\sffamily, text=purple!70!black] {$\min_G$: fool Detective ($D(G(z))\to 1$)} (1.65, -1.87) -- (1.65, 0.28) -| ([xshift=-0.5cm]gen.south);
+    \end{tikzpicture}
+    \caption{Two-player minimax loop of a Generative Adversarial Network (GAN). Generator $G$ learns to map random noise seeds $z \sim p_z$ into realistic samples that fool Discriminator $D$, while $D$ learns to separate real samples $x \sim p_{\text{data}}$ from synthetic ones $G(z)$.}
+    \label{fig:gan_game}
+  \end{figure}
+  \item \textbf{Deep Reinforcement Learning (MDP Control \& Self-Play Search):} Extending deep representation learning to sequential decision-making modeled as a Markov Decision Process (board states $\mathcal{S}$, legal actions $\mathcal{A}$, transition dynamics $\mathcal{P}$, step rewards $R$, and future-reward discount factor $\gamma \in [0, 1]$), Deep Reinforcement Learning replaces hand-crafted game heuristics with neural \textbf{policy networks} (such as AlphaGo's convolutional policy $p_\sigma(a \mid s)$ selecting candidate moves $a$ in state $s$) and \textbf{value networks} (such as $v_\theta(s)$ estimating expected cumulative future return $G_t = \sum_{k=0}^\infty \gamma^k R_{t+k+1}$). Rather than relying on human annotations, the agent generates its own curriculum via trial-and-error interaction or self-play, pairing learned spatial intuition with Monte Carlo lookahead search---an architecture whose watershed triumph came in March 2016 with \textbf{DeepMind's AlphaGo}~\cite{silver2016mastering}, examined in detail in Subsection~\ref{subsec:alphago}.
 \end{enumerate}
 
 \subsection{DeepMind's AlphaGo vs.\ Lee Sedol (2016): Deep Reinforcement Learning and Neural Tree Search}
@@ -803,17 +1114,17 @@ Go resists prior paradigms for two coupled reasons---search-tree intractability 
 Silver et al.~\cite{silver2016mastering} conquered Go by treating the $19 \times 19$ board as a $19 \times 19 \times 48$ multi-channel spatial image (encoding stone colors, liberties, capture histories, and legality planes) processed by \textbf{deep Convolutional Neural Networks (CNNs)} coupled with \textbf{self-play Reinforcement Learning} and \textbf{Monte Carlo Tree Search (MCTS)}:
 \begin{enumerate}[leftmargin=1.5em]
   \item \textbf{Supervised Learning (SL) Policy Network $p_\sigma(a \mid s)$ \& Fast Rollout Policy $p_\pi(a \mid s)$:} A 13-layer CNN (Conv + ReLU blocks) was first trained via supervised maximum-likelihood stochastic gradient ascent ($\Delta \sigma \propto \partial \log p_\sigma(a \mid s) / \partial \sigma$) on $30$~million board positions from human expert games on the KGS Go Server, predicting the next expert move with $57.0\%$ top-1 accuracy (surpassing prior sparse linear baselines at $44.4\%$). Alongside $p_\sigma$, a lightweight linear softmax \textbf{fast rollout policy} $p_\pi(a \mid s)$ achieved $24.2\%$ accuracy in just $2\,\mu\text{s}$ per evaluation (compared to $3\,\text{ms}$ for $p_\sigma$), enabling rapid simulated playouts to the end of the game.
-  \item \textbf{Reinforcement Learning (RL) Policy Network $p_\rho(a \mid s)$ via Self-Play:} Copying the 13-layer architecture and initializing weights at $\rho = \sigma$, AlphaGo pit the current network against randomly selected past snapshots of itself in millions of simulated games, updating parameters via REINFORCE policy gradients whenever terminal outcomes $z_t \in \{-1, +1\}$ were observed:
+  \item \textbf{Reinforcement Learning (RL) Policy Network $p_\rho(a \mid s)$ via Self-Play:} Copying the 13-layer architecture and initializing weights at $\rho = \sigma$, AlphaGo pit the current network against randomly selected past snapshots of itself in millions of simulated games, updating parameters proportionally (symbol $\propto$) to REINFORCE policy gradients whenever win/loss game outcomes $z_t \in \{-1, +1\}$ were observed:
   \begin{equation}
     \Delta \rho \propto \frac{\partial \log p_\rho(a_t \mid s_t)}{\partial \rho} z_t.
   \end{equation}
   Pure self-play eliminated dependence on human annotations and elevated strategic strength decisively: the RL policy $p_\rho$ defeated the human-supervised network $p_\sigma$ in over $80\%$ of games, and won $85\%$ against top traditional MCTS engines even without lookahead search.
   \item \textbf{Deep Value Network $v_\theta(s) \in [-1, +1]$:} To evaluate non-terminal boards without unrolling full games, a separate 13-layer CNN was trained via mean-squared error regression $\mathcal{L}(\theta) = \mathbb{E}_{(s, z)}\!\left[(z - v_\theta(s))^2\right]$ to predict the self-play value function $v^{p_\rho}(s) = \mathbb{E}[z_t \mid s_t = s, a_{t\dots T} \sim p_\rho]$. Crucially, to prevent overfitting to strongly correlated positions from within single games, DeepMind constructed a dataset of $30$~million distinct board states each sampled from a \textit{separate} self-play game.
-  \item \textbf{Monte Carlo Tree Search with PUCT Selection:} During live play, AlphaGo integrated learned intuition with explicit forward lookahead via asynchronous \textbf{MCTS}. Each simulation traversed the search tree from the root state by choosing the move maximizing action value $Q(s, a)$ plus an exploration bonus $u(s, a)$ proportional to the neural prior $P(s, a) = p_\sigma(a \mid s)$:
+  \item \textbf{Monte Carlo Tree Search with Polynomial Upper Confidence Trees (PUCT) Selection:} During live play, AlphaGo integrated learned intuition with explicit forward lookahead via asynchronous \textbf{MCTS}. Each simulation traversed the search tree from the root state by picking the move $\arg\max_a$ (the action $a$ maximizing the bracketed sum) of average action value $Q(s, a)$ plus an exploration bonus $u(s, a)$ proportional to the neural prior $P(s, a) = p_\sigma(a \mid s)$ scaled by exploration constant $c_{\text{puct}} > 0$ and visit counts $N(s, \cdot)$:
   \begin{equation}
     a_t = \arg\max_a \left( Q(s_t, a) + u(s_t, a) \right), \qquad u(s, a) = c_{\text{puct}}\, P(s, a)\, \frac{\sqrt{\sum_b N(s, b)}}{1 + N(s, a)}.
   \end{equation}
-  Upon reaching a leaf node $s_L$, AlphaGo blended the deep value network's holistic estimate $v_\theta(s_L)$ with a complete fast rollout outcome $z_L \sim p_\pi$, and propagated that score back up to refine $Q(s, a)$ across $N(s, a)$ visits:
+  Upon reaching a leaf node $s_L$, AlphaGo blended the deep value network's holistic estimate $v_\theta(s_L)$ with a complete fast rollout outcome $z_L \sim p_\pi$ using mixing weight $\lambda = 0.5$, and averaged leaf values across $n$ simulations (where $\mathbb{I}(s,a,i) \in \{0,1\}$ indicates whether simulation $i$ traversed move $(s,a)$) to update $Q(s, a)$:
   \begin{equation}
     V(s_L) = (1 - \lambda) v_\theta(s_L) + \lambda z_L \;\; (\lambda = 0.5), \qquad Q(s, a) = \frac{1}{N(s, a)} \sum_{i=1}^{n} \mathbb{I}(s, a, i)\, V(s_L^i).
   \end{equation}
@@ -873,7 +1184,7 @@ By allowing the decoder to softly align with any relevant source token regardles
 
 \subsection{The 2017 Transformer Breakthrough: \textit{``Attention Is All You Need''}}
 
-The fourth paradigm of artificial intelligence is anchored by two inseparable architectural and hardware innovations: the \textbf{Transformer architecture} and the \textbf{Graphics Processing Unit (GPU)}. Crucially, while Transformers and GPUs unlocked massive sequence parallelism, the underlying \textbf{mathematical training engine} of Paradigm~IV remains the loop inherited from Paradigm~III: stacked differentiable perceptron units (forming every Transformer's dense projections and FFN/MLP layers) produce vocabulary logits, \textbf{Softmax} converts those logits into next-token probabilities, \textbf{Cross-Entropy Loss} computes the error signal $(p - e_y)$, reverse-mode backpropagation (Werbos, 1974~\cite{werbos1974beyond}; Rumelhart, Hinton, \& Williams, 1986~\cite{rumelhart1986learning}) distributes gradients backward, and iterative \textbf{Adam / AdamW} gradient descent updates the weights (distinct from the internal Softmax inside attention heads that weights token mixing). While deep learning in the early 2010s proved that GPUs could accelerate 2D image convolutions (AlexNet), sequential language models (RNNs and LSTMs) remained trapped by $O(T)$ step-by-step recurrence that left thousands of parallel GPU cores idle. Unlocking planetary-scale foundation models required replacing recurrence with an architecture co-designed around dense, parallel GPU matrix multiplication.
+The fourth paradigm of artificial intelligence is anchored by two inseparable architectural and hardware innovations: the \textbf{Transformer architecture} and the \textbf{Graphics Processing Unit (GPU)}. Crucially, while Transformers and GPUs unlocked massive sequence parallelism, the underlying \textbf{mathematical training engine} of Paradigm~IV remains the loop inherited from Paradigm~III: stacked differentiable perceptron units (forming every Transformer's dense projections and Feed-Forward Network / Multi-Layer Perceptron [FFN/MLP] layers) produce vocabulary logits, \textbf{Softmax} converts those logits into next-token probabilities, \textbf{Cross-Entropy Loss} computes the error signal $(p - e_y)$, reverse-mode backpropagation (Werbos, 1974~\cite{werbos1974beyond}; Rumelhart, Hinton, \& Williams, 1986~\cite{rumelhart1986learning}) distributes gradients backward, and iterative \textbf{Adam / AdamW} gradient descent updates the weights (distinct from the internal Softmax inside attention heads that weights token mixing). While deep learning in the early 2010s proved that GPUs could accelerate 2D image convolutions (AlexNet), sequential language models (RNNs and LSTMs) remained trapped by $O(T)$ step-by-step recurrence that left thousands of parallel GPU cores idle. Unlocking planetary-scale foundation models required replacing recurrence with an architecture co-designed around dense, parallel GPU matrix multiplication.
 
 In June 2017, \textbf{Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N.\ Gomez, \L{}ukasz Kaiser, and Illia Polosukhin} published \textit{``Attention Is All You Need''} at the Neural Information Processing Systems (NeurIPS) conference~\cite{vaswani2017attention}. They posed a radical architectural question: if Bahdanau attention is how tokens route information across a sequence, why do we need recurrent networks at all?
 
@@ -886,22 +1197,22 @@ In June 2017, \textbf{Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit
 
 The \textbf{Transformer} dispensed entirely with recurrence and convolutions, processing all tokens in a sequence simultaneously via \textbf{Multi-Head Self-Attention} (Figure~\ref{fig:transformer}):
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Queries, Keys, and Values:} Given a matrix of packed token representations $X \in \mathbb{R}^{T \times d_{\text{model}}}$, the layer projects $X$ via learned matrices $W^Q, W^K \in \mathbb{R}^{d_{\text{model}} \times d_k}$ and $W^V \in \mathbb{R}^{d_{\text{model}} \times d_v}$:
+  \item \textbf{Queries, Keys, and Values:} Given a matrix of packed token representations $X \in \mathbb{R}^{n \times d_{\text{model}}}$ for a sequence of $n$ tokens, the layer projects $X$ via learned matrices $W^Q, W^K \in \mathbb{R}^{d_{\text{model}} \times d_k}$ and $W^V \in \mathbb{R}^{d_{\text{model}} \times d_v}$:
   \begin{equation}
     Q = X W^Q, \qquad K = X W^K, \qquad V = X W^V.
   \end{equation}
-  \item \textbf{Scaled Dot-Product Attention:} All $T \times T$ pairwise token affinities are computed in a single matrix multiplication:
+  \item \textbf{Scaled Dot-Product Attention:} All $n \times n$ pairwise token affinities are computed in a single matrix multiplication:
   \begin{equation}
     \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V,
   \end{equation}
-  where $M_{ij} = 0$ for $j \le i$ and $-\infty$ for $j > i$ in causal (autoregressive decoder) language models to prevent looking at future tokens. The scaling factor $\frac{1}{\sqrt{d_k}}$ is mathematically essential: if entries of $q, k \in \mathbb{R}^{d_k}$ are independent zero-mean unit-variance random variables, then $\mathbb{E}[q^\top k] = 0$ and $\mathrm{Var}(q^\top k) = \sum_{j=1}^{d_k} \mathrm{Var}(q_j k_j) = d_k$. Dividing by $\sqrt{d_k}$ restores unit variance, preventing large dot products from pushing the softmax into saturated regions with vanishingly small gradients.
+  where $M = 0$ in bidirectional encoders (Vaswani et al.'s original formula), and $M_{ij} = 0$ for $j \le i$ and $-\infty$ for $j > i$ in causal (autoregressive decoder) language models to prevent looking at future tokens. The scaling factor $\frac{1}{\sqrt{d_k}}$ is mathematically essential: if entries of $q, k \in \mathbb{R}^{d_k}$ are independent zero-mean unit-variance random variables, then $\mathbb{E}[q^\top k] = 0$ and $\mathrm{Var}(q^\top k) = \sum_{j=1}^{d_k} \mathrm{Var}(q_j k_j) = d_k$. Dividing by $\sqrt{d_k}$ restores unit variance, preventing large dot products from pushing the softmax into saturated regions with vanishingly small gradients.
   \item \textbf{Multi-Head Parallelism:} Instead of computing attention once, the Transformer runs $h$ attention heads in parallel across lower-dimensional subspaces ($d_k = d_v = d_{\text{model}}/h$):
   \begin{equation}
     \mathrm{MultiHead}(Q, K, V) = \mathrm{Concat}(\mathrm{head}_1, \dots, \mathrm{head}_h) W^O,
   \end{equation}
   where $\mathrm{head}_i = \mathrm{Attention}(X W_i^Q, X W_i^K, X W_i^V)$, enabling different heads to simultaneously track syntactic dependencies, coreference pronouns, and semantic relations.
   \item \textbf{Positional Encodings (Sinusoidal and RoPE):} Because self-attention treats input tokens as an unordered set, position information must be injected explicitly. Vaswani et al.\ added fixed sine and cosine embeddings across feature pairs at frequencies $10000^{-2i/d_{\text{model}}}$, allowing linear transformations to express relative offsets. Modern LLMs typically use \textbf{Rotary Position Embeddings (RoPE)}, which rotate query and key vectors by an angle proportional to token position $m$ so that attention inner products naturally depend on the relative separation $m - n$ between tokens.
-  \item \textbf{Residual Block Topology and FFN Memory:} Each Transformer layer alternates Multi-Head Attention with a position-wise \textbf{Feed-Forward Network (FFN)} (typically expanding $d_{\text{model}} \rightarrow 4 d_{\text{model}} \rightarrow d_{\text{model}}$, or using gated \textbf{SwiGLU} activations, which empirical analyses show act as distributed key--value factual memories). Modern architectures place \textbf{LayerNorm} or \textbf{RMSNorm} on the residual branch input (\textbf{Pre-Norm}: $x' = x + \mathrm{MultiHead}(\mathrm{Norm}(x))$), stabilizing gradient flow at 100+ layers without learning-rate warmup fragility.
+  \item \textbf{Residual Block Topology and FFN Memory:} Each Transformer layer alternates Multi-Head Attention with a position-wise \textbf{Feed-Forward Network (FFN)} (typically expanding $d_{\text{model}} \rightarrow 4 d_{\text{model}} \rightarrow d_{\text{model}}$, or using gated \textbf{SwiGLU} activations, which empirical analyses show act as distributed key--value factual memories). Modern architectures place \textbf{Layer Normalization (LayerNorm)} or \textbf{Root Mean Square Normalization (RMSNorm)} on the residual branch input (\textbf{Pre-Norm}: $x' = x + \mathrm{MultiHead}(\mathrm{Norm}(x))$), stabilizing gradient flow at 100+ layers without learning-rate warmup fragility.
 \end{enumerate}
 
 \begin{table}[H]
@@ -920,7 +1231,7 @@ The \textbf{Transformer} dispensed entirely with recurrence and convolutions, pr
   \end{tabularx}
 \end{table}
 
-As summarized in Table~\ref{tab:complexity}, the Transformer reduced both sequential operations and the maximum information path length between any two tokens to $O(1)$. Because every token in a training sequence is processed simultaneously via dense General Matrix Multiplications (GEMMs), Transformers achieved near-ideal hardware utilization on NVIDIA Tensor Core GPUs. Two hardware-software co-design advances subsequently overcame the $O(n^2)$ attention memory and decoding bottlenecks: \textbf{FlashAttention} tiles $Q, K, V$ blocks inside fast on-chip GPU SRAM using online softmax rescaling, computing exact attention while avoiding $O(n^2)$ High-Bandwidth Memory (HBM) reads/writes; and during autoregressive inference, a \textbf{KV-Cache} stores past $(k_{\le t}, v_{\le t})$ projections so generating token $t+1$ requires only $O(t \cdot d)$ rather than $O(t^2 \cdot d)$ work, at the cost of $2 L n_{\text{kv}} d_{\text{head}} T$ cached elements (motivating Grouped-Query Attention).
+As summarized in Table~\ref{tab:complexity}, the Transformer reduced both sequential operations and the maximum information path length between any two tokens to $O(1)$. Because every token in a training sequence is processed simultaneously via dense General Matrix Multiplications (GEMMs), Transformers achieved near-ideal hardware utilization on NVIDIA Tensor Core GPUs. Two hardware-software co-design advances subsequently overcame the $O(n^2)$ attention memory and decoding bottlenecks: \textbf{FlashAttention} tiles $Q, K, V$ blocks inside fast on-chip GPU Static Random-Access Memory (SRAM) using online softmax rescaling, computing exact attention while avoiding $O(n^2)$ High-Bandwidth Memory (HBM) reads/writes; and during autoregressive inference, a \textbf{Key--Value (KV) Cache} stores past $(k_{\le t}, v_{\le t})$ projections so generating token $t+1$ requires only $O(t \cdot d)$ rather than $O(t^2 \cdot d)$ work, at the cost of $2 n L n_{\text{kv}} d_{\text{head}}$ cached elements (motivating Grouped-Query Attention).
 
 \subsection{GPU Scaling Laws and Emergent Intelligence in GPT-3+}
 
@@ -964,19 +1275,21 @@ On \textbf{November 30, 2022}, OpenAI released \textbf{ChatGPT}, building direct
 
 As depicted in Figure~\ref{fig:rlhf}, turning a base Transformer into an assistant aligned with the \textbf{3H criteria} (Helpful, Honest, and Harmless) proceeds in three post-training stages:
 \begin{enumerate}[leftmargin=1.5em]
-  \item \textbf{Stage 1 --- Supervised Instruction Fine-Tuning (SFT):} Human annotators write high-quality, structured responses to a diverse collection of user instructions $(x, y)$. The base model is fine-tuned via cross-entropy loss to imitate these demonstrations, yielding the reference policy $\pi_{\text{SFT}}(y \mid x)$.
-  \item \textbf{Stage 2 --- Reward Model (RM) Training:} Because humans are much more consistent at \textit{comparing} two responses than writing a flawless response from scratch, the model generates $K$ candidate completions $(y_1, \dots, y_K)$ for a prompt $x$. Human raters rank them, and for any preferred pair $y_w \succ y_l$, a scalar \textbf{Reward Model} $r_\phi(x, y)$ is trained under the \textbf{Bradley--Terry preference objective}:
+  \item \textbf{Stage 1 --- Supervised Instruction Fine-Tuning (SFT):} Human annotators write high-quality, structured responses to a diverse collection of user instructions $(x, y)$. The base model is fine-tuned via cross-entropy loss to imitate these demonstrations, yielding the reference policy $\pi_{\text{ref}}(y \mid x) \equiv \pi_{\text{SFT}}(y \mid x)$ ($\equiv$ means identical by definition).
+  \item \textbf{Stage 2 --- Reward Model (RM) Training:} Because humans are much more consistent at \textit{comparing} two responses than writing a flawless response from scratch, the model generates $K$ candidate completions $(y_1, \dots, y_K)$ for a prompt $x$. Human raters rank them, and for any winning/preferred response over a losing one (written $y_w \succ y_l$), a scalar \textbf{Reward Model} $r_\phi(x, y)$ is trained under the \textbf{Bradley--Terry preference objective}:
   \begin{equation}
-    \mathcal{L}_{\text{RM}}(\phi) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}_{\text{pref}}} \Big[\log \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big)\Big].
+    \mathcal{L}_{\text{RM}}(\phi) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}_{\text{pref}}} \Big[\log \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big)\Big],
   \end{equation}
-  \item \textbf{Stage 3 --- Reinforcement Learning Optimization (PPO \& DPO):} The LLM policy $\pi_\theta(y \mid x)$ is optimized to maximize reward while remaining anchored to $\pi_{\text{SFT}}$ via a Kullback--Leibler (KL) divergence penalty that prevents reward hacking or linguistic collapse:
+  where $(x, y_w, y_l) \sim \mathcal{D}_{\text{pref}}$ denotes pairs sampled randomly from preference dataset $\mathcal{D}_{\text{pref}}$.
+  \item \textbf{Stage 3 --- Reinforcement Learning Optimization (PPO \& DPO):} The LLM policy $\pi_\theta(y \mid x)$ is optimized to maximize reward while remaining anchored to the frozen SFT reference policy $\pi_{\text{ref}}$ via a Kullback--Leibler (KL) divergence penalty $D_{\mathrm{KL}}(P \,\|\, Q)$ (which measures how far probability distribution $P$ drifts from reference distribution $Q$, weighted by penalty strength $\beta > 0$) to prevent reward hacking or linguistic collapse:
   \begin{equation}
-    \max_{\theta} \; \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_\theta(\cdot \mid x)} \Big[ r_\phi(x, y) - \beta D_{\mathrm{KL}}\big(\pi_\theta(y \mid x) \,\big\|\, \pi_{\text{SFT}}(y \mid x)\big) \Big].
+    \max_{\theta} \; \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_\theta(\cdot \mid x)} \Big[ r_\phi(x, y) - \beta D_{\mathrm{KL}}\big(\pi_\theta(y \mid x) \,\big\|\, \pi_{\text{ref}}(y \mid x)\big) \Big].
   \end{equation}
-  \textbf{Proximal Policy Optimization (PPO)} (Schulman et al., 2017~\cite{schulman2017proximal}) solves this by maximizing a clipped surrogate objective over probability ratios $\rho_t(\theta) = \pi_\theta(y_t \mid x, y_{<t}) / \pi_{\theta_{\text{old}}}(y_t \mid x, y_{<t})$ and Generalized Advantage Estimates $\hat{A}_t$:
+  \textbf{Proximal Policy Optimization (PPO)} (Schulman et al., 2017~\cite{schulman2017proximal}) solves this by maximizing a clipped objective over probability ratios $\rho_t(\theta) = \pi_\theta(y_t \mid x, y_{<t}) / \pi_{\theta_{\text{old}}}(y_t \mid x, y_{<t})$ (comparing new vs.\ old policy probabilities given prompt $x$ and earlier tokens $y_{<t}$) and Generalized Advantage Estimates $\hat{A}_t$ (how much better token $t$ scored than expected):
   \begin{equation}
-    \mathcal{L}_{\mathrm{PPO}}(\theta) = \mathbb{E}_t \!\left[\min\!\Big(\rho_t(\theta)\hat{A}_t,\; \mathrm{clip}\big(\rho_t(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}_t\Big)\right].
+    \mathcal{L}_{\mathrm{PPO}}(\theta) = \mathbb{E}_t \!\left[\min\!\Big(\rho_t(\theta)\hat{A}_t,\; \mathrm{clip}\big(\rho_t(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}_t\Big)\right],
   \end{equation}
+  where $\mathrm{clip}(u, a, b)$ clamps ratio $u$ inside $[a, b]$ so policy updates stay within safe trust-region step size $\epsilon$.
   Subsequently, \textbf{Direct Preference Optimization (DPO)} (Rafailov et al., 2023~\cite{rafailov2023direct}) mathematically reparameterized this KL-constrained reward objective directly in terms of log-probability ratios between the learned policy $\pi_\theta$ and the reference policy $\pi_{\text{ref}}$, eliminating the separate reward network and online reinforcement learning rollouts in favor of a stable classification-style loss over preference pairs:
   \begin{equation}
     \mathcal{L}_{\mathrm{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l)} \!\left[\log \sigma\!\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right].
@@ -998,13 +1311,13 @@ While early ChatGPT popularized single-turn conversational question answering, a
 
 From 2023 through 2026, the frontier of AI shifted decisively from chatbots to \textbf{autonomous agentic workflows} (Figure~\ref{fig:agents}):
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Chain-of-Thought, Test-Time Compute Scaling, and RLVR:} Prompting or reinforcement-training models to emit explicit intermediate reasoning traces (\textbf{Chain-of-Thought}, Wei et al., 2022~\cite{wei2022chain}) unlocked \textbf{inference-time scaling} (``System 2'' deliberation). Rather than emitting a single reflexive answer, inference-time algorithms allocate variable compute via \textbf{Best-of-$N$ sampling} scored by a \textbf{Process Reward Model (PRM)} or tree search over intermediate steps. In parallel, \textbf{Reinforcement Learning with Verifiable Rewards (RLVR)} (exemplified by OpenAI's o1/o3 and DeepSeek-R1) replaces subjective human preference models with deterministic ground-truth verifiers---such as unit test suites, compilers, and formal math checkers---enabling policies to self-discover backtracking, verification, and error correction through pure trial-and-error RL.
+  \item \textbf{Chain-of-Thought, Test-Time Compute Scaling, and RLVR:} Prompting or reinforcement-training models to emit explicit intermediate reasoning traces (\textbf{Chain-of-Thought [CoT]}, Wei et al., 2022~\cite{wei2022chain}) unlocked \textbf{inference-time scaling} (``System 2'' deliberation). Rather than emitting a single reflexive answer, inference-time algorithms allocate variable compute via \textbf{Best-of-$N$ sampling} scored by a \textbf{Process Reward Model (PRM)} or tree search over intermediate steps. In parallel, \textbf{Reinforcement Learning with Verifiable Rewards (RLVR)} (exemplified by OpenAI's o1/o3 and DeepSeek-R1) replaces subjective human preference models with deterministic ground-truth verifiers---such as unit test suites, compilers, and formal math checkers---enabling policies to self-discover backtracking, verification, and error correction through pure trial-and-error RL.
   \item \textbf{The ReAct Loop (Interleaving Chain-of-Thought Reasoning with Tool Actions):} Introduced by \textbf{Shunyu Yao et al.\ (2023)}~\cite{yao2022react} alongside \textbf{Toolformer} (Schick et al., 2023~\cite{schick2023toolformer}), an LLM agent grounds Chain-of-Thought reasoning by embedding it inside a stateful closed control loop over its accumulated interaction context $H_{t-1} = (x_0, \tau_1, a_1, o_1, \dots, o_{t-1})$:
   \[
     (\tau_t, a_t) \sim \pi_\theta(\cdot \mid H_{t-1}), \qquad o_t = \mathrm{Env}(a_t), \qquad H_t = H_{t-1} \cup \{(\tau_t, a_t, o_t)\},
   \]
-  alternating internal CoT reasoning traces $\tau_t$ (\textit{Think}), structured tool invocation $a_t$ (\textit{Act}), and deterministic environment observation $o_t$ (\textit{Observe})---so symbolic tool outputs continually reality-check the reasoning chain.
-  \item \textbf{Standardized Tool Ecosystems \& Systemic Reliability Limits:} Through typed JSON-schema function calling and open specifications such as the \textbf{Model Context Protocol (MCP)} (a standardized client--server interface exposing external tools, resources, and prompts), contemporary agents edit multi-file codebases, run bash sandboxes and compiler suites, query live SQL databases, and coordinate specialized sub-agents. Yet multi-step autonomy introduces two acute reliability challenges: (1) \textbf{Compounding Error}, where even a low per-step failure rate $\epsilon$ yields $k$-step trajectory reliability $(1 - \epsilon)^k \approx e^{-\epsilon k}$, collapsing exponentially on long horizons unless grounded by deterministic verifiers; and (2) \textbf{Indirect Prompt Injection}, where untrusted external observations $o_t$ share the same token stream as trusted system instructions $x_0$, requiring strict sandbox isolation and least-privilege tool gating.
+  alternating internal CoT reasoning traces $\tau_t$ (\textit{Think}), structured tool invocation $a_t$ (\textit{Act}), and deterministic environment observation $o_t$ (\textit{Observe})---appending each tuple onto prior history via set union $\cup$ so symbolic tool outputs continually reality-check the reasoning chain.
+  \item \textbf{Standardized Tool Ecosystems \& Systemic Reliability Limits:} Through typed JSON-schema function calling and open specifications such as the \textbf{Model Context Protocol (MCP)} (a standardized client--server interface exposing external tools, resources, and prompts), contemporary agents edit multi-file codebases, run bash sandboxes and compiler suites, query live Structured Query Language (SQL) databases, and coordinate specialized sub-agents. Yet multi-step autonomy introduces two acute reliability challenges: (1) \textbf{Compounding Error}, where even a low per-step failure rate $\epsilon$ yields $k$-step trajectory reliability $(1 - \epsilon)^k \approx e^{-\epsilon k}$, collapsing exponentially on long horizons unless grounded by deterministic verifiers; and (2) \textbf{Indirect Prompt Injection}, where untrusted external observations $o_t$ share the same token stream as trusted system instructions $x_0$, requiring strict sandbox isolation and least-privilege tool gating.
 \end{itemize}
 
 By coupling stochastic neural reasoning with deterministic external execution environments (compilers, interpreters, and formal verifiers), autonomous agents bring our seventy-five-year survey full circle---motivating a concluding synthesis of all four paradigm shifts and an examination of whether AI's future path is symbolic, probabilistic, or a fusion of both.
@@ -1036,7 +1349,7 @@ Standing in November 2026, we can view the 75-year trajectory from Alan Turing's
     \midrule
     \textbf{I.\ Symbolic AI} (1950--1997) & Humans supply rules \& evaluation logic; machine searches states & Exact logic, Lisp symbol trees, Alpha-Beta minimax $V(s, d)$ & Turing Test, Dartmouth, ELIZA, \textbf{IBM Deep Blue (1997)} & Combinatorial explosion ($b^d$), Frame Problem, Moravec's Paradox \\
     \addlinespace[4pt]
-    \textbf{II.\ Statistical ML} (1990s--2011) & Humans craft features $\phi(x)$; machine fits decision weights & Regularized ERM, SVM margins, trees, Logistic Regression & SVMs, Random Forests, \textbf{IBM Watson (2011)} & Manual feature-engineering ceiling (SIFT, HOG, MFCC, TF-IDF) \\
+    \textbf{II.\ Statistical ML} (1990s--2011) & Humans craft features $\phi(x)$; machine fits decision weights & Regularized Empirical Risk, SVM margins, trees, Logistic Regression & SVMs, Random Forests, \textbf{IBM Watson (2011)} & Manual feature-engineering ceiling (SIFT, HOG, MFCC, TF-IDF) \\
     \addlinespace[4pt]
     \textbf{III.\ Deep Learning} (1958 Roots $\rightarrow$ 2010s) & Machine learns layered features directly from raw inputs & Backprop SGD on GPUs; CNNs, LSTMs, GANs, Deep RL + MCTS & Perceptron, \textbf{AlexNet (2012)}, \textbf{AlphaGo (2016)} & Human label cost ($10^6\text{--}10^7$); RNN $O(T)$ sequential GPU bottleneck \\
     \addlinespace[4pt]
@@ -1081,7 +1394,7 @@ Across all four paradigms, the decisive engineering rupture lies between Paradig
   \end{tabularx}
 \end{table}
 
-In an autoregressive Large Language Model, generating a sequence $y = (y_1, \dots, y_M)$ given context $x$ consists of repeatedly sampling from a temperature-scaled categorical distribution:
+In an autoregressive Large Language Model, generating a sequence $y = (y_1, \dots, y_M)$ given prompt context $x$ consists of repeatedly sampling ($\sim$) each next token $y_t$ given $x$ and all previously emitted tokens $y_{<t} \equiv (y_1, \dots, y_{t-1})$ from a temperature-scaled categorical probability distribution over vocabulary $V$:
 \begin{equation}
   P_\theta(y_t = v \mid x, y_{<t}) = \frac{\exp(z_{t,v} / T)}{\sum_{v' \in V} \exp(z_{t,v'} / T)},
 \end{equation}
@@ -1104,8 +1417,8 @@ Historical evidence across all four paradigms establishes that neither pure extr
   \item \textbf{Why Purely Probabilistic AI Cannot Stand Alone:} Unconstrained autoregressive token sampling $y_t \sim P_\theta(y_t \mid x, y_{<t})$ provides no hard soundness invariant. Over long $k$-step reasoning or software workflows, even small per-step hallucination probabilities compound exponentially, causing fragile silent failures unless grounded and verified externally.
   \item \textbf{Why the Future Combines Both (The Neuro-Symbolic Loop):} Rather than treating symbolic logic and deep learning as mutually exclusive rivals---as the field did from 1956 through 2010---frontier architectures separate labor between two complementary substrates, a synthesis directly foreshadowed when \textbf{AlphaGo (2016)} and \textbf{AlphaZero (2017)} paired continuous convolutional neural networks ($p_\sigma, v_\theta$) with discrete symbolic Monte Carlo Tree Search:
   \begin{enumerate}[leftmargin=1.5em]
-    \item \textbf{Probabilistic Proposer ($\pi_\theta$):} Foundation models absorb unstructured open-world context, perform intuitive pattern association across modalities, and translate ambiguous human intent into candidate hypotheses, executable code patches, API calls, or formal proof tactics.
-    \item \textbf{Symbolic Verifier and Search Harness ($V_{\text{sym}}$):} Deterministic symbolic engines---compilers, static type checkers, unit test suites, SQL/database constraint engines, SMT/SAT solvers, formal theorem provers (such as Lean~4), grammar-constrained finite-state decoding automata, and explicit tree-search controllers---evaluate proposed outputs rigorously, reject invalid states, and return exact diagnostic feedback for iterative self-correction.
+    \item \textbf{Probabilistic Proposer ($\pi_\theta$):} Foundation models absorb unstructured open-world context, perform intuitive pattern association across modalities, and translate ambiguous human intent into candidate hypotheses, executable code patches, Application Programming Interface (API) calls, or formal proof tactics.
+    \item \textbf{Symbolic Verifier and Search Harness ($V_{\text{sym}}$):} Deterministic symbolic engines---compilers, static type checkers, unit test suites, SQL/database constraint engines, Satisfiability Modulo Theories / Boolean Satisfiability (SMT/SAT) solvers, formal theorem provers (such as Lean~4), grammar-constrained finite-state decoding automata, and explicit tree-search controllers---evaluate proposed outputs rigorously, reject invalid states, and return exact diagnostic feedback for iterative self-correction.
   \end{enumerate}
 \end{itemize}
 

@@ -220,7 +220,7 @@
     \includegraphics[width=0.82\textwidth,height=3.0cm,keepaspectratio]{assets/fig_backprop_gd.png}
   \vspace{0.15cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{End-to-End Loop:} Stacked perceptrons $\rightarrow$ logits $\rightarrow$ \textbf{Softmax} probabilities $\rightarrow$ \textbf{Cross-Entropy Loss} gives error signal $(p - y)$
+    \item \textbf{End-to-End Loop:} Stacked perceptrons $\rightarrow$ logits $z$ $\rightarrow$ \textbf{Softmax} probabilities $p$ $\rightarrow$ \textbf{Cross-Entropy Loss} gives error signal $(p - e_y)$
     \item \textbf{Backpropagation (Werbos 1974; Rumelhart, Hinton, \& Williams 1986):} Reverse-mode chain rule assigns credit backward in $\mathcal{O}(\text{forward pass})$
     \item \textbf{Optimizer of Paradigms III \& IV:} \textbf{SGD / Adam} gradient descent updates weights across CNNs, RNNs, and Transformer LLMs
   \end{itemize}
@@ -256,9 +256,9 @@
     \includegraphics[width=0.82\textwidth,height=2.65cm,keepaspectratio]{assets/fig_cnn_rnn_gan.png}
   \vspace{0.06cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
-    \item \textbf{Convolutional Neural Networks (CNNs, LeCun):} Spatial hierarchy \& translation invariance for vision
-    \item \textbf{Recurrent Neural Networks (RNNs) / Long Short-Term Memory (LSTMs):} Sequential state $h_t$ --- bottlenecked by $O(T)$ serial steps \& vanishing gradients
-    \item \textbf{Generative Adversarial Networks (GANs, Goodfellow 2014):} Generator vs.\ Discriminator game $\min_G \max_D V(D,G)$ to generate synthetic data
+    \item \textbf{Convolutional Neural Networks (CNNs, LeCun):} Sliding $k \times k$ weight-shared stencils for translation-equivariant vision
+    \item \textbf{Recurrent Neural Networks (RNNs) / Long Short-Term Memory (LSTMs):} Gated memory highway ($c_t$) --- bottlenecked by $O(T)$ serial steps
+    \item \textbf{Generative Adversarial Networks (GANs, Goodfellow 2014):} Forger ($G$) vs.\ Art Detective ($D$) game $\min_G \max_D V(D,G)$ to generate synthetic data
     \item \textbf{Deep RL \& AlphaGo (2016):} Deep CNN Policy $p_\sigma(a \mid s)$ \& Value $v_\theta(s)$ nets + self-play RL \& Monte Carlo Tree Search conquered Go ($19\times 19$, $b \approx 250$, $10^{170}$ states; \textbf{Move 37} vs.\ Lee Sedol)
   \end{itemize}
 \end{frame}
@@ -287,7 +287,7 @@
   \vspace{0.10cm}
   \begin{itemize}\small\setlength{\itemsep}{2pt}
     \item \textbf{Vaswani et al. (2017):} Replaces recurrence with parallel \textbf{Multi-Head Self-Attention}:
-      $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$
+      $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)V$
     \item \textbf{Architectural + Hardware Tech (Transformers + GPUs):} $O(1)$ path length turns sequence training into parallel matrix multiplications on \textbf{GPU Tensor Cores}
     \item \textbf{Mathematical Engine (From Paradigm III):} Vocabulary logits $\rightarrow$ \textbf{Softmax} + \textbf{Cross-Entropy Loss}, backprop (Werbos 1974; Rumelhart et al.\ 1986), and \textbf{Adam} train stacked FFN perceptrons
   \end{itemize}

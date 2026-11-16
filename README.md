@@ -37,10 +37,10 @@ This repository contains the complete presentation deck, companion monograph, sp
 ├── slides.md                        # Legacy Marp Markdown deck draft (16:9)
 │
 ├── monograph.tex                    # Companion academic monograph in LaTeX
-├── monograph.pdf                    # Pre-compiled companion monograph PDF (42 pages)
+├── monograph.pdf                    # Pre-compiled companion monograph PDF (50 pages)
 │
 ├── speaker_notes.tex                # LaTeX source for printable 60-minute delivery guide
-├── speaker_notes.pdf                # Pre-compiled printable speaker notes PDF (26 pages)
+├── speaker_notes.pdf                # Pre-compiled printable speaker notes PDF (27 pages)
 ├── speaker_notes.md                 # Markdown 60-minute delivery guide with pacing & Q&A
 │
 ├── GEMINI.md                        # Project workspace instructions & style rules
@@ -60,39 +60,39 @@ This repository contains the complete presentation deck, companion monograph, sp
 * **Overview (Section 1 / Slide 1):** Seventy-Five Years of AI Paradigms (`I–IV`)
 * **I. Symbolic AI (1950–1997) — Section 2 / Slides 2–5:**
   * Alan Turing & The Imitation Game (1950)
-  * 1956 Dartmouth Workshop, Physical Symbol System Hypothesis, Logic Theorist, GPS & McCarthy's Lisp (1958)
+  * 1956 Dartmouth Workshop, Physical Symbol System Hypothesis, Logic Theorist, General Problem Solver (with Means-Ends Analysis control-flow diagram), & McCarthy's Lisp (1958 — full S-expression anatomy of atoms, linked `car`/`cdr` cons-cell pairs, prefix AST trees, homoiconicity, and Python lineage)
   * ELIZA Symbolic Pattern Matching (1966)
   * Structural Limits (Combinatorial Explosion, Frame & Qualification Problems, Moravec's Paradox) and the First (1974–1980) & Second (1987–1993) AI Winters
-  * Garry Kasparov vs. IBM Deep Blue (1997) — hardware-accelerated deterministic search
+  * Garry Kasparov vs. IBM Deep Blue (1997) — hardware-accelerated deterministic search with a concrete 2-ply chess move walkthrough and Alpha-Beta minimax tree diagram
 * **II. Statistical Machine Learning and Feature Engineering (1990s–2011) — Section 3 / Slides 6–7:**
-  * Supervised Statistical ML (Regularized Empirical Loss, Bias–Variance Tradeoff, Logistic Regression, SVMs, Random Forests, Gradient Boosting) & manual feature descriptors (SIFT, HOG, MFCCs, TF-IDF)
+  * Supervised Statistical ML with grounded engineering notation (candidate model family $\mathcal{H}$, Regularized Empirical Risk, Bias–Variance Tradeoff, Logistic Regression, SVMs, Random Forests, Gradient Boosting) & explicit defining equations for manual feature extractors (`SIFT`, `HOG`, `MFCCs`, and `TF-IDF`)
   * IBM Watson on *Jeopardy!* (2011) — DeepQA feature extraction feeding supervised regularized Logistic Regression
 * **III. Connectionism and Deep Representation Learning (1958 Roots to 2010s) — Section 4 / Slides 8–12:**
-  * Frank Rosenblatt's Perceptron (1958) & the Minsky–Papert XOR Impasse (1969)
-  * Gradient Descent & Backpropagation (1986)
+  * Frank Rosenblatt's Perceptron (1958, $\hat{y} = \Theta(w^\top x + b)$) & the Minsky–Papert XOR Impasse (1969)
+  * Gradient Descent & Backpropagation (1986) — defined gradient ($\nabla$), Hadamard product ($\odot$), and chain-rule notation across the unified logits $z \rightarrow$ Softmax $p \rightarrow$ Cross-Entropy error residual $(p - e_y) \rightarrow$ backprop $\rightarrow$ Adam/AdamW loop, plus 2D $(x,y)$ coordinate graphs for `ReLU`, `GELU`, and `SiLU` activations
   * AlexNet (2012, ImageNet 1,000 classes at 224x224x3 RGB), ResNet (2015), & the Shift to Unsupervised/Self-Supervised Learning
-  * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
+  * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs $p_\sigma(a \mid s)$ and $v_\theta(s)$, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
   * Word Vectors (Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
 * **IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
-  * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product & Multi-Head Self-Attention, RoPE, FlashAttention, KV-Cache) co-designed for parallel GPU Tensor Cores
+  * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product Attention $\mathrm{softmax}(QK^\top/\sqrt{d_k} + M)V$ over $n$-token sequences, Multi-Head Self-Attention, RoPE, FlashAttention, KV-Cache) co-designed for parallel GPU Tensor Cores
   * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$, inference overtraining) + Emergent Abilities in GPT-3+
-  * Release of ChatGPT (Nov 2022) & Post-Training Alignment (SFT, Reward Modeling, RLHF via PPO, DPO, RLVR)
+  * Release of ChatGPT (Nov 2022) & Post-Training Alignment (SFT reference policy $\pi_{\text{ref}}$, Reward Modeling, RLHF via PPO, DPO, RLVR)
   * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP, compounding step error & prompt injection safety)
 * **Epilogue / Conclusion (Section 6 / Slide 17):**
   * Cross-paradigm synthesis of all four shifts (`I–IV`, including comparative synthesis Table 3 in Section 6.1)
-  * Duality of non-determinism ($y = f(x)$ vs. $y \sim P_\theta(y \mid x, T)$) and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
+  * Duality of non-determinism ($y = f(x)$ vs. $y \sim P_\theta(y \mid x, T)$), hallucinations as a built-in consequence of probabilistic continuation, and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
 
 ---
 
 ## File Contents & Purpose
 
 ### 1. Presentation Decks & Delivery
-* **`slides.tex` & `slides.pdf`**: Primary 18-frame LaTeX Beamer presentation (`aspectratio=169`, `Madrid` theme) with an ACM color palette, TikZ flowcharts, archival photographs, and embedded figures.
+* **`slides.tex` & `slides.pdf`**: Primary 18-frame LaTeX Beamer presentation (`aspectratio=169`, `Madrid` theme) with an ACM color palette, TikZ flowcharts, archival photographs, and synchronized equations.
 * **`slides.md`**: Earlier [Marp](https://marp.app/) Markdown slide deck draft (`16:9` aspect ratio).
-* **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A.
+* **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A matching all slide and monograph equations.
 
 ### 2. Companion Monograph & Reference Drafts
-* **`monograph.tex` & `monograph.pdf`**: 42-page companion monograph containing an architectural and applied-mathematical survey, historical context, complexity/comparison tables, and bibliographic references.
+* **`monograph.tex` & `monograph.pdf`**: 50-page companion monograph containing an architectural and applied-mathematical survey with synchronized notation, inline TikZ diagrams (Dartmouth arc, GPS Means-Ends Analysis flowchart, Lisp cons-cell/AST diagram, Deep Blue Alpha-Beta chess tree, `ReLU`/`GELU`/`SiLU` 2D coordinate plots, CNN sliding-window convolution trace, LSTM gate/bottleneck diagram, and GAN minimax game loop), exact `[H]` figure/table placement with styled captions, complexity/comparison tables, and bibliographic references.
 * **`gemini/`**: Previous monograph reference iterations (`gemini-01.pdf`, `gemini-02.pdf`, `gemini-03.pdf`).
 
 ### 3. Diagram Generation & Visual Assets (`generate_diagrams.py`, `assets/`)
