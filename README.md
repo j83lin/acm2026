@@ -70,8 +70,8 @@ This repository contains the complete presentation deck, companion monograph, sp
 * **III. Connectionism and Deep Representation Learning (1958 Roots to 2010s) — Section 4 / Slides 8–12:**
   * Frank Rosenblatt's Perceptron (1958, $\hat{y} = \Theta(w^\top x + b)$) & the Minsky–Papert XOR Impasse (1969)
   * Gradient Descent & Backpropagation (1986) — defined gradient ($\nabla$), Hadamard product ($\odot$), and chain-rule notation across the unified logits $z \rightarrow$ Softmax $p \rightarrow$ Cross-Entropy error residual $(p - e_y) \rightarrow$ backprop $\rightarrow$ Adam/AdamW loop, plus 2D $(x,y)$ coordinate graphs for `ReLU`, `GELU`, and `SiLU` activations
-  * AlexNet (2012, ImageNet 1,000 classes at 224x224x3 RGB), ResNet (2015), & the Shift to Unsupervised/Self-Supervised Learning
-  * Core Deep Learning Architectures (CNNs, RNNs/LSTMs, GANs, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs $p_\sigma(a \mid s)$ and $v_\theta(s)$, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
+  * AlexNet (2012, ImageNet 1,000 classes at 224x224x3 RGB), ResNet (2015), & the Shift to Unsupervised/Self-Supervised Learning (autoregressive CLM, masked reconstruction $x_{\setminus\mathcal{M}}$, and InfoNCE contrastive matching)
+  * Core Deep Learning Architectures (CNNs as sliding $k \times k$ stencils, RNNs/LSTMs with gated cell-state highway $c_t$, GANs as Forger $G$ vs. Art Detective $D$, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs $p_\sigma(a \mid s)$ and $v_\theta(s)$, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
   * Word Vectors (Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
 * **IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
   * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product Attention $\mathrm{softmax}(QK^\top/\sqrt{d_k} + M)V$ over $n$-token sequences, Multi-Head Self-Attention, RoPE, FlashAttention, KV-Cache) co-designed for parallel GPU Tensor Cores
