@@ -19,3 +19,6 @@ wheels/
 *.snm
 *.synctex.gz
 *.toc
+
+# Browser / Puppeteer cache
+chrome/

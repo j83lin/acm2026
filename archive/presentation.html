@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Large Language Model Paradigm Shift: From Determinism to General Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script>
+    function renderAllMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false},
+            {left: "\\[", right: "\\]", display: true}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'loose',
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+      xychart: { width: 800, height: 320 }
+    });
+  </script>
+
+  <style>
+    :root {
+      --r-main-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --r-heading-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --r-main-color: #24292f;
+      --r-heading-color: #0969da;
+    }
+    .reveal {
+      font-size: 21px;
+      text-align: left;
+    }
+    .reveal .slides {
+      text-align: left;
+    }
+    .reveal h1 {
+      font-size: 1.75em;
+      font-weight: 700;
+      color: #1f2328;
+      margin-bottom: 0.35em;
+      text-align: center;
+    }
+    .reveal h2 {
+      font-size: 1.25em;
+      font-weight: 700;
+      color: #0969da;
+      margin-top: 0.1em;
+      margin-bottom: 0.3em;
+      border-bottom: 2px solid #eaeef2;
+      padding-bottom: 0.2em;
+    }
+    .reveal h3 {
+      font-size: 1.0em;
+      font-weight: 600;
+      color: #57606a;
+      margin-bottom: 0.4em;
+    }
+    .reveal p {
+      margin: 0.35em 0;
+      line-height: 1.42;
+    }
+    .reveal ul, .reveal ol {
+      margin: 0.3em 0 0.5em 1.5em;
+      line-height: 1.4;
+    }
+    .reveal li {
+      margin-bottom: 0.28em;
+    }
+    .reveal code {
+      background: #f6f8fa;
+      padding: 0.15em 0.35em;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #0550ae;
+    }
+    .slide-quote {
+      background: #fff8c5;
+      border-left: 4px solid #d4a72c;
+      padding: 0.55em 0.9em;
+      margin: 0.4em 0;
+      border-radius: 4px;
+      font-style: italic;
+      font-size: 0.9em;
+      color: #4d2d00;
+    }
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.7em;
+      margin: 0.5em 0;
+    }
+    .slide-table th {
+      background: #0969da;
+      color: #ffffff;
+      padding: 6px 9px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .slide-table td {
+      padding: 5px 9px;
+      border-bottom: 1px solid #d0d7de;
+      vertical-align: top;
+    }
+    .slide-table tr:nth-child(even) {
+      background: #f6f8fa;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      margin: 0.4em 0;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 7px;
+    }
+    .mermaid svg {
+      max-height: 310px;
+      width: auto !important;
+    }
+    .math-block {
+      background: #f6f8fa;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin: 0.4em 0;
+      text-align: center;
+      font-size: 1.02em;
+      border: 1px solid #eaeef2;
+    }
+    section[data-slide-idx="1"] ol.slide-list {
+      font-size: 0.52em;
+      column-count: 2;
+      column-gap: 30px;
+      line-height: 1.32;
+      margin-left: 1.2em;
+    }
+    section[data-slide-idx="2"] ol.slide-list li {
+      margin-bottom: 0.3em;
+    }
+    .slide-nav-hint {
+      position: fixed;
+      bottom: 8px;
+      left: 15px;
+      font-size: 0.5em;
+      color: #8c959f;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section class="presentation-slide" data-slide-idx="3" style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;">
+  <h1 style="font-size: 2.1em; font-weight: 700; color: #1f2328; margin-bottom: 0.25em;">The Large Language Model Paradigm Shift</h1>
+  <h3 style="font-size: 1.35em; font-weight: 600; color: #0969da; margin-bottom: 1.8em;">From Determinism to General Intelligence</h3>
+  <div style="margin-top: 15px;">
+    <p style="font-size: 1.35em; font-weight: bold; color: #1f2328; margin-bottom: 8px;">Johnny Lin, PhD</p>
+    <p style="font-size: 1.0em; color: #57606a;">OC ACM Meeting &bull; November 18, 2026</p>
+  </div>
+</section><section class="presentation-slide" data-slide-idx="4">
+<h2>Lecture Outline</h2>
+<table class="slide-table">
+<thead>
+<tr>
+  <th>Section</th>
+  <th>Core Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>1. Early AI: Symbolic Logic vs. Connectionism</strong></td>
+  <td>Turing Test (1950), Rosenblatt's Perceptron (1958), Expert Systems, Deep Blue & Watson</td>
+</tr>
+<tr>
+  <td><strong>2. Deep Learning & Sequence Models (2010s)</strong></td>
+  <td>AlexNet (2012), Supervised vs. Self-Supervised Shift, Word2Vec, LSTMs & Seq2Seq</td>
+</tr>
+<tr>
+  <td><strong>3. The 2017 Transformer Breakthrough</strong></td>
+  <td>Self-Attention ($Q, K, V$), $O(1)$ Path Length & Hardware Synergy</td>
+</tr>
+<tr>
+  <td><strong>4. Scaling Laws, Emergence & ChatGPT (2020–2022)</strong></td>
+  <td>Power Laws, Emergent Abilities, SFT & RLHF Alignment</td>
+</tr>
+<tr>
+  <td><strong>5. The Emerging Frontier (2024–Present)</strong></td>
+  <td>System-2 Deliberate Reasoning, ReAct Loops & Tool Execution</td>
+</tr>
+<tr>
+  <td><strong>6. Synthesis: 75 Years of AI in One Arc</strong></td>
+  <td>Chronological Evolution of Paradigms, Mechanisms & Bottlenecks (1950–2026)</td>
+</tr>
+<tr>
+  <td><strong>7. Conclusion: The Fundamental Paradigm Shift</strong></td>
+  <td>The Great Inversion, Rich Sutton's <em>The Bitter Lesson</em> & Core Takeaways</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+**Speaker Notes:** Welcome everyone. Today we are surveying the defining 75-year journey of artificial intelligence: how we transitioned from human-authored rules, deterministic logic, and brute-force search to large-scale emergent neural models. We will trace this arc through the foundational tension between Symbolic AI and Connectionism—from Alan Turing and Frank Rosenblatt's Perceptron, through landmark systems like Deep Blue and IBM Watson, to the Transformer, ChatGPT, and autonomous reasoning agents.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="6">
+<h1>Part 1: Early AI & Symbolic Logic (1950s–1970s)</h1>
+<h3>Alan Turing, "GOFAI" & The Physical Symbol System Hypothesis</h3>
+<ul class="slide-list">
+  <li><strong>Alan Turing & The Imitation Game (1950 — <em>"Computing Machinery and Intelligence"</em>):</strong></li>
+  <li>Bypassed metaphysical debates (<em>"Can machines think?"</em>) with an operational test: <strong>The Turing Test</strong>.</li>
+  <li>Posited that <strong>natural language conversation</strong> is the ultimate behavioral benchmark of generalized intelligence.</li>
+  <li><strong>The Physical Symbol System Hypothesis (Newell & Simon, 1976):</strong></li>
+  <li>The foundational axiom of Good Old-Fashioned AI (GOFAI): <em>A physical symbol system has the necessary and sufficient means for general intelligent action.</em></li>
+  <li>Intelligence was modeled as <strong>deterministic manipulation of discrete symbols</strong> via formal syntax.</li>
+  <li><strong>Early Landmark Systems:</strong></li>
+  <li><strong>Dartmouth Workshop (1956):</strong> Coined "Artificial Intelligence" (McCarthy, Minsky, Rochester, Shannon).</li>
+  <li><strong>Logic Theorist (1956 — Newell, Simon, Shaw):</strong> First AI program; proved 38 theorems in Russell & Whitehead's <em>Principia Mathematica</em>.</li>
+  <li><strong>ELIZA (1966 — Joseph Weizenbaum, MIT):</strong> Simulated a therapist via regex pattern matching; revealed the <strong>"ELIZA Effect"</strong> (humans projecting understanding onto mindless keyword reflection).</li>
+  <li><strong>SHRDLU (1970 — Terry Winograd, MIT):</strong> Natural language parsing restricted to a tabletop "blocks world."</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** In 1950, Alan Turing published his seminal paper in Mind, defining the Imitation Game. Turing realized that language is the ultimate expression of human intelligence. Newell and Simon followed with the Physical Symbol System Hypothesis: if you manipulate discrete symbols according to logical rules, you get intelligence. ELIZA in 1966 showed that simple keyword substitution could trick humans, while SHRDLU proved symbolic reasoning worked—provided the universe was just six colored blocks.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="7">
+<h2>Frank Rosenblatt, The Perceptron & Neural Networks</h2>
+<h3>The Parallel Birth of Connectionism (1957–1986)</h3>
+<div class="mermaid">
+flowchart LR
+    subgraph Perceptron["The Rosenblatt Perceptron (1957/58)"]
+        x1["Inputs (x₁, x₂, x₃)"] -->|"Weights (w₁, w₂, w₃)"| Sum["Weighted Sum: Σ wᵢxᵢ + b"]
+        Sum --> Act["Step Function
+(1 if sum > 0 else 0)"]
+        Act --> Out["Prediction ŷ"]
+        Out -.->|"Error: e = y - ŷ"| Update["Weight Learning Rule:
+wᵢ ← wᵢ + η·(y - ŷ)·xᵢ"]
+    end
+</div>
+<ul class="slide-list">
+  <li><strong>McCulloch & Pitts (1943):</strong> First mathematical abstraction of a biological neuron (threshold logic).</li>
+  <li><strong>Frank Rosenblatt (1957/1958 — Cornell Aeronautical Lab):</strong></li>
+  <li>Built the <strong>Mark I Perceptron</strong> hardware: the first trainable artificial neural network.</li>
+  <li><strong>The Perceptron Learning Rule:</strong> Instead of hand-coding logic, weights were <strong>learned from data</strong>:</li>
+</ul>
+    $$w_i \leftarrow w_i + \eta\,(y - \hat{y})\,x_i$$
+<ul class="slide-list">
+  <li><em>New York Times (1958):</em> Hailed by the US Navy as <em>"the embryo of an electronic computer that will walk, talk, see, write, and reproduce itself."</em></li>
+  <li><strong>Minsky & Papert's Critique & The First AI Winter (1969):</strong></li>
+  <li>Mathematically proved that single-layer perceptrons <strong>cannot solve non-linear problems (the XOR problem)</strong>.</li>
+  <li>Crushed funding for neural networks for over a decade, handing dominance to symbolic logic.</li>
+  <li><strong>The Connectionist Renaissance — Backpropagation (Rumelhart, Hinton & Williams, 1986):</strong></li>
+  <li>Unlocked <strong>Multi-Layer Perceptrons (MLPs)</strong> via the chain rule, enabling hidden layers to learn non-linear representations and setting the foundation for modern deep learning.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Right alongside symbolic AI, a rival vision was born: Connectionism. In 1957, Frank Rosenblatt built the Mark I Perceptron. For the first time, a machine did not execute human rules—it adjusted continuous numerical weights based on errors! But in 1969, Marvin Minsky and Seymour Papert published their famous mathematical critique, proving that single-layer perceptrons could not even solve a basic XOR gate. That triggered the First AI Winter for neural networks. It took until 1986, when Rumelhart, Geoff Hinton, and Ronald Williams popularized Backpropagation, to prove that multi-layer networks with hidden representations could learn non-linear patterns, laying the groundwork for modern deep learning.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="8">
+<h2>The Era of Expert Systems (1970s–1980s)</h2>
+<h3>Scaling Determinism to Industrial Workflows</h3>
+<div class="mermaid">
+flowchart LR
+    HE["Domain Experts (Physicians, Hardware Specs)"] -->|"Manual Interviews"| KE["Knowledge Engineers"]
+    KE -->|"Hand-Craft IF-THEN Rules"| KB[("Knowledge Base (Thousands of Rules)")]
+    KB --> IE["Inference Engine (Forward & Backward Chaining)"]
+    U["User Symptoms / Case Data"] --> IE
+    IE --> D["Deterministic Output (Diagnosis / Config)"]
+</div>
+<ul class="slide-list">
+  <li><strong>Architecture of an Expert System:</strong></li>
+</ul>
+<ol class="slide-list">
+  <li><strong>Knowledge Base:</strong> Domain facts and heuristics hand-coded as production rules (<code>IF premise THEN conclusion</code>).</li>
+  <li><strong>Inference Engine:</strong> Logical deduction via forward chaining (data-driven) or backward chaining (goal-driven).</li>
+</ol>
+<ul class="slide-list">
+  <li><strong>Industrial Triumphs:</strong></li>
+  <li><strong>MYCIN (1972–1976, Shortliffe, Stanford):</strong> ~600 rules diagnosing blood infections and antibiotic therapies; outperformed junior physicians in controlled clinical evaluations.</li>
+  <li><strong>XCON / R1 (1980, McDermott, CMU & DEC):</strong> ~2,500 to 10,000+ rules configuring VAX supercomputers; saved DEC an estimated <strong>\$25M–\$40M per year</strong>.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** While neural networks were in their winter, Symbolic AI peaked in Expert Systems. Knowledge engineers interviewed doctors and hardware engineers to hand-craft thousands of IF-THEN rules. MYCIN diagnosed blood infections, and DEC's XCON configured supercomputers, saving tens of millions annually. This sparked the 1980s commercial AI boom and specialized Lisp workstations.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="9">
+<h2>Why Determinism Hit a Wall</h2>
+<h3>Combinatorial Explosion, Brittleness & The AI Winters</h3>
+<ul class="slide-list">
+  <li><strong>1. The Knowledge Acquisition Bottleneck (Feigenbaum's Bottleneck):</strong></li>
+  <li>Humans possess vast <strong>tacit knowledge</strong> (<em>Polanyi's Paradox: "We know more than we can tell"</em>).</li>
+  <li>Maintaining 10,000+ interacting rules became unmanageable: adding rule #10,001 broke rules #412 and #3,890.</li>
+  <li><strong>2. Extreme Brittleness Outside Closed Worlds:</strong></li>
+  <li>Zero graceful degradation: if inputs deviated slightly from the ontology, systems failed catastrophically.</li>
+  <li>Famous failure: A medical skin-disease expert system presented with data about a <strong>rusting car</strong> diagnosed it with <em>measles</em> because rust matched the red discoloration rule.</li>
+  <li><strong>3. The Commonsense & Combinatorial Wall:</strong></li>
+  <li><strong>Cyc Project (1984, Doug Lenat):</strong> Spent 40 years hand-coding millions of commonsense assertions (e.g., <em>"You can't be your own mother"</em>), yet still struggled with basic linguistic ambiguity.</li>
+  <li><strong>Result: The Second AI Winter (late 1980s):</strong> Maintenance costs exploded, specialized Lisp machines became obsolete against commodity PCs, and DARPA pulled funding.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Why did expert systems collapse into the Second AI Winter? Polanyi's paradox: experts cannot articulate all the subconscious heuristics they use. Rules don't have a concept of similarity—in natural language, words are ambiguous and context-dependent. You simply cannot write enough IF-THEN rules to parse the open world.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="10">
+<h2>The Peak of Symbolic AI: IBM Deep Blue & IBM Watson</h2>
+<h3>Masterpieces of Specialized Search and Curated NLP</h3>
+<div class="mermaid">
+flowchart LR
+    subgraph DeepBlue["IBM Deep Blue (1997)"]
+        direction TB
+        DB1["Closed-World Rules (Chess)"] --> DB2["Custom VLSI ASICs
+(200M positions/sec)"]
+        DB2 --> DB3["Alpha-Beta Minimax Search
++ Hand-Tuned Eval Function"]
+        DB3 --> DB4["Defeated Garry Kasparov"]
+    end
+    subgraph Watson["IBM Watson (2011)"]
+        direction TB
+        W1["Semi-Structured Text
+(Encyclopedias, Dictionaries)"] --> W2["DeepQA Architecture
+(100+ Hand-Engineered NLP Modules)"]
+        W2 --> W3["Hypothesis Generation
+& Confidence Scoring"]
+        W3 --> W4["Defeated Ken Jennings (Jeopardy!)"]
+    end
+</div>
+<ul class="slide-list">
+  <li><strong>IBM Deep Blue (1997 — Campbell, Hoane, Hsu):</strong></li>
+  <li><strong>The Triumph:</strong> Defeated World Chess Champion Garry Kasparov (3.5–2.5).</li>
+  <li><strong>The Engine:</strong> Evaluated <strong>200 million chess positions per second</strong> using custom VLSI chips, alpha-beta minimax search, and grandmaster-tuned evaluation heuristics.</li>
+  <li><strong>The Limitation:</strong> Purely narrow closed-world search. It possessed <strong>zero general intelligence</strong>—change one rule of the board and it was helpless; it could not play checkers or read a word.</li>
+  <li><strong>IBM Watson (2011 — Ferrucci et al., DeepQA Project):</strong></li>
+  <li><strong>The Triumph:</strong> Defeated champions Ken Jennings and Brad Rutter on <em>Jeopardy!</em>.</li>
+  <li><strong>The Engine:</strong> An ensemble of 100+ algorithmic techniques: rule-based parsers, entity extractors, semantic relation detection, ontologies (DBpedia, WordNet), and logistic classifiers.</li>
+  <li><strong>The Wall ("Watson for Oncology"):</strong> When IBM attempted to deploy Watson to clinical oncology, it stumbled. Hospital notes are messy, ambiguous, and contradictory. Hand-crafted feature engineering could not scale to open-world medical nuance.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Before deep learning took over, symbolic systems achieved two historic summits. In 1997, IBM Deep Blue defeated Garry Kasparov using raw computational search: 200 million board positions a second. Deep Blue proved Sutton's Bitter Lesson—compute and search beat human intuition in closed systems—yet Deep Blue had zero semantic comprehension. In 2011, IBM Watson conquered Jeopardy! using the DeepQA architecture. Watson was the ultimate masterpiece of pre-deep-learning NLP: hundreds of hand-engineered linguistic parsers and curated knowledge bases. But when IBM tried to apply Watson to oncology, it hit a wall. Clinical medicine is not trivia; you cannot hand-engineer enough linguistic features to handle the contradictory, nuanced reality of human health. That wall proved that NLP needed continuous neural representations.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="11">
+<h1>Part 2: AlexNet & The Supervision Shift (2012–2013)</h1>
+<h3>From Supervised Human Labeling to Unsupervised / Self-Supervised Learning</h3>
+<div class="mermaid">
+flowchart LR
+    subgraph Sup["Supervised Learning (AlexNet, 2012)"]
+        direction TB
+        S1["1.2M Images (ImageNet)"] --> S2["Explicit Human Labels (xᵢ, yᵢ)"]
+        S2 --> S3["8-Layer CNN on 2 GPUs
+(Error: 26.2% → 15.3%)"]
+        S3 --> S4["Bottleneck: Human Annotation Ceiling (~10⁶)"]
+    end
+    subgraph SelfSup["Unsupervised / Self-Supervised Learning (NLP, 2013+)"]
+        direction TB
+        U1["Raw Unlabeled Text (Internet Scale)"] --> U2["Data Supervises Itself
+(Predict Context / Next Token)"]
+        U2 --> U3["Zero Human Labeling Required"]
+        U3 --> U4["Scales to 10¹²+ Tokens"]
+    end
+</div>
+<ul class="slide-list">
+  <li><strong>The 2012 Deep Learning Ignition — AlexNet (Krizhevsky, Sutskever & Hinton, 2012):</strong></li>
+  <li>Trained an 8-layer Convolutional Neural Network (CNN) across two NVIDIA GTX 580 GPUs on <strong>ImageNet</strong> (1.2M human-labeled images across 1,000 categories, curated by Fei-Fei Li et al.).</li>
+  <li>Slashed the ILSVRC error rate from <strong>26.2% $\rightarrow$ 15.3%</strong>, proving that deep neural networks trained on GPUs obliterate hand-engineered features.</li>
+  <li><strong>The Supervised Learning Bottleneck:</strong></li>
+  <li>AlexNet was <strong>purely supervised</strong>: every training step required a manual human label $(x_i, y_i)$.</li>
+  <li>Crowdsourcing $10^6$ labeled photos worked for vision, but you <strong>cannot</strong> hand-label trillions of words of human thought, syntax, and world knowledge.</li>
+  <li><strong>The Paradigm Shift: Supervised $\rightarrow$ Unsupervised / Self-Supervised Learning:</strong></li>
+  <li><strong>Supervised Learning (2012):</strong> Capped at ~$10^5$–$10^6$ examples by human annotation cost and time.</li>
+  <li><strong>Unsupervised / Self-Supervised Learning (2013+):</strong> Raw data supervises itself (predicting masked or adjacent words)—requiring <strong>zero human labeling</strong> and unlocking $10^{12}+$ internet tokens!</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** In September 2012, Alex Krizhevsky, Ilya Sutskever, and Geoff Hinton ignited the modern deep learning revolution with AlexNet on Fei-Fei Li's ImageNet dataset. By training an 8-layer convolutional network on two NVIDIA GTX 580 GPUs across 1.2 million human-labeled photos, they cut the computer vision error rate nearly in half—from 26.2% down to 15.3%. But AlexNet exposed a new bottleneck: Supervised Learning. Every single image in ImageNet required a human being on Mechanical Turk to manually label it. For human language and general intelligence, you cannot pay humans to hand-label trillions of sentences. To scale deep learning to language, AI had to pivot from Supervised Learning to Unsupervised and Self-Supervised Learning—where raw, unlabeled text provides its own supervision signal.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="12">
+<h2>Turning Language into Continuous Vector Geometry</h2>
+<h3>Word2Vec (2013), GloVe (2014) & Semantic Linear Algebra</h3>
+<ul class="slide-list">
+  <li><strong>The Flaw of Symbolic / One-Hot Representations:</strong></li>
+  <li>In classical NLP, every word in a vocabulary $V$ is a sparse one-hot vector ($|V| pprox 50,000$):</li>
+</ul>
+    $$ec{w}_{	ext{hotel}} = [0, 0, \dots, 1, \dots, 0], \quad ec{w}_{	ext{motel}} = [0, 1, \dots, 0, \dots, 0]$$
+<ul class="slide-list">
+  <li><strong>The Orthogonality Problem:</strong> $ec{w}_{	ext{hotel}} \cdot ec{w}_{	ext{motel}} = 0$. Zero mathematical notion of semantic similarity!</li>
+  <li><strong>The Distributional Hypothesis (J.R. Firth, 1957):</strong> <em>"You shall know a word by the company it keeps."</em></li>
+  <li><strong>The Breakthrough — Word2Vec (Mikolov et al., 2013) & GloVe (2014):</strong></li>
+  <li>Trained shallow neural networks (<strong>CBOW</strong> and <strong>Skip-Gram</strong>) on billions of unlabeled words to predict surrounding context.</li>
+  <li>Compressed discrete words into dense, continuous vectors $ec{v} \in \mathbb{R}^{300}$.</li>
+  <li><strong>Language Becomes Linear Algebra:</strong></li>
+</ul>
+  $$ec{v}(	ext{"King"}) - ec{v}(	ext{"Man"}) + ec{v}(	ext{"Woman"}) pprox ec{v}(	ext{"Queen"})$$
+  $$ec{v}(	ext{"Paris"}) - ec{v}(	ext{"France"}) + ec{v}(	ext{"Italy"}) pprox ec{v}(	ext{"Rome"})$$
+<aside class="notes">
+**Speaker Notes:** In 2013, Tomas Mikolov at Google published Word2Vec. Instead of hand-building ontologies like WordNet or Watson's parsers, Word2Vec learned continuous 300-dimensional representations purely from raw text by predicting neighboring words. Suddenly, semantic meaning was mapped to geometric distance, and conceptual analogies became simple vector arithmetic.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="13">
+<h2>Sequence Modeling: RNNs, LSTMs & Seq2Seq (Mid-2010s)</h2>
+<h3>Moving from Words to Sentences</h3>
+<div class="mermaid">
+flowchart LR
+    subgraph Encoder["Encoder RNN / LSTM"]
+        x1["'Le'"] --> h1["h₁"]
+        x2["'chat'"] --> h2["h₂"]
+        x3["'noir'"] --> h3["h₃"]
+        h1 --> h2 --> h3
+    end
+    h3 ==>|"Fixed Context Vector c (Information Bottleneck)"| s1
+    subgraph Decoder["Decoder RNN / LSTM"]
+        s1["s₁"] --> s2["s₂"] --> s3["s₃"]
+        s1 --> y1["'The'"]
+        s2 --> y2["'black'"]
+        s3 --> y3["'cat'"]
+    end
+</div>
+<ul class="slide-list">
+  <li><strong>Recurrent Neural Networks (RNNs):</strong></li>
+  <li>Process tokens sequentially, maintaining a recurrent hidden state:</li>
+</ul>
+    $$h_t = 	anh(W_{hh} h_{t-1} + W_{xh} x_t + b)$$
+<ul class="slide-list">
+  <li><strong>Long Short-Term Memory (LSTM — Hochreiter & Schmidhuber, 1997):</strong></li>
+  <li>Added memory cells and gating (<em>input, forget, output gates</em>) to preserve gradients over longer sequences.</li>
+  <li><strong>Sequence-to-Sequence (Seq2Seq — Sutskever, Vinyals & Le, 2014):</strong></li>
+  <li><strong>Encoder</strong> compresses input sequence into a fixed vector $c$; <strong>Decoder</strong> unrolls target sequence.</li>
+  <li>Replaced phrase-based statistical machine translation at Google in 2016.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Static word vectors were revolutionary, but word order and grammar matter. In 2014, Sutskever, Vinyals, and Le introduced Sequence-to-Sequence learning with LSTMs. An Encoder compressed a French sentence into a single vector, and a Decoder emitted English. It established end-to-end neural sequence modeling.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="14">
+<h2>The Sequential Bottleneck of Recurrent Models</h2>
+<h3>Why RNNs Could Not Scale to Modern Foundation Models</h3>
+<ul class="slide-list">
+  <li><strong>1. The Fixed-Vector Compression Bottleneck:</strong></li>
+  <li>Compressing an entire 100-word paragraph into a single vector $c \in \mathbb{R}^d$ loses fine-grained nuances from early tokens.</li>
+  <li><strong>2. Vanishing & Exploding Gradients ($O(N)$ Path Length):</strong></li>
+  <li>Backpropagation Through Time (BPTT) multiplies Jacobians across $N$ sequential steps; long-distance dependencies degrade sharply beyond ~100 tokens.</li>
+  <li><strong>3. The Hardware Constraint: Zero Parallelization Across Time:</strong></li>
+  <li>To compute state $h_t$, you <strong>must</strong> wait for $h_{t-1}$.</li>
+  <li>Modern GPUs possess thousands of parallel arithmetic cores designed for massive matrix multiplication, yet RNN training was constrained to sequential <code>for</code>-loops!</li>
+  <li><strong>The Bridge — Bahdanau Attention (Bahdanau, Cho & Bengio, 2014):</strong></li>
+  <li>Allowed the Decoder to dynamically look back across all Encoder states $(h_1, \dots, h_N)$ via learned alignment weights.</li>
+  <li><em>The 2017 Epiphany:</em> If attention connects any two tokens directly, <strong>why keep recurrence at all?</strong></li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Even with LSTMs, sequential execution hit a hardware wall. You cannot compute step t without step t minus 1. During training, thousands of parallel GPU cores sit idle. In 2014, Bahdanau attention allowed the decoder to look back at all encoder hidden states. That posed the critical question: if attention already connects all tokens, why do we need the recurrent loop?
+</aside>
+</section><section class="presentation-slide" data-slide-idx="15">
+<h1>Part 3: The 2017 Breakthrough — The Transformer</h1>
+<h3><em>"Attention Is All You Need"</em> (Vaswani et al., Google Brain / Research, 2017)</h3>
+<div class="mermaid">
+flowchart TB
+    subgraph RNN["RNN / LSTM: Sequential Processing O(N) Steps"]
+        direction LR
+        t1["Token 1"] -->|"Wait"| t2["Token 2"] -->|"Wait"| t3["Token 3"] -->|"Wait"| t4["Token N"]
+    end
+    subgraph Trans["Transformer: Massively Parallel O(1) Matrix Multiplications"]
+        direction TB
+        pin["[All Tokens 1 ... N] + Positional Encodings"]
+        pin ==>|"Simultaneous GEMM Matrix Multiplications"| SA["Multi-Head Self-Attention Layer"]
+        SA ==> pout["Contextualized Representations across Entire Sequence"]
+    end
+</div>
+<ul class="slide-list">
+  <li><strong>The Radical Premise:</strong> Discard recurrence and convolutions <strong>entirely</strong>. Process all sequence tokens <strong>simultaneously</strong> using <strong>Self-Attention</strong> and <strong>Positional Encodings</strong>.</li>
+  <li><strong>Path Length Between Any Two Tokens:</strong></li>
+  <li><strong>RNN / LSTM:</strong> $O(N)$ sequential operations (signals degrade across sequence length).</li>
+  <li><strong>Transformer Self-Attention:</strong> $O(1)$ operations—Token 1 attends directly to Token 4,000 in a single layer!</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** In June 2017, Vaswani and team introduced the Transformer. They discarded recurrence completely. By feeding all tokens simultaneously with positional encodings, every token attends to every other token in parallel. The path length between any two tokens dropped from O(N) to O(1).
+</aside>
+</section><section class="presentation-slide" data-slide-idx="16">
+<h2>Inside Self-Attention: Queries, Keys & Values</h2>
+<h3>How Transformers Route Context Dynamically</h3>
+<div class="math-block">$$	ext{Attention}(Q, K, V) = 	ext{softmax}\!\left(rac{QK^T}{\sqrt{d_k}}
+ight)V$$</div>
+<ul class="slide-list">
+  <li><strong>The Database Retrieval Analogy for Every Token $x_i$:</strong></li>
+  <li><strong>Query ($Q = X W_Q$):</strong> <em>"What semantic context am I looking for?"</em></li>
+  <li><strong>Key ($K = X W_K$):</strong> <em>"What identity or feature do I advertise?"</em></li>
+  <li><strong>Value ($V = X W_V$):</strong> <em>"What actual information do I pass along if matched?"</em></li>
+  <li>$\sqrt{d_k}$ scaling prevents dot-product values from growing too large in high dimensions, preserving clean gradients.</li>
+  <li><strong>Multi-Head Attention:</strong></li>
+  <li>Runs $h$ attention heads in parallel across learned subspaces:</li>
+  <li><strong>Head 1:</strong> Resolves pronoun coreference (<em>"The animal didn't cross the street because <strong>it</strong> was tired"</em> $</li>
+</ul>
+ightarrow$ <strong>it</strong> attends to <strong>animal</strong>).
+<ul class="slide-list">
+  <li><strong>Head 2:</strong> Tracks syntactic verb-object dependencies.</li>
+  <li><strong>Head 3:</strong> Tracks topical boundaries and punctuation.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Every token projects into Queries, Keys, and Values. Q dot K transpose creates an attention matrix that weights the Values V. Multi-head attention runs this across multiple geometric subspaces simultaneously, allowing the network to track coreference, grammar, and semantics all at once.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="17">
+<h2>Hardware Synergy & The Pre-Training Explosion</h2>
+<h3>Why Transformers + GPUs Unlocked Internet-Scale Training</h3>
+<ul class="slide-list">
+  <li><strong>Dense GEMM & GPU Synergy:</strong></li>
+  <li>Self-attention ($QK^T V$) and Feed-Forward Networks (FFNs) are almost pure <strong>General Matrix Multiplications (<code>GEMM</code>)</strong>.</li>
+  <li>Perfectly aligned with NVIDIA Tensor Core architectures (Volta V100 in 2017, Ampere A100 in 2020) and Google TPUs.</li>
+  <li><strong>The Self-Supervised Objective — Causal Language Modeling:</strong></li>
+</ul>
+  $$\mathcal{L}(	heta) = -\sum_{t=1}^{T} \log P(w_t \mid w_1, w_2, \dots, w_{t-1}; 	heta)$$
+<ul class="slide-list">
+  <li><strong>Zero human labeling required:</strong> Every sentence on the internet provides its own supervisory training target (predicting the next token).</li>
+  <li><strong>Two Branches of the Transformer Family Tree:</strong></li>
+  <li><strong>Encoder-Only (BERT — Devlin et al., 2018):</strong> Masked language modeling for search & classification.</li>
+  <li><strong>Decoder-Only (GPT-1/2/3 — Radford et al., 2018–2020):</strong> Autoregressive next-token prediction—which proved to be the foundation for general intelligence.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** The Transformer solved the hardware lottery. Self-attention is pure dense matrix multiplication, precisely what NVIDIA Tensor Cores were built to accelerate. Coupled with causal next-token prediction, the training set expanded from 10,000 hand-labeled sentences to trillions of tokens of web text.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="18">
+<h1>Part 4: Scaling Laws, Emergence & The ChatGPT Moment (2020–2022)</h1>
+<h3>Predictable Empirical Physics in Neural Networks</h3>
+<ul class="slide-list">
+  <li><strong>Kaplan Scaling Laws (Kaplan et al., OpenAI, Jan 2020):</strong></li>
+  <li>Cross-entropy test loss $L$ decreases as a smooth <strong>power law</strong> across orders of magnitude against Compute ($C$), Parameters ($N$), and Data ($D$):</li>
+</ul>
+    $$L(N) \propto \left(rac{N_c}{N}
+ight)^{lpha_N}, \quad L(D) \propto \left(rac{D_c}{D}
+ight)^{lpha_D}, \quad L(C) \propto \left(rac{C_c}{C}
+ight)^{lpha_C}$$
+<ul class="slide-list">
+  <li><strong>Chinchilla Compute-Optimal Scaling (Hoffmann et al., DeepMind, Mar 2022):</strong></li>
+  <li>Proved that early LLMs (like 175B GPT-3) were <strong>undertrained</strong> on data.</li>
+  <li><strong>The Chinchilla Rule:</strong> Parameter count $N$ and training tokens $D$ must scale in <strong>equal 1:1 proportion</strong> (~20 tokens per parameter for compute-optimal training).</li>
+  <li>Chinchilla (70B params on 1.4T tokens) heavily beat the 175B GPT-3 across all downstream benchmarks!</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** In 2020, OpenAI showed that Transformer loss follows clean power laws. DeepMind refined this in 2022 with Chinchilla, proving that models and training tokens should scale equally. For the first time, AI scaling became predictable empirical engineering.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="19">
+<h2>Emergent Abilities of Large Language Models</h2>
+<h3><em>"More Is Different"</em> — Quantitative Scale to Qualitative Shifts</h3>
+<div class="mermaid">
+xychart-beta
+    title "Phase Transition of Emergent Capabilities vs. Model Scale (Log FLOPs)"
+    x-axis ["10^18 FLOPs", "10^20 FLOPs", "10^21 FLOPs", "10^22 FLOPs (Breakthrough)", "10^23 FLOPs", "10^24 FLOPs"]
+    y-axis "Task Accuracy (%)" 0 --> 100
+    line [5, 6, 8, 45, 78, 92]
+</div>
+<ul class="slide-list">
+  <li><strong>Definition of Emergence (Wei et al., 2022 — <em>"Emergent Abilities of Large Language Models"</em>):</strong></li>
+</ul>
+  > <em>"An ability is emergent if it is not present in smaller models but is present in larger models; thus it cannot be predicted simply by extrapolating the performance of smaller models."</em>
+<ul class="slide-list">
+  <li><strong>Why Smooth Loss Yields Sharp Capability Jumps:</strong></li>
+  <li>While cross-entropy loss decreases smoothly, multi-step problem solving requires multiple correct tokens in sequence.</li>
+  <li>If a 5-step deduction improves from 70% to 95% per-step accuracy, overall task success jumps non-linearly from $0.70^5 pprox 16.8\%$ to $0.95^5 pprox 77.4\%$.</li>
+  <li><strong>Capabilities Unlocked by Scale (GPT-3, 175B Parameters — Brown et al., 2020):</strong></li>
+  <li><strong>In-Context Learning (Few-Shot):</strong> Adapting to novel tasks on the fly purely from prompt examples with <strong>zero weight updates</strong>.</li>
+  <li>Multi-step arithmetic, cross-lingual translation, Python code synthesis, and logical reasoning appearing abruptly past ~$10^{22}$ FLOPs.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** As models crossed scale thresholds, emergent abilities appeared. Smooth improvements in next-token accuracy produce non-linear jumps in multi-step task success. GPT-3 showed that a 175-billion parameter model could perform in-context few-shot learning with zero gradient updates.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="19b">
+<h2>Scaling Laws & Emergent Capabilities: GPT-1 to Frontier (2018–2026)</h2>
+<h3>How 7+ Orders of Magnitude of Compute Turned Smooth Loss Decay into Phase Transitions</h3>
+<div style="text-align: center; margin: 6px 0;">
+  <img src="scaling_emergence_graphic.svg" alt="Scaling Laws and Emergent Capabilities Graphic" style="max-width: 96%; max-height: 310px;" />
+</div>
+<table class="slide-table">
+<thead>
+<tr>
+  <th>Era &amp; Models</th>
+  <th>Scale (Params / Data)</th>
+  <th>Compute (FLOPs)</th>
+  <th>Key Emergent Capabilities Unlocked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>2018: GPT-1</strong></td>
+  <td>117M • ~1B words</td>
+  <td>~10<sup>19</sup></td>
+  <td>Local syntax &amp; grammar; required task-specific fine-tuning</td>
+</tr>
+<tr>
+  <td><strong>2019: GPT-2</strong></td>
+  <td>1.5B • 40GB WebText</td>
+  <td>~1.5 × 10<sup>21</sup></td>
+  <td>Multi-paragraph fluency, rudimentary zero-shot reading comprehension</td>
+</tr>
+<tr>
+  <td><strong>2020: GPT-3</strong></td>
+  <td>175B • 300B tokens</td>
+  <td>3.14 × 10<sup>23</sup></td>
+  <td><strong>Wave 1:</strong> Few-shot In-Context Learning (ICL), 3-digit math, translation</td>
+</tr>
+<tr>
+  <td><strong>2021–22: PaLM / GPT-3.5</strong></td>
+  <td>70B–540B • 1.4T+ tok</td>
+  <td>~10<sup>24</sup></td>
+  <td><strong>Wave 2a:</strong> Chain-of-Thought (CoT) reasoning, Codex Python synthesis, RLHF chat</td>
+</tr>
+<tr>
+  <td><strong>2023–24: GPT-4 / Claude 3.5</strong></td>
+  <td>MoE / 405B • 15T tok</td>
+  <td>~2–4 × 10<sup>25</sup></td>
+  <td><strong>Wave 2b:</strong> Multimodal vision/audio, 128K–2M context, JSON function calling</td>
+</tr>
+<tr>
+  <td><strong>2025–26: o3 / R1 / Claude 4</strong></td>
+  <td>Frontier + RL Scaling</td>
+  <td>10<sup>25</sup>–10<sup>26</sup>+ (+RL)</td>
+  <td><strong>Wave 3:</strong> System-2 verification, Olympiad math, Claude Code harnesses &amp; Agent Swarms</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+**Speaker Notes:** Plotting test loss against compute from GPT-1 ($10^{19}$ FLOPs) to 2026 frontier models ($10^{26}+$ FLOPs) shows a smooth power-law decay, while downstream capabilities erupt in three distinct waves: Few-Shot In-Context Learning (GPT-3, 2020), Chain-of-Thought & Multimodal Function Calling (PaLM / GPT-3.5 / GPT-4, 2021–2024), and System-2 Reasoning, Claude Code Agent Harnesses & Multi-Agent Swarms (o3 / DeepSeek-R1 / Claude 4, 2025–2026).
+</aside>
+</section><section class="presentation-slide" data-slide-idx="20">
+<h2>The Alignment Problem & The ChatGPT Moment</h2>
+<h3>Turning Raw Text Predictors into Conversational Assistants</h3>
+<div class="mermaid">
+flowchart LR
+    S1["1. Pre-Training
+(Internet Text)
+Autoregressive Base LLM"] ==> S2["2. Supervised Fine-Tuning
+(Instruction & Response Pairs)
+FLAN / SFT"]
+    S2 ==> S3["3. Reward Modeling
+(Humans Rank Completions:
+A > B > C)"]
+    S3 ==> S4["4. RLHF (PPO / DPO)
+Align Policy with Reward Signal
++ KL Divergence Penalty
+Aligned Assistant: ChatGPT"]
+</div>
+<ul class="slide-list">
+  <li><strong>Why Base Models Were Unusable by Non-Engineers:</strong></li>
+  <li>A base LLM is a document completion engine. Asked <em>"How do I bake a cake?"</em>, it might append three more forum questions or write a fictional dialogue!</li>
+  <li><strong>The Post-Training Alignment Breakthroughs:</strong></li>
+</ul>
+<ol class="slide-list">
+  <li><strong>Supervised Fine-Tuning (SFT / FLAN — Wei et al., 2021):</strong> Fine-tuning on curated <code>(instruction, helpful response)</code> demonstrations.</li>
+  <li><strong>Reinforcement Learning from Human Feedback (RLHF — InstructGPT, Ouyang et al., 2022):</strong></li>
+</ol>
+<ul class="slide-list">
+  <li>Humans rank multiple candidate completions ($A > B > C$).</li>
+  <li>Train a <strong>Reward Model</strong> $r_\phi(x, y)$ on human preferences, then optimize the policy using PPO with a KL-divergence penalty.</li>
+  <li><strong>November 30, 2022 — The Launch of ChatGPT:</strong></li>
+  <li>Combined a scaled Transformer (<code>gpt-3.5-turbo</code>) with conversational RLHF.</li>
+  <li>Reached <strong>100 million monthly active users in 2 months</strong> (UBS)—fastest mainstream consumer technology adoption in history.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Raw pre-trained models are text autocompleters, not assistants. Post-training alignment—SFT and RLHF—taught the model to adopt the persona of a helpful, honest, and harmless assistant. On November 30, 2022, ChatGPT made this intelligence intuitive to the entire world.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="21">
+<h1>Part 5: The Emerging Frontier — Reasoning & Autonomous Agents</h1>
+<h3>From System-1 Intuition to System-2 Deliberation</h3>
+<table class="slide-table">
+<thead>
+<tr>
+  <th>Dimension</th>
+  <th>Classical Chat LLM (2022–2023)</th>
+  <th>Reasoning Frontier (2024–Present)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Cognitive Mode</strong></td>
+  <td><strong>System 1:</strong> Immediate next-token emission; fixed compute</td>
+  <td><strong>System 2:</strong> Deliberate reflection, verification, backtracking</td>
+</tr>
+<tr>
+  <td><strong>Compute Scaling</strong></td>
+  <td>Pre-training compute only (Train-time)</td>
+  <td>Pre-training + Post-training RL + <strong>Test-Time Compute</strong></td>
+</tr>
+<tr>
+  <td><strong>Mechanism</strong></td>
+  <td>Greedy / nucleus autoregressive sampling</td>
+  <td>Internal Chain-of-Thought, search trees, hypothesis verification</td>
+</tr>
+<tr>
+  <td><strong>Exemplars</strong></td>
+  <td>GPT-3.5, GPT-4 (original), PaLM 2</td>
+  <td>OpenAI o1 / o3, DeepSeek-R1, Gemini Thinking models</td>
+</tr>
+</tbody>
+</table>
+<ul class="slide-list">
+  <li><strong>A New Scaling Dimension (Inference-Time Scaling):</strong></li>
+  <li>Training models with large-scale RL on verifiable domains (mathematics, competitive programming, formal logic) allows models to discover search, self-correction, and backtracking before producing a final answer.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** Modern frontier AI is transitioning from Daniel Kahneman's System 1 (fast, reactive token generation) to System 2 (deliberate reasoning). Models like OpenAI o1 and DeepSeek-R1 use reinforcement learning on verifiable outcomes so that spending extra compute at inference time produces massive accuracy gains.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="22">
+<h2>Autonomous Agents, Tool Calling, MCP & Agent Swarms</h2>
+<h3>From Passive Chatbots to Thinking Models, Agent Harnesses & Multi-Agent Swarms</h3>
+<div class="mermaid">
+flowchart LR
+    G["User Goal (Multi-Step Objective)"] --> P["1. Lead Thinking Model + Harness
+(Claude Code / Codex: Thought & Compaction)"]
+    P -->|"2. JSON Action / Task Delegation"| M["MCP Servers & Subagent Swarm
+(Tools/Resources + Isolated Contexts)"]
+    M -->|"Sandboxed Execute"| E["3. External Environment
+(Bash, Compiler, Test Suite, Git Worktrees)"]
+    E -->|"4. Observation: Logs / Diffs / Errors"| P
+    P -->|"Self-Correct & Verify"| F["Final Deliverable"]
+</div>
+<ul class="slide-list">
+  <li><strong>1. Thinking Models & The ReAct Loop (Yao et al., ICLR 2023 / arXiv 2022):</strong> Replaces passive, single-turn chatbots (<code>Prompt -> Reply</code>) with a closed-loop control cycle: <code>Thought -> Action -> Observation</code>, interleaving reasoning traces with actions and error recovery.</li>
+  <li><strong>2. Toolformer (Schick et al., Meta AI, NeurIPS 2023) & Function Calling (OpenAI, 2023):</strong> <em>Toolformer</em> proved LLMs can self-teach inline API calls (calculator, search) via self-supervision whenever tool outputs lower next-token loss; <em>Function Calling</em> standardized structured JSON Schema calls (<code>name</code>, typed <code>arguments</code>).</li>
+  <li><strong>3. Model Context Protocol (MCP — Anthropic, Nov 2024) — "USB-C for AI":</strong> Open standard connecting <strong>MCP Clients</strong> (agents/IDEs) to <strong>MCP Servers</strong> (<strong>Tools</strong>, <strong>Resources</strong>, <strong>Prompts</strong>), solving the $M \times N$ integration bottleneck.</li>
+  <li><strong>4. Frontier Agent Harnesses & Multi-Agent Swarms (2025–2026):</strong> <strong>Agent Harnesses (Claude Code, OpenAI Codex CLI, Gemini CLI / Antigravity)</strong> provide sandboxed bash/file execution, permission gates, and <strong>context compaction</strong>; lead orchestrators spawn isolated <strong>subagents</strong> or parallel <strong>agent swarms</strong> across git worktrees to divide-and-conquer repo-scale tasks.</li>
+</ul>
+<aside class="notes">
+**Speaker Notes:** A passive chatbot is trapped in a single-turn box. Modern autonomous systems combine thinking models (`ReAct`, Yao et al., ICLR 2023), self-taught/structured tool calling (`Toolformer`, Schick et al., NeurIPS 2023; OpenAI Function Calling, 2023), the Model Context Protocol (`MCP`, Anthropic 2024), and frontier Agent Harnesses (`Claude Code`, `Codex CLI`, `Gemini CLI / Antigravity`) that orchestrate subagents and multi-agent swarms across isolated contexts and git worktrees.
+</aside>
+</section><section class="presentation-slide" data-slide-idx="23">
+<h1>Part 6: Synthesis — 75 Years of AI in One Arc</h1>
+<h3>Chronological Evolution of Paradigms, Mechanisms, and Bottlenecks (1950–2026)</h3>
+<table class="slide-table">
+<thead>
+<tr>
+  <th>Era</th>
+  <th>Paradigm</th>
+  <th>Core Mechanism</th>
+  <th>Fatal Bottleneck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>1950</strong></td>
+  <td><strong>The Turing Test</strong></td>
+  <td>The Imitation Game; behavioral language benchmark</td>
+  <td>Metaphysical debate; lack of computational substrates</td>
+</tr>
+<tr>
+  <td><strong>1957–1958</strong></td>
+  <td><strong>The Perceptron</strong></td>
+  <td>Frank Rosenblatt; learned weights via error feedback</td>
+  <td>Single-layer XOR inseparability wall (Minsky & Papert 1969)</td>
+</tr>
+<tr>
+  <td><strong>1970s–1980s</strong></td>
+  <td><strong>Expert Systems</strong></td>
+  <td>Hand-coded rules, logic inference (MYCIN, XCON)</td>
+  <td>Tacit knowledge & combinatorial maintenance wall</td>
+</tr>
+<tr>
+  <td><strong>1986</strong></td>
+  <td><strong>Connectionist Revival</strong></td>
+  <td>Rumelhart, Hinton, Williams; Backpropagation</td>
+  <td>Compute limits; lack of internet-scale text data</td>
+</tr>
+<tr>
+  <td><strong>1990s</strong></td>
+  <td><strong>Specialized Search</strong></td>
+  <td>IBM Deep Blue (1997); brute-force minimax</td>
+  <td>Closed-world rigidity; zero transferability</td>
+</tr>
+<tr>
+  <td><strong>2010–2011</strong></td>
+  <td><strong>Curated NLP</strong></td>
+  <td>IBM Watson (2011); DeepQA feature pipelines</td>
+  <td>Brittle feature engineering in open domains (Oncology)</td>
+</tr>
+<tr>
+  <td><strong>2012</strong></td>
+  <td><strong>Supervised DL</strong></td>
+  <td>AlexNet (Krizhevsky, Sutskever, Hinton) on GPUs</td>
+  <td>Human-labeling bottleneck (~$10^6$ manual labels)</td>
+</tr>
+<tr>
+  <td><strong>2013–2016</strong></td>
+  <td><strong>Self-Supervised NLP</strong></td>
+  <td>Word2Vec vectors, LSTMs, Seq2Seq</td>
+  <td>$O(N)$ sequential training dependency on GPUs</td>
+</tr>
+<tr>
+  <td><strong>2017–2020</strong></td>
+  <td><strong>The Transformer</strong></td>
+  <td>Self-attention, Tensor Cores, pre-training</td>
+  <td>Unaligned raw completions, high compute cost</td>
+</tr>
+<tr>
+  <td><strong>2020–2022</strong></td>
+  <td><strong>Emergence & RLHF</strong></td>
+  <td>Scaling laws, in-context learning, ChatGPT</td>
+  <td>Hallucinations, fixed System-1 compute</td>
+</tr>
+<tr>
+  <td><strong>2024–Present</strong></td>
+  <td><strong>Reasoning & Agency</strong></td>
+  <td>Test-time compute scaling, ReAct agent loops</td>
+  <td>Long-horizon compounding errors, agent governance</td>
+</tr>
+</tbody>
+</table>
+</section><section class="presentation-slide" data-slide-idx="23b">
+<h1>Part 7: Conclusion — The Fundamental Paradigm Shift</h1>
+<h3>Summarizing 75 Years: From Hand-Coded Logic to Emergent Systems</h3>
+<div class="mermaid">
+flowchart TD
+    subgraph Classical["Classical AI & Software 1.0 (1950s–1980s)"]
+        R1["Human Domain Experts write Hand-Coded Rules"] --> E1["Deterministic Inference Engine"]
+        D1["Input Data"] --> E1
+        E1 --> O1["Predictable, Rigid Output"]
+    end
+    subgraph Modern["Foundation Models & Software 2.0/3.0 (2017–Present)"]
+        D2["Massive Unlabeled Data (Internet Scale)"] --> T2["Self-Supervised Pre-Training (Next-Token Loss)"]
+        H2["Massive GPU Compute"] --> T2
+        T2 --> M2["Emergent General Intelligence (Foundation Weights)"]
+    end
+</div>
+<ul class="slide-list">
+  <li><strong>The Old Paradigm (Software 1.0):</strong> Humans hand-craft domain knowledge into explicit <code>IF-THEN</code> rules, heuristic evaluation functions, and discrete symbolic ontologies.</li>
+  <li><strong>The New Paradigm (Software 2.0 / 3.0):</strong> We define the <strong>neural architecture</strong> and <strong>optimization objective</strong>, allowing continuous representations and reasoning circuitry to <em>emerge</em> from data and compute.</li>
+  <li><strong>Rich Sutton's <em>"The Bitter Lesson"</em> (2019):</strong></li>
+</ul>
+  > <em>"The biggest lesson that can be read from 70 years of AI research is that general methods that leverage computation are ultimately the most effective, and by a large margin."</em>
+<h3>Three Concluding Takeaways</h3>
+<ol class="slide-list">
+  <li><strong>Representation Beat Rules:</strong> Continuous geometric embeddings turned meaning into algebra, defeating rigid hand-crafted rulebases.</li>
+  <li><strong>Architecture + Hardware = Emergence:</strong> Self-attention unlocked parallel GPU training, triggering the emergence of general reasoning.</li>
+  <li><strong>Alignment + Agency = Utility:</strong> RLHF unlocked the human conversational interface; agentic loops pair neural intuition with deterministic tools.</li>
+</ol>
+</section><section class="presentation-slide" data-slide-idx="24">
+<h2>Verified Primary Sources & References</h2>
+<ol class="slide-list">
+  <li><strong>Turing, A. M. (1950).</strong> <em>Computing Machinery and Intelligence.</em> Mind, 59(236), 433–460.</li>
+  <li><strong>Newell, A., Shaw, J. C., & Simon, H. A. (1956).</strong> <em>The Logic Theory Machine.</em> IRE Transactions on Information Theory.</li>
+  <li><strong>Rosenblatt, F. (1958).</strong> <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.</em> Psychological Review, 65(6), 386–408.</li>
+  <li><strong>Weizenbaum, J. (1966).</strong> <em>ELIZA—A Computer Program for Study of Natural Language.</em> CACM, 9(1), 36–45.</li>
+  <li><strong>Minsky, M., & Papert, S. (1969).</strong> <em>Perceptrons: An Introduction to Computational Geometry.</em> MIT Press.</li>
+  <li><strong>Shortliffe, E. H. (1976).</strong> <em>Computer-Based Medical Consultations: MYCIN.</em> Elsevier / Stanford.</li>
+  <li><strong>Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).</strong> <em>Learning representations by back-propagating errors.</em> Nature, 323(6088), 533–536.</li>
+  <li><strong>Campbell, M., Hoane, A. J., & Hsu, F. H. (2002).</strong> <em>Deep Blue.</em> Artificial Intelligence, 134(1-2), 57–83.</li>
+  <li><strong>Ferrucci, D., et al. (2010).</strong> <em>Building Watson: An Overview of the DeepQA Project.</em> AI Magazine, 31(3), 59–79.</li>
+  <li><strong>Hochreiter, S., & Schmidhuber, J. (1997).</strong> <em>Long Short-Term Memory (LSTM).</em> Neural Computation, 9(8), 1735–1780.</li>
+  <li><strong>Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012).</strong> <em>ImageNet Classification with Deep Convolutional Neural Networks (AlexNet).</em> NeurIPS.</li>
+  <li><strong>Mikolov, T., et al. (2013).</strong> <em>Efficient Estimation of Word Representations in Vector Space (Word2Vec).</em> arXiv:1301.3781.</li>
+  <li><strong>Sutskever, I., Vinyals, O., & Le, Q. V. (2014).</strong> <em>Sequence to Sequence Learning with Neural Networks.</em> NeurIPS.</li>
+  <li><strong>Bahdanau, D., Cho, K., & Bengio, Y. (2015).</strong> <em>Neural Machine Translation by Jointly Learning to Align and Translate.</em> ICLR (arXiv:1409.0473).</li>
+  <li><strong>Vaswani, A., et al. (2017).</strong> <em>Attention Is All You Need.</em> NeurIPS (arXiv:1706.03762).</li>
+  <li><strong>Sutton, R. (2019).</strong> <em>The Bitter Lesson.</em> Incomplete Ideas essay.</li>
+  <li><strong>Kaplan, J., et al. (2020).</strong> <em>Scaling Laws for Neural Language Models.</em> arXiv:2001.08361.</li>
+  <li><strong>Brown, T., et al. (2020).</strong> <em>Language Models are Few-Shot Learners (GPT-3).</em> NeurIPS.</li>
+  <li><strong>Wei, J., et al. (2022).</strong> <em>Finetuned Language Models Are Zero-Shot Learners (FLAN).</em> ICLR (arXiv:2109.01652).</li>
+  <li><strong>Ouyang, L., et al. (2022).</strong> <em>Training Language Models to Follow Instructions (InstructGPT).</em> NeurIPS.</li>
+  <li><strong>Hoffmann, J., et al. (2022).</strong> <em>Training Compute-Optimal Large Language Models (Chinchilla).</em> NeurIPS.</li>
+  <li><strong>Wei, J., et al. (2022).</strong> <em>Emergent Abilities of Large Language Models.</em> TMLR.</li>
+  <li><strong>Wei, J., et al. (2022).</strong> <em>Chain-of-Thought Prompting Elicits Reasoning in LLMs.</em> NeurIPS.</li>
+  <li><strong>Yao, S., et al. (2023).</strong> <em>ReAct: Synergizing Reasoning and Acting in Language Models.</em> ICLR (arXiv:2210.03629).</li>
+  <li><strong>Schick, T., et al. (2023).</strong> <em>Toolformer: Language Models Can Teach Themselves to Use Tools.</em> NeurIPS (arXiv:2302.04761).</li>
+  <li><strong>Anthropic (2024–2025).</strong> <em>Model Context Protocol (MCP); Building Effective Agents; Claude Code & Multi-Agent Systems.</em></li>
+  <li><strong>DeepSeek-AI (2025).</strong> <em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL.</em> arXiv:2501.12948.</li>
+</ol>
+</section>
+    </div>
+  </div>
+
+  <div class="slide-nav-hint">
+    [Space / Arrow Keys] Next/Prev &bull; [F] Fullscreen &bull; [S] Speaker Notes
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      navigationMode: 'linear',
+      controls: true,
+      progress: true,
+      center: true,
+      transition: 'none',
+      backgroundTransition: 'none',
+      width: 1366,
+      height: 768,
+      margin: 0.05,
+      plugins: [ RevealNotes ]
+    }).then(() => {
+      renderAllMath();
+      mermaid.run({
+        querySelector: '.mermaid'
+      });
+    });
+  </script>
+</body>
+</html>

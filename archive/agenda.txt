@@ -1,0 +1,14 @@
+Title of the Talk
+
+The Large Language Model Paradigm Shift: From Determinism to General Intelligence
+
+ 
+
+Abstract
+
+The path to modern artificial intelligence is defined by a fundamental shift from hand-coded logic to large-scale emergent systems. This talk surveys that journey, beginning with a brief look at early deterministic AI from the 1950s through the 1980s: rule-based engines, expert systems, and symbolic logic. The focus shifts to deep learning in the early to mid-2010s, tracing how word vectors turned language into math, followed by recurrent neural networks and sequence-to-sequence models for language tasks.
+
+ 
+
+
+The defining pair of breakthroughs that unlocked modern AI arrived with the 2017 Transformer architecture and the late-2022 release of ChatGPT. We explore how Transformers introduced self-attention to process entire sequences at once, aligning with GPU scaling to train on massive internet data. We then examine how scaling gave rise to emergent intelligence, and how ChatGPT paired that architecture with instruction tuning and reinforcement learning from human feedback, turning raw text predictors into intuitive conversational assistants and driving mainstream adoption. The talk concludes with a brief forward look at the emerging frontier: how models are extending beyond chat interfaces toward autonomous reasoning and tool execution.

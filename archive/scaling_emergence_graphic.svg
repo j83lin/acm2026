@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 312" width="1100" height="312" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif">
+  <!-- DEFINITIONS -->
+  <defs>
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="loss-band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0969da" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0969da" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="emergent-zone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#dcfce7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ======================================================== -->
+  <!-- PANEL A: SMOOTH POWER-LAW SCALING (KAPLAN / CHINCHILLA) -->
+  <!-- ======================================================== -->
+  <rect x="6" y="4" width="532" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="6" y="4" width="532" height="5" rx="3" fill="#0969da"/>
+
+  <text x="22" y="26" font-size="14" font-weight="bold" fill="#0969da">A. Smooth Power-Law Loss Scaling: L(C) ∝ (C₀ / C)^α</text>
+  <text x="22" y="42" font-size="10.4" fill="#57606a">Pre-training cross-entropy test loss drops predictably across 7+ orders of magnitude of compute</text>
+
+  <!-- Plot Area Background -->
+  <rect x="68" y="52" width="452" height="208" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Horizontal Grid Lines & Y-Axis Labels (Loss L) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="68" y1="70" x2="520" y2="70"/>
+    <line x1="68" y1="114" x2="520" y2="114"/>
+    <line x1="68" y1="158" x2="520" y2="158"/>
+    <line x1="68" y1="202" x2="520" y2="202"/>
+    <line x1="68" y1="246" x2="520" y2="246"/>
+  </g>
+  <g font-size="9.2" fill="#475569" text-anchor="end">
+    <text x="62" y="73">4.0</text>
+    <text x="62" y="117">3.2</text>
+    <text x="62" y="161">2.4</text>
+    <text x="62" y="205">1.8</text>
+    <text x="62" y="249">1.2</text>
+  </g>
+  <text x="22" y="156" font-size="10" font-weight="bold" fill="#334155" transform="rotate(-90, 22, 156)" text-anchor="middle">Cross-Entropy Test Loss L (Log Scale)</text>
+
+  <!-- Vertical Grid Lines (x: 10^19=95, 10^20=152, 10^21=209, 10^22=266, 10^23=323, 10^24=380, 10^25=437, 10^26=494) -->
+  <g stroke="#f1f5f9" stroke-width="1">
+    <line x1="95" y1="52" x2="95" y2="260"/>
+    <line x1="152" y1="52" x2="152" y2="260"/>
+    <line x1="209" y1="52" x2="209" y2="260"/>
+    <line x1="266" y1="52" x2="266" y2="260"/>
+    <line x1="323" y1="52" x2="323" y2="260"/>
+    <line x1="380" y1="52" x2="380" y2="260"/>
+    <line x1="437" y1="52" x2="437" y2="260"/>
+    <line x1="494" y1="52" x2="494" y2="260"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="68" y1="260" x2="524" y2="260" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)"/>
+  <line x1="68" y1="260" x2="68" y2="48" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)"/>
+
+  <!-- X-Axis Ticks -->
+  <g font-size="9.2" fill="#334155" text-anchor="middle">
+    <text x="95" y="274">10¹⁹</text>
+    <text x="152" y="274">10²⁰</text>
+    <text x="209" y="274">10²¹</text>
+    <text x="266" y="274">10²²</text>
+    <text x="323" y="274">10²³</text>
+    <text x="380" y="274">10²⁴</text>
+    <text x="437" y="274">10²⁵</text>
+    <text x="494" y="274">10²⁶</text>
+  </g>
+  <text x="293" y="294" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Pre-Training Compute Budget C (FLOPs, Log Scale)</text>
+
+  <!-- Shaded Power-Law Envelope & Line: from (85, 68) to (502, 240) -->
+  <polygon points="85,60 502,232 502,248 85,76" fill="url(#loss-band)"/>
+  <line x1="85" y1="68" x2="502" y2="240" stroke="#0969da" stroke-width="3"/>
+
+  <!-- Model Points & Clean Non-Overlapping Callout Labels on Loss Line -->
+  <!-- 1. GPT-1 (2018): x=109, y=78 -->
+  <circle cx="109" cy="78" r="4.8" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+  <text x="119" y="73" font-size="9.2" font-weight="bold" fill="#1e293b">GPT-1 (2018)</text>
+  <text x="119" y="83" font-size="8.2" fill="#64748b">117M • ~10¹⁹ FLOPs</text>
+
+  <!-- 2. GPT-2 (2019): x=219, y=123 -->
+  <circle cx="219" cy="123" r="4.8" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+  <text x="229" y="117" font-size="9.2" font-weight="bold" fill="#1e293b">GPT-2 (2019)</text>
+  <text x="229" y="127" font-size="8.2" fill="#64748b">1.5B • 1.5×10²¹ FLOPs</text>
+
+  <!-- 3. GPT-3 (2020): x=351, y=178 (label below-left) -->
+  <circle cx="351" cy="178" r="5.2" fill="#0969da" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="341" y="191" font-size="9.2" font-weight="bold" fill="#0969da" text-anchor="end">GPT-3 (2020)</text>
+  <text x="341" y="201" font-size="8.2" fill="#64748b" text-anchor="end">175B • 3.1×10²³ FLOPs</text>
+
+  <!-- 4. PaLM 540B / GPT-3.5 (2022): x=402, y=199 (leader line up-right) -->
+  <circle cx="402" cy="199" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="402" y1="193" x2="402" y2="162" stroke="#d97706" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="395" y="148" font-size="9" font-weight="bold" fill="#b45309">PaLM / GPT-3.5 (2022)</text>
+  <text x="395" y="158" font-size="8" fill="#64748b">Chinchilla • ~10²⁴ FLOPs</text>
+
+  <!-- 5. GPT-4 / Claude 3.5 / Llama 3.1 405B (2023-24): x=456, y=221 (label below-left) -->
+  <circle cx="456" cy="221" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="444" y="236" font-size="9" font-weight="bold" fill="#6d28d9" text-anchor="end">GPT-4 / Llama 3.1 (2023–24)</text>
+  <text x="444" y="246" font-size="8" fill="#64748b" text-anchor="end">~2–4×10²⁵ FLOPs</text>
+
+  <!-- 6. Frontier 2025-2026 (o3, DeepSeek-R1, Claude 4): x=496, y=237.5 (leader line up) -->
+  <circle cx="496" cy="237.5" r="5.8" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="496" y1="231" x2="496" y2="201" stroke="#16a34a" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="515" y="186" font-size="9" font-weight="bold" fill="#15803d" text-anchor="end">o3 / R1 / Claude 4 (2025–26)</text>
+  <text x="515" y="196" font-size="8" fill="#15803d" text-anchor="end">10²⁵–10²⁶+ FLOPs (+RL)</text>
+
+  <!-- ======================================================== -->
+  <!-- PANEL B: EMERGENT PHASE TRANSITIONS (WEI ET AL. -> 2026) -->
+  <!-- ======================================================== -->
+  <rect x="556" y="4" width="538" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="556" y="4" width="538" height="5" rx="3" fill="#16a34a"/>
+
+  <text x="572" y="26" font-size="14" font-weight="bold" fill="#15803d">B. Emergent Phase Transitions (2018 → 2026)</text>
+  <text x="572" y="42" font-size="10.4" fill="#57606a">Smooth loss decay triggers abrupt, non-linear capability jumps past critical thresholds</text>
+
+  <!-- Plot Area Background -->
+  <rect x="618" y="52" width="460" height="208" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Shaded Emergent Threshold Zone (10^22 to 10^26) -->
+  <rect x="816" y="52" width="262" height="208" fill="url(#emergent-zone)"/>
+  <line x1="816" y1="52" x2="816" y2="260" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="821" y="65" font-size="8.4" font-weight="bold" fill="#b45309">← Emergence Threshold (~10²²–10²³ FLOPs)</text>
+
+  <!-- Horizontal Grid Lines & Y-Axis Labels (Accuracy %) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="618" y1="70" x2="1078" y2="70"/>
+    <line x1="618" y1="114" x2="1078" y2="114"/>
+    <line x1="618" y1="158" x2="1078" y2="158"/>
+    <line x1="618" y1="202" x2="1078" y2="202"/>
+  </g>
+  <g font-size="9.2" fill="#475569" text-anchor="end">
+    <text x="612" y="73">100%</text>
+    <text x="612" y="117">75%</text>
+    <text x="612" y="161">50%</text>
+    <text x="612" y="205">25%</text>
+    <text x="612" y="249">0%</text>
+  </g>
+  <text x="572" y="156" font-size="10" font-weight="bold" fill="#334155" transform="rotate(-90, 572, 156)" text-anchor="middle">Downstream Task Accuracy (%)</text>
+
+  <!-- Axes -->
+  <line x1="618" y1="260" x2="1082" y2="260" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)"/>
+  <line x1="618" y1="260" x2="618" y2="48" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)"/>
+
+  <!-- X-Axis Ticks -->
+  <g font-size="9.2" fill="#334155" text-anchor="middle">
+    <text x="645" y="274">10¹⁹</text>
+    <text x="702" y="274">10²⁰</text>
+    <text x="759" y="274">10²¹</text>
+    <text x="816" y="274">10²²</text>
+    <text x="873" y="274">10²³</text>
+    <text x="930" y="274">10²⁴</text>
+    <text x="987" y="274">10²⁵</text>
+    <text x="1044" y="274">10²⁶+</text>
+  </g>
+  <text x="848" y="294" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Compute Scale (Pre-Training FLOPs + Post-Training RL &amp; Test-Time Compute)</text>
+
+  <!-- Random Guessing Baseline -->
+  <line x1="625" y1="244" x2="1072" y2="244" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="632" y="237" font-size="8.5" font-style="italic" fill="#64748b">Near-Random Baseline (GPT-1 / GPT-2)</text>
+
+  <!-- WAVE 1 S-CURVE (Blue): Few-Shot In-Context Learning & Arithmetic (GPT-3, 2020) -->
+  <path d="M 635 244 L 805 243 C 835 242, 850 120, 895 100 L 1060 86" fill="none" stroke="#0969da" stroke-width="3"/>
+  <circle cx="888" cy="102" r="4.5" fill="#0969da"/>
+
+  <!-- WAVE 2 S-CURVE (Amber): Chain-of-Thought, Code & Tool Use (PaLM / GPT-3.5 / GPT-4, 2021-2024) -->
+  <path d="M 635 246 L 875 245 C 905 244, 922 110, 975 90 L 1060 81" fill="none" stroke="#d97706" stroke-width="3"/>
+  <circle cx="968" cy="92" r="4.5" fill="#d97706"/>
+
+  <!-- WAVE 3 S-CURVE (Green): System-2 Reasoning, SWE-Bench & Agent Swarms (o1/o3, DeepSeek-R1, Claude 4, 2025-2026) -->
+  <path d="M 635 248 L 950 247 C 980 246, 995 96, 1045 75 L 1068 72" fill="none" stroke="#16a34a" stroke-width="3.2"/>
+  <circle cx="1045" cy="75" r="5" fill="#16a34a"/>
+
+  <!-- Legend / Callout Box Inside Panel B (Top-Left of Plot) -->
+  <rect x="628" y="68" width="228" height="112" rx="5" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="636" y="82" font-size="9" font-weight="bold" fill="#1e293b">Three Waves of Emergence:</text>
+
+  <line x1="636" y1="95" x2="654" y2="95" stroke="#0969da" stroke-width="3"/>
+  <text x="660" y="98" font-size="8.4" font-weight="bold" fill="#0969da">Wave 1 (2020 • GPT-3):</text>
+  <text x="660" y="108" font-size="7.9" fill="#475569">Few-shot ICL, 3-digit math, translation</text>
+
+  <line x1="636" y1="123" x2="654" y2="123" stroke="#d97706" stroke-width="3"/>
+  <text x="660" y="126" font-size="8.4" font-weight="bold" fill="#b45309">Wave 2 (2021–24 • GPT-3.5 / GPT-4):</text>
+  <text x="660" y="136" font-size="7.9" fill="#475569">Chain-of-Thought, code synthesis, JSON tools</text>
+
+  <line x1="636" y1="151" x2="654" y2="151" stroke="#16a34a" stroke-width="3"/>
+  <text x="660" y="154" font-size="8.4" font-weight="bold" fill="#15803d">Wave 3 (2025–26 • o3 / R1 / Claude 4):</text>
+  <text x="660" y="164" font-size="7.9" fill="#475569">Olympiad math, Claude Code &amp; Agent Swarms</text>
+</svg>
