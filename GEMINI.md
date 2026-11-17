@@ -8,3 +8,4 @@
 ## Response Style & Tone
 - **No Exclamation Points:** Do not use exclamation marks (`!`) in responses.
 - **Professionalism:** All responses must remain formal, objective, concise, and professional.
+- **Command Transparency:** For all actions taken, present the exact terminal commands executed.
