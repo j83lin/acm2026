@@ -25,6 +25,8 @@ This repository contains the complete presentation deck, companion monograph, sp
 │   ├── turing.jpg                   # Alan M. Turing portrait
 │   └── fig_*.png                    # 13 programmatically generated conceptual figures
 │
+├── archive/                         # Archived earlier Marp/Typst deck & speaker notes (`amd-ryzen`)
+│
 ├── gemini/                          # Archived reference monograph drafts
 │   ├── gemini-01.pdf                # Monograph draft iteration 1
 │   ├── gemini-02.pdf                # Monograph draft iteration 2
@@ -62,24 +64,24 @@ This repository contains the complete presentation deck, companion monograph, sp
   * Alan Turing & The Imitation Game (1950)
   * 1956 Dartmouth Workshop, Physical Symbol System Hypothesis, Logic Theorist, General Problem Solver (with Means-Ends Analysis control-flow diagram), & McCarthy's Lisp (1958 — full S-expression anatomy of atoms, linked `car`/`cdr` cons-cell pairs, prefix AST trees, homoiconicity, and Python lineage)
   * ELIZA Symbolic Pattern Matching (1966)
-  * Structural Limits (Combinatorial Explosion, Frame & Qualification Problems, Moravec's Paradox) and the First (1974–1980) & Second (1987–1993) AI Winters
+  * Structural Limits (Combinatorial Explosion, Feigenbaum's Bottleneck, Polanyi's Paradox, Frame & Qualification Problems, Moravec's Paradox) and the First (1974–1980) & Second (1987–1993) AI Winters
   * Garry Kasparov vs. IBM Deep Blue (1997) — hardware-accelerated deterministic search with a concrete 2-ply chess move walkthrough and Alpha-Beta minimax tree diagram
 * **II. Statistical Machine Learning and Feature Engineering (1990s–2011) — Section 3 / Slides 6–7:**
   * Supervised Statistical ML with grounded engineering notation (candidate model family $\mathcal{H}$, Regularized Empirical Risk, Bias–Variance Tradeoff, Logistic Regression, SVMs, Random Forests, Gradient Boosting) & explicit defining equations for manual feature extractors (`SIFT`, `HOG`, `MFCCs`, and `TF-IDF`)
-  * IBM Watson on *Jeopardy!* (2011) — DeepQA feature extraction feeding supervised regularized Logistic Regression
+  * IBM Watson on *Jeopardy!* (2011) — DeepQA feature extraction feeding supervised regularized Logistic Regression (and its open-world limits in Watson for Oncology)
 * **III. Connectionism and Deep Representation Learning (1958 Roots to 2010s) — Section 4 / Slides 8–12:**
   * Frank Rosenblatt's Perceptron (1958, $\hat{y} = \Theta(w^\top x + b)$) & the Minsky–Papert XOR Impasse (1969)
   * Gradient Descent & Backpropagation (1986) — defined gradient ($\nabla$), Hadamard product ($\odot$), and chain-rule notation across the unified logits $z \rightarrow$ Softmax $p \rightarrow$ Cross-Entropy error residual $(p - e_y) \rightarrow$ backprop $\rightarrow$ Adam/AdamW loop, plus 2D $(x,y)$ coordinate graphs for `ReLU`, `GELU`, and `SiLU` activations
   * AlexNet (2012, ImageNet 1,000 classes at 224x224x3 RGB), ResNet (2015), & the Shift to Unsupervised/Self-Supervised Learning (autoregressive CLM, masked reconstruction $x_{\setminus\mathcal{M}}$, and InfoNCE contrastive matching)
   * Core Deep Learning Architectures (CNNs as sliding $k \times k$ stencils, RNNs/LSTMs with gated cell-state highway $c_t$, GANs as Forger $G$ vs. Art Detective $D$, Deep RL) & **DeepMind's AlphaGo vs. Lee Sedol** (March 2016 — Policy/Value CNNs $p_\sigma(a \mid s)$ and $v_\theta(s)$, PUCT MCTS, Move 37 & Move 78, dedicated monograph Subsection 4.5)
-  * Word Vectors (Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
+  * Word Vectors (Firth's Distributional Hypothesis, Word2Vec, GloVe) & Sequence-to-Sequence Models (2013–2014)
 * **IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
   * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product Attention $\mathrm{softmax}(QK^\top/\sqrt{d_k} + M)V$ over $n$-token sequences, Multi-Head Self-Attention, RoPE, FlashAttention, KV-Cache) co-designed for parallel GPU Tensor Cores
   * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$, inference overtraining) + Emergent Abilities in GPT-3+
   * Release of ChatGPT (Nov 2022) & Post-Training Alignment (SFT reference policy $\pi_{\text{ref}}$, Reward Modeling, RLHF via PPO, DPO, RLVR)
   * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP, compounding step error & prompt injection safety)
 * **Epilogue / Conclusion (Section 6 / Slide 17):**
-  * Cross-paradigm synthesis of all four shifts (`I–IV`, including comparative synthesis Table 3 in Section 6.1)
+  * Cross-paradigm synthesis of all four shifts (`I–IV`, including comparative synthesis Table 3 and Rich Sutton's *The Bitter Lesson* in Section 6.1)
   * Duality of non-determinism ($y = f(x)$ vs. $y \sim P_\theta(y \mid x, T)$), hallucinations as a built-in consequence of probabilistic continuation, and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
 
 ---
@@ -120,20 +122,29 @@ This repository contains the complete presentation deck, companion monograph, sp
 This project uses [`uv`](https://github.com/astral-sh/uv) for reproducible Python dependency management.
 
 ```bash
+# Install pinned Python dependencies into .venv:
+uv sync
+
 # Regenerate all 13 fig_*.png diagrams in assets/:
 uv run python generate_diagrams.py
 ```
 
 ### Compiling LaTeX Documents
-To compile the Beamer slides, companion monograph, or printable speaker notes from source:
+To compile the Beamer slides, companion monograph, or printable speaker notes from source (note: `tectonic` and `pdflatex` are system binaries, not Python packages, so they are installed outside `uv`):
 
 ```bash
-# Using tectonic:
+# Option A: Install tectonic into ~/.local/bin (no sudo required):
+mkdir -p ~/.local/bin && cd ~/.local/bin && curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+
+# Compile with tectonic:
 tectonic slides.tex
 tectonic monograph.tex
 tectonic speaker_notes.tex
 
-# Or using traditional pdflatex:
+# Option B: Install traditional pdflatex on Ubuntu/WSL:
+sudo apt-get update && sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-pictures texlive-science
+
+# Compile with pdflatex:
 pdflatex slides.tex && pdflatex slides.tex
 pdflatex monograph.tex && pdflatex monograph.tex
 pdflatex speaker_notes.tex && pdflatex speaker_notes.tex
