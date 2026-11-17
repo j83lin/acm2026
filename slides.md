@@ -42,185 +42,199 @@ style: |
 
 # 1. Seventy-Five Years of AI Paradigms
 
-![w:950](assets/fig_paradigm_timeline.png)
+![w:980](assets/fig_paradigm_timeline.png)
 
-- **1950s–1980s:** Hand-coded rules & deterministic logic
-- **1990s–2000s:** Statistical boundaries & feature engineering
-- **2010s:** Deep representation learning on GPUs
-- **2017–2026+:** Self-attention, scaling laws, RLHF & autonomous agents
+- **The Core Shift (I → IV):** Moving from hand-coded rules and manual features to learned representations and scaled self-supervision
+- **Paradigm IV Foundation:** Powered by **Transformers & GPUs** — turning next-token prediction into reasoning and autonomous agents
 
 ---
 
 # 2. Alan Turing & The Imitation Game (1950)
+### I. Symbolic AI (1950–1997) — Framing the Behavioral Goal
 
 ![bg right:36% fit](assets/turing.jpg)
 
-![w:620](assets/fig_turing_test.png)
+![w:660](assets/fig_turing_test.png)
 
 - *"Can machines think?"* — **Mind (1950)**
-- Replaces metaphysical debate with an **operational behavioral test**
-- Text-only teleprinter separates **cognitive function** from physical form
+- Text-only teleprinter isolates **language as intelligence**
+- Anticipated learning via a trainable **"child machine"**
 
 ---
 
 # 3. Dartmouth Workshop: Coining "Artificial Intelligence" (1956)
+### I. Symbolic AI (1950–1997) — Formal Axioms & Logic Trees
 
-![bg right:38% fit](assets/dartmouth.jpg)
+![bg right:36% fit](assets/dartmouth.jpg)
 
 ```mermaid
-flowchart LR
-    A["1956 Dartmouth Proposal\n(McCarthy, Minsky, Shannon, Rochester)"] --> B["Physical Symbol System\nHypothesis"]
-    B --> C["Logic Theorist (1956)\n& General Problem Solver"]
-    C --> D["Combinatorial Explosion\n& First AI Winter (1974)"]
+flowchart TB
+    A["1956 Dartmouth Workshop (McCarthy, Minsky, Shannon, Rochester)"] --> B["Physical Symbol System Hypothesis (Newell & Simon)"]
+    B --> C["Logic Theorist (1956), GPS (1957) & McCarthy's Lisp (1958)"]
+    C --> D["Combinatorial Explosion → AI Winters (1974, 1987)"]
 ```
 
-- **Founding Premise:** Every aspect of learning can be precisely described for a machine to simulate
-- **Strength:** Formal theorem proving & symbolic manipulation
-- **Fatal Flaw:** Real-world commonsense defies brittle axiomatic rules
+- *"Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it."*
+- **Limits:** Combinatorial explosion, Moravec's Paradox & brittle Expert Systems
 
 ---
 
 # 4. ELIZA: Symbolic Pattern Matching (1966)
+### I. Symbolic AI (1950–1997) — Track 1: Hand-Coded Rules in Language
 
 ![bg right:46% fit](assets/eliza.png)
 
-- **Joseph Weizenbaum (MIT, 1966):** `DOCTOR` Rogerian psychotherapist script
-- **Zero comprehension:** Deterministic regex-style keyword decomposition & pronoun reflection
-- **The ELIZA Effect:** Humans instinctively project empathy and intent onto fluent text
+- **Joseph Weizenbaum (MIT, 1966):** `DOCTOR` script using Lisp-style list rules
+- **Zero Comprehension:** Keyword matching & pronoun swaps — no world model or learning
+- **The ELIZA Effect:** Humans project empathy onto fluent text
 
 ```text
-Rule:  (0 YOU 0 ME)
-Trans: (WHAT MAKES YOU THINK I 3 YOU?)
+Decomp: (0 YOU 0 ME)
+Reassm: (WHAT MAKES YOU THINK I 3 YOU?)
 ```
 
 ---
 
-# 5. The Rosenblatt Perceptron & Connectionism (1958)
+# 5. Garry Kasparov vs. IBM Deep Blue (1997)
+### I. Symbolic AI (1950–1997) — Track 2: Brute-Force Logic Trees in Chess
 
-![w:960](assets/fig_perceptron.png)
+![bg right:46% fit](assets/kasparov_deepblue_match.png)
 
-- **Frank Rosenblatt (1958):** Hardware linear threshold neuron $\hat{y} = \mathbb{I}(w^\top x + b > 0)$
-- **Minsky & Papert (*Perceptrons*, 1969):** Single-layer networks cannot solve **XOR**
-- Froze neural network funding for over a decade
-
----
-
-# 6. Garry Kasparov vs. IBM Deep Blue (1997)
-
-![bg right:45% fit](assets/kasparov_deepblue_match.png)
-
-- **May 1997:** First computer system to defeat a reigning World Chess Champion (3.5–2.5)
-- **480 custom VLSI chess chips:** Searched **200 million positions/sec**
-- **Pinnacle of Symbolic Search:** Alpha-beta pruning + hand-tuned evaluation weights
-- **Closed-World Triumph:** Zero learning, zero transfer outside $8 \times 8$ chess
+- **May 1997:** Defeated World Champion Garry Kasparov (3.5–2.5)
+- **Hardware Scale:** 30-node RS/6000 SP + **480 custom VLSI chips** (200M pos/sec)
+- **Apex of Symbolic Search:** Deep $\alpha$-$\beta$ minimax trees + 8,000 hand-tuned rules
+- **Closed-World Ceiling:** Zero learning; zero transfer outside $8 \times 8$ chess
 
 ---
 
-# 7. Supervised Statistical Machine Learning (1990s–2000s)
+# 6. Supervised Statistical Machine Learning (1990s–2000s)
+### II. Statistical ML (1990s–2011) — Hand-Crafted Features + Supervised Classifiers
 
-![w:960](assets/fig_statistical_ml.png)
+![w:980](assets/fig_statistical_ml.png)
 
-- **Shift from Logic to Probability:** Vapnik's **SVMs**, Breiman's **Random Forests**, Boosting
-- **Empirical Risk Minimization:** $\min_f \frac{1}{N}\sum \mathcal{L}(f(x_i), y_i) + \lambda \Omega(f)$
-- **The Bottleneck:** Relied on **human-crafted features** (SIFT, HOG, TF-IDF)
-
----
-
-# 8. IBM Watson Wins *Jeopardy!* (2011)
-
-![bg right:45% fit](assets/ibm_watson_jeopardy.png)
-
-- **February 2011:** Defeated champions **Ken Jennings** & **Brad Rutter** ($77,147)
-- **DeepQA Architecture:** 100+ parallel feature engines + **Logistic Regression** meta-ranker
-- **2,880 POWER7 cores (15 TB RAM):** Bridge between symbolic NLP and statistical ML
-- Still **not end-to-end differentiable**
+- **Statistical ML Recipe:** Fit decision boundaries on labeled data via Empirical Risk & Bias–Variance balance
+- **Core Tooling:** Logistic Regression, SVMs (Kernel Trick), Random Forests & Gradient Boosting
+- **The Bottleneck:** Relied on manual human feature engineering (SIFT, HOG, MFCCs, TF-IDF)
 
 ---
 
-# 9. Gradient Descent & Backpropagation
+# 7. IBM Watson Wins *Jeopardy!* (2011)
+### II. Statistical ML (1990s–2011) — Supervised Feature Engineering Applied to Open Language
 
-![w:960](assets/fig_backprop_gd.png)
+![bg right:46% fit](assets/ibm_watson_jeopardy.png)
 
-- **The Engine of Representation Learning:** Replaces hand-crafted features with end-to-end optimization
-- **Rumelhart, Hinton, & Williams (1986):** Reverse-mode automatic differentiation via the multivariable chain rule
-- **The Core of AlexNet & LLMs:** Computes exact credit assignment $\nabla_\theta \mathcal{L}$ across deep layers in $\mathcal{O}(\text{forward pass})$ time
-
----
-
-# 10. AlexNet (2012) & The Shift to Self-Supervised Learning
-
-![w:960](assets/fig_alexnet_shift.png)
-
-- **AlexNet (Krizhevsky, Sutskever, Hinton 2012):** Slashed ImageNet error from **25.8% $\rightarrow$ 15.3%** on two GTX 580 GPUs
-- **How Unsupervised/Self-Supervised Overtook Supervised:**
-  - Human labels plateau at $10^6$–$10^7$ samples
-  - **Self-supervision** turns raw text/images into labels ($P(x_t \mid x_{<t})$), unlocking **trillions of tokens**
+- **February 2011:** Defeated Ken Jennings & Brad Rutter ($77,147)
+- **DeepQA Pipeline:** 500+ hand-crafted features fed into **Logistic Regression** ($P(\text{correct})$)
+- **Compute:** 2,880 POWER7 cores, 15 TB RAM (200M offline pages)
+- **Ceiling of II:** 4 years to craft 100+ modules; struggled on messy clinical notes (Watson for Oncology)
 
 ---
 
-# 11. Deep Learning Architectures: CNNs, RNNs & GANs
+# 8. Neural Origins: Rosenblatt Perceptron (1958)
+### III. Deep Learning (1958 Roots → 2010s) — Learning Features via Artificial Neurons (1958–1969)
 
-![w:980](assets/fig_cnn_rnn_gan.png)
+![w:980](assets/fig_perceptron.png)
 
-- **CNNs (LeCun):** Spatial weight sharing & hierarchical visual features
-- **RNNs / LSTMs (Hochreiter & Schmidhuber):** Sequential memory—hampered by $O(T)$ serial bottleneck
-- **GANs (Goodfellow 2014):** Adversarial minimax game $\min_G \max_D V(D,G)$ for high-fidelity synthesis
+- **Connectionist Origin (1958):** Learned weights directly from raw inputs, bypassing rules (I) & manual features (II)
+- **Minsky & Papert (*Perceptrons*, 1969):** Proved single-layer nets cannot separate **XOR**
+- **Decade-Long Freeze:** Complex features required training **multi-layer** networks
+
+---
+
+# 9. Gradient Descent & Backpropagation (1986)
+### III. Deep Learning (1958 Roots → 2010s) — Multi-Layer Credit Assignment (1986)
+
+![w:980](assets/fig_backprop_gd.png)
+
+- **End-to-End Loop:** Multi-layer neurons → Softmax probabilities → Cross-Entropy loss
+- **Backpropagation (Werbos 1974; Rumelhart et al. 1986):** Chain-rule credit assignment in one backward pass
+- **Engine of III & IV:** Smooth activations (ReLU, GELU, SiLU) + **SGD / AdamW** train CNNs through LLMs
+
+---
+
+# 10. AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning
+### III. Deep Learning (1958 Roots → 2010s) — The 2012 GPU & ImageNet Breakthrough
+
+![w:680](assets/fig_alexnet_shift.png) ![w:300](assets/imagenet_grid.jpg)
+
+- **AlexNet (2012):** 1.2M images (1,000 classes) on 2 GPUs: **25.8% → 15.3%** (ResNet: **3.57%**)
+- **Self-Supervised Shift:** Raw data serves as its own label (next-token, masked, contrastive)
+- **Breaking the Label Wall:** Scaled from $10^6$ human labels to **trillions of web tokens**
+
+---
+
+# 11. Core Deep Learning Architectures & AlphaGo
+### III. Deep Learning (1958 Roots → 2010s) — Spatial, Sequential, Generative & Deep RL (2012–2016)
+
+![w:650](assets/fig_cnn_rnn_gan.png) ![w:340](assets/alphago_match.png)
+
+- **CNNs (LeCun):** Sliding weight-shared filters for translation-equivariant vision
+- **RNNs / LSTMs:** Gated sequence memory — bottlenecked by $O(T)$ serial steps
+- **GANs (Goodfellow 2014):** Forger vs. Detective adversarial game for synthetic data
+- **Deep RL & AlphaGo (2016):** Policy/value CNNs + MCTS beat Lee Sedol 4–1 (**Move 37**)
 
 ---
 
 # 12. Word Vectors & Sequence-to-Sequence Models (2013–2014)
+### III. Deep Learning (1958 Roots → 2010s) — Continuous Word Vectors & RNN Bottleneck (2013–2014)
 
-![w:960](assets/fig_embeddings_seq2seq.png)
+![w:980](assets/fig_embeddings_seq2seq.png)
 
-- **Word2Vec (Mikolov 2013) & GloVe:** Language becomes continuous vector geometry
-- **Seq2Seq (Sutskever 2014):** Encoder-Decoder LSTMs for machine translation
-- **The Bottleneck:** Compressing entire sentences into a single fixed-size vector $c$
+- **Distributional Geometry (Word2Vec 2013, GloVe 2014):** Continuous context vectors
+- **Seq2Seq Bottleneck (2014):** Compressing entire sentences into one fixed vector $c$ loses context
+- **Bridge to 2017:** Bahdanau Attention (2015) dynamically aligned source tokens
 
 ---
 
 # 13. Transformers: *"Attention Is All You Need"* (2017)
+### IV. LLMs & Agents (2017–2026+) — Foundational Technology: Transformers + GPU Parallelism (2017)
 
-![w:960](assets/fig_transformer.png)
+![w:980](assets/fig_transformer.png)
 
-- **Vaswani et al. (2017):** Eliminates recurrence entirely in favor of **Self-Attention**
-- $\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$
-- **$O(1)$ Path Length:** Every token attends to every other token simultaneously on GPUs
-
----
-
-# 14. GPU Scaling Laws & Emergent Intelligence (GPT-3+)
-
-![w:970](assets/fig_scaling_emergence.png)
-
-- **Power-Law Scaling (Kaplan 2020; Chinchilla 2022):** Loss falls predictably across 7+ orders of magnitude of FLOPs
-- **Emergence (GPT-3 175B, Wei et al. 2022):** In-context learning, multi-step math, and code synthesis appear abruptly at critical scale
+- **Self-Attention (Vaswani et al., 2017):** Parallel all-to-all token attention ($O(1)$ path length)
+- **Transformers + GPUs:** Matrix multiplies saturate Tensor Cores (FlashAttention, KV-Cache)
+- **Paradigm III Engine:** Trained end-to-end via Softmax, Cross-Entropy, Backprop & AdamW
 
 ---
 
-# 15. ChatGPT & Alignment via RLHF (November 2022)
+# 14. GPU Scaling Laws & Emergent Intelligence
+### IV. LLMs & Agents (2017–2026+) — Foundational Technology: GPU Compute Scaling & Emergence (2020+)
+
+![w:980](assets/fig_scaling_emergence.png)
+
+- **Power-Law & Chinchilla Scaling:** Loss falls predictably across compute, parameters, and tokens
+- **Emergence (GPT-3 175B, Wei et al. 2022):** In-context learning, code & reasoning spike
+- **"More Is Different":** Quantitative GPU scaling unlocked qualitative capability leaps
+
+---
+
+# 15. Release of ChatGPT & Human-Feedback Alignment (Nov 2022)
+### IV. LLMs & Agents (2017–2026+) — Post-Training Alignment via RLHF (Nov 2022)
 
 ![w:980](assets/fig_rlhf_chatgpt.png)
 
-- **The Alignment Problem:** Base Transformers predict next tokens—they don't follow user intent
-- **Three-Stage Post-Training:** **SFT** $\rightarrow$ **Reward Modeling** ($y_w \succ y_l$) $\rightarrow$ **RLHF (PPO / DPO)**
-- Transformed a raw text predictor into an intuitive conversational assistant
+- **Base LLM vs. Assistant:** Base predictors autocomplete web text rather than follow intent
+- **Alignment Pipeline (InstructGPT / ChatGPT):** SFT + Reward Model + RLHF (PPO / DPO)
+- **Global Inflection Point:** Reached 100M monthly users within two months
 
 ---
 
 # 16. From Chatbots to Autonomous Agentic Workflows
+### IV. LLMs & Agents (2017–2026+) — Closed-Loop Reasoning, Tools & Verification (2023–2026+)
 
 ![w:980](assets/fig_agentic_workflows.png)
 
-- **Beyond Single-Turn Chat:** Reasoning + Action (**ReAct**, Toolformer, MCP)
-- **System-2 Test-Time Compute:** Plan $\rightarrow$ Execute Code/APIs $\rightarrow$ Observe Environment $\rightarrow$ Self-Correct
-- Multi-agent orchestration over long-horizon software and scientific tasks
+- **Chain-of-Thought (CoT):** Allocates test-time compute to step-by-step deliberation ("System 2")
+- **Closed-Loop ReAct (Toolformer, MCP):** Think → Act (Tools/Code) → Observe → Verify
+- **RLVR & Guardrails:** Verifiers check multi-step logic; sandboxes curb error & injection
 
 ---
 
 # 17. Epilogue: From Determinism to Probabilistic Intelligence
+### Synthesis Across All Four Paradigms (1950–2026+)
 
-![w:970](assets/fig_determinism_shift.png)
+![w:980](assets/fig_determinism_shift.png)
 
-- **Then (1950s–1980s):** $y = f(x)$ — Deterministic, verifiable, but brittle outside closed worlds
-- **Now (2020s+):** $y \sim P_\theta(y \mid x)$ — Open-world probabilistic synthesis paired with stochastic variance
-- **The Future Ahead:** Neuro-symbolic verification harnesses wrapping stochastic foundation models
+- **Determinism → Sampling:** Hand-coded $y = f(x)$ to learned $y \sim P_\theta(y \mid x)$ (*Bitter Lesson*)
+- **Structural Hallucinations:** Next-token likelihood $\neq$ truth; lossy memory & snowballing
+- **Neuro-Symbolic Future:** Probabilistic proposers wrapped inside deterministic verifiers

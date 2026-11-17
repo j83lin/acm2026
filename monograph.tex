@@ -1269,7 +1269,7 @@ On \textbf{November 30, 2022}, OpenAI released \textbf{ChatGPT}, building direct
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{assets/fig_rlhf_chatgpt.png}
-  \caption{The four-stage post-training pipeline that transformed a raw next-token-predicting Transformer into ChatGPT: Base Pretraining, Supervised Fine-Tuning (SFT), Bradley-Terry Reward Modeling, and Reinforcement Learning from Human Feedback (RLHF via PPO/DPO).}
+  \caption{The four-stage training and alignment pipeline (Base Pretraining followed by three post-training stages: Supervised Fine-Tuning [SFT], Bradley-Terry Reward Modeling, and Reinforcement Learning from Human Feedback [RLHF] via PPO/DPO) that transformed a raw next-token-predicting Transformer into ChatGPT.}
   \label{fig:rlhf}
 \end{figure}
 
@@ -1368,7 +1368,7 @@ Across all four paradigms, the decisive engineering rupture lies between Paradig
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth]{assets/fig_determinism_shift.png}
-  \caption{The paradigm shift from classical deterministic computing $y = f(x)$ (\textit{left}) to non-deterministic conditional sampling $y \sim P_\theta(y \mid x, T)$ in Large Language Models (\textit{right}).}
+  \caption{The paradigm shift from classical deterministic computing $y = f(x)$ (\textit{left}) to non-deterministic conditional sampling $y \sim P_\theta(y \mid x)$ (with sampling temperature $T$) in Large Language Models (\textit{right}).}
   \label{fig:determinism}
 \end{figure}
 

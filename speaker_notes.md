@@ -10,34 +10,34 @@
 
 | Slide | Topic | Target Clock | Duration |
 | :--- | :--- | :--- | :--- |
-| ** Title ** | Welcome & Framing: From Determinism to ~~General~~ Probabilistic Intelligence | `00:00 – 02:30` | 2.5 min |
-| ** Slide 1 ** | Seventy-Five Years of AI Paradigms (Overview of I–IV) | `02:30 – 05:00` | 2.5 min |
+| ** Title ** | Welcome & Framing: From Determinism to ~~General~~ Probabilistic Intelligence | `00:00 – 02:00` | 2.0 min |
+| ** Slide 1 ** | Seventy-Five Years of AI Paradigms (Overview of I–IV) | `02:00 – 04:00` | 2.0 min |
 | **I** | **Symbolic AI (1950–1997) — Hand-Coded Rules & Search Trees** | | |
-| ** Slide 2 ** | Alan Turing & The Imitation Game (1950) | `05:00 – 08:00` | 3.0 min |
-| ** Slide 3 ** | Dartmouth Workshop: Coining "Artificial Intelligence" (1956) | `08:00 – 11:00` | 3.0 min |
-| ** Slide 4 ** | ELIZA: Symbolic Pattern Matching in Language (1966) | `11:00 – 14:00` | 3.0 min |
-| ** Slide 5 ** | Garry Kasparov vs. IBM Deep Blue: Logic Trees in Chess (1997) | `14:00 – 17:00` | 3.0 min |
+| ** Slide 2 ** | Alan Turing & The Imitation Game (1950) | `04:00 – 06:30` | 2.5 min |
+| ** Slide 3 ** | Dartmouth Workshop: Coining "Artificial Intelligence" (1956) | `06:30 – 09:30` | 3.0 min |
+| ** Slide 4 ** | ELIZA: Symbolic Pattern Matching in Language (1966) | `09:30 – 12:30` | 3.0 min |
+| ** Slide 5 ** | Garry Kasparov vs. IBM Deep Blue: Logic Trees in Chess (1997) | `12:30 – 15:30` | 3.0 min |
 | **II** | **Statistical ML (1990s–2011) — Hand-Crafted Features + Supervised Classifiers** | | |
-| ** Slide 6 ** | Supervised Statistical Machine Learning (1990s–2000s) | `17:00 – 20:00` | 3.0 min |
-| ** Slide 7 ** | IBM Watson Wins *Jeopardy!* (2011) | `20:00 – 23:00` | 3.0 min |
+| ** Slide 6 ** | Supervised Statistical Machine Learning (1990s–2000s) | `15:30 – 18:30` | 3.0 min |
+| ** Slide 7 ** | IBM Watson Wins *Jeopardy!* (2011) | `18:30 – 21:30` | 3.0 min |
 | **III** | **Deep Learning (1958 Roots → 2010s) — End-to-End Learned Neural Representations** | | |
-| ** Slide 8 ** | Neural Origins: Rosenblatt Perceptron (1958) | `23:00 – 26:00` | 3.0 min |
-| ** Slide 9 ** | Gradient Descent & Backpropagation (1986) | `26:00 – 29:00` | 3.0 min |
-| ** Slide 10 ** | AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning | `29:00 – 32:30` | 3.5 min |
-| ** Slide 11 ** | Core Deep Learning Architectures: CNNs, RNNs, GANs & AlphaGo | `32:30 – 35:30` | 3.0 min |
-| ** Slide 12 ** | Word Vectors & Sequence-to-Sequence Models (2013–2014) | `35:30 – 38:00` | 2.5 min |
+| ** Slide 8 ** | Neural Origins: Rosenblatt Perceptron (1958) | `21:30 – 24:30` | 3.0 min |
+| ** Slide 9 ** | Gradient Descent & Backpropagation (1986) | `24:30 – 27:30` | 3.0 min |
+| ** Slide 10 ** | AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning | `27:30 – 31:00` | 3.5 min |
+| ** Slide 11 ** | Core Deep Learning Architectures & AlphaGo | `31:00 – 34:00` | 3.0 min |
+| ** Slide 12 ** | Word Vectors & Sequence-to-Sequence Models (2013–2014) | `34:00 – 36:30` | 2.5 min |
 | **IV** | **LLMs & Agents (2017–2026+) — Foundational Tech: Transformers & GPUs, Alignment & Agency** | | |
-| ** Slide 13 ** | Transformers: *"Attention Is All You Need"* (2017) | `38:00 – 41:30` | 3.5 min |
-| ** Slide 14 ** | GPU Scaling Laws & Emergent Intelligence (GPT-3+) | `41:30 – 44:30` | 3.0 min |
-| ** Slide 15 ** | Release of ChatGPT & Human-Feedback Alignment (Nov 2022) | `44:30 – 47:00` | 2.5 min |
-| ** Slide 16 ** | From Chatbots to Autonomous Agentic Workflows | `47:00 – 49:30` | 2.5 min |
+| ** Slide 13 ** | Transformers: *"Attention Is All You Need"* (2017) | `36:30 – 40:00` | 3.5 min |
+| ** Slide 14 ** | GPU Scaling Laws & Emergent Intelligence (GPT-3+) | `40:00 – 43:00` | 3.0 min |
+| ** Slide 15 ** | Release of ChatGPT & Human-Feedback Alignment (Nov 2022) | `43:00 – 45:30` | 2.5 min |
+| ** Slide 16 ** | From Chatbots to Autonomous Agentic Workflows | `45:30 – 48:00` | 2.5 min |
 | **Synthesis** | **Epilogue & Audience Discussion** | | |
-| ** Slide 17 ** | Epilogue: From Determinism to Probabilistic Intelligence | `49:30 – 52:00` | 2.5 min |
-| ** Q&A ** | Audience Discussion | `52:00 – 60:00` | 8.0 min |
+| ** Slide 17 ** | Epilogue: From Determinism to Probabilistic Intelligence | `48:00 – 50:00` | 2.0 min |
+| ** Q&A ** | Audience Discussion | `50:00 – 60:00` | 10.0 min |
 
 ---
 
-## Title Slide — The Large Language Model Paradigm Shift: From Determinism to ~~General~~ Probabilistic Intelligence (`00:00 – 02:30`)
+## Title Slide — The Large Language Model Paradigm Shift: From Determinism to ~~General~~ Probabilistic Intelligence (`00:00 – 02:00`)
 
 ### Key Talking Points
 - Thank the ACM chapter organizers and welcome members.
@@ -59,7 +59,7 @@
 
 ---
 
-## Slide 1 — Seventy-Five Years of AI Paradigms (`02:30 – 05:00`)
+## Slide 1 — Seventy-Five Years of AI Paradigms (`02:00 – 04:00`)
 
 ### Key Talking Points
 - Walk through the four explicitly delineated paradigms on the visual timeline (`fig_paradigm_timeline.png`).
@@ -77,13 +77,14 @@
 
 ---
 
-## Slide 2 — Alan Turing & The Imitation Game (1950) (`05:00 – 08:00`)
+## Slide 2 — Alan Turing & The Imitation Game (1950) (`04:00 – 06:30`)
 
 ### Key Talking Points
 - Reference Turing's landmark October 1950 paper in *Mind*: *"Computing Machinery and Intelligence."*
-- Point out why Turing rejected the question *"Can machines think?"* as too ambiguous and loaded with philosophical baggage.
+- Point out why Turing rejected the question *"Can machines think?"* as too ambiguous and loaded with philosophical baggage, framing digital computers as universal discrete-state machines ($S_{t+1} = \delta(S_t, I_t)$).
 - Walk through the diagram (`fig_turing_test.png`): Interrogator $C$ communicates via a text-only teleprinter through an opaque wall with $A$ (a machine) and $B$ (a human).
 - **Crucial insight for the LLM era:** Why did Turing choose a **text-only teleprinter**? Because it strips away physical appearance, voice synthesis, and motor robotics, isolating **natural language interaction** as the ultimate proxy for general intelligence. Seventy-two years later, ChatGPT conquered the public imagination through that exact same text-only teleprinter interface.
+- **The "Child Machine" Conjecture (Section 7):** Highlight that Turing already anticipated machine learning in 1950—proposing that instead of hand-coding an adult mind, engineers should build a simpler "child machine" educated via rewards and punishments.
 
 ### Audience Takeaway & Transition Cue
 - **Takeaway:** Turing didn't just propose a benchmark; he identified **natural language dialogue** as the universal substrate where all human knowledge, reasoning, and deception intersect.
@@ -95,7 +96,7 @@
 
 ---
 
-## Slide 3 — Dartmouth Workshop: Coining "Artificial Intelligence" (1956) (`08:00 – 11:00`)
+## Slide 3 — Dartmouth Workshop: Coining "Artificial Intelligence" (1956) (`06:30 – 09:30`)
 
 ### Executive Mental Model (The 30-Second Anchor)
 The Dartmouth Workshop made the foundational bet of classical computer science: **thinking is calculating**. If human cognition is simply the manipulation of formal tokens according to discrete syntactic rules, then a programmable digital computer can emulate any aspect of human reasoning—provided we write down the axioms. This bet triumphed in closed, formal micro-worlds (theorem proving, chess), but failed completely when confronted with noisy, ambiguous, open-world reality—forcing the eventual pivot from deterministic symbols to continuous probabilistic learning.
@@ -162,11 +163,11 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 4 — ELIZA: Symbolic Pattern Matching in Language (1966) (`11:00 – 14:00`)
+## Slide 4 — ELIZA: Symbolic Pattern Matching in Language (1966) (`09:30 – 12:30`)
 
 ### Key Talking Points
 - Frame Slide 4 chronologically right after McCarthy's Lisp (1958) as **Track 1 of I (Symbolic AI)**: what happened when MIT researchers applied list-processing symbolic rules (`MAD-SLIP`, in the Lisp linked-list manipulation tradition) directly to **open-ended natural language**.
-- Point to the authentic terminal screenshot (`eliza.png`) of **Joseph Weizenbaum's ELIZA** running the `DOCTOR` script at Massachusetts Institute of Technology (MIT) in 1966.
+- Point to the ELIZA `DOCTOR` terminal transcript (`eliza.png`) illustrating **Joseph Weizenbaum's** 1966 system at Massachusetts Institute of Technology (MIT).
 - Explain how ELIZA actually worked under the hood:
   1. Scan user input for a ranked keyword (e.g., `MOTHER`, `DEPRESSED`, `YOU`).
   2. Apply a decomposition template such as `(0 YOU 0 ME)`.
@@ -183,7 +184,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 5 — Garry Kasparov vs. IBM Deep Blue: Logic Trees in Chess (1997) (`14:00 – 17:00`)
+## Slide 5 — Garry Kasparov vs. IBM Deep Blue: Logic Trees in Chess (1997) (`12:30 – 15:30`)
 
 ### Key Talking Points
 - Fast-forward chronologically within **I. Symbolic AI** to May 1997 in New York City: World Chess Champion **Garry Kasparov** faces **IBM Deep Blue** (both pictured on slide). Deep Blue won the six-game rematch $3.5 - 2.5$.
@@ -202,7 +203,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 6 — Supervised Statistical Machine Learning (1990s–2000s) (`17:00 – 20:00`)
+## Slide 6 — Supervised Statistical Machine Learning (1990s–2000s) (`15:30 – 18:30`)
 
 ### Key Talking Points
 - Enter **II. Statistical Machine Learning (1990s–2011):** Rather than writing brittle hand-coded rules for noisy open-world data (spam filtering, optical character recognition, speech, credit fraud), engineers shifted to data-driven **Regularized Empirical Risk Minimization** over a concrete menu of candidate formulas $\mathcal{H}$ (such as linear scorecards or depth-limited trees), balancing training fit against a complexity penalty (the **Bias–Variance Tradeoff**) so models generalize to unseen inputs.
@@ -221,7 +222,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 7 — IBM Watson Wins *Jeopardy!* (2011) (`20:00 – 23:00`)
+## Slide 7 — IBM Watson Wins *Jeopardy!* (2011) (`18:30 – 21:30`)
 
 ### Key Talking Points
 - Point to the photo of the **IBM Watson *Jeopardy!* stage (`ibm_watson_jeopardy.png`)** from February 2011, where Watson defeated **Ken Jennings** (74-game streak) and **Brad Rutter** ($77,147 to $24,000 and $21,600).
@@ -229,7 +230,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 - **Why Watson is II. Supervised Statistical ML (and not I. Symbolic AI):** David Ferrucci's Deep Question Answering (DeepQA) architecture ran Slide 6's supervised recipe on **90 IBM Power 750 servers (2,880 POWER7 cores, 15 TB RAM)** holding 200 million pages offline:
   - **Parsers & knowledge graphs were only feature extractors $\phi_k(q, c)$:** DeepQA used dependency parsers, text search (Indri/Lucene), and knowledge graphs (DBpedia, YAGO) to generate $100$–$500$ candidate answers $c_i$ per clue $q$ and compute **500+ continuous feature scores** $x_k(q, c_i)$—but *no symbolic rule or lookup made the final answer decision*.
   - **Supervised Logistic Regression learned the weights from data:** IBM built a training set of tens of thousands of historical *Jeopardy!* clues paired with hundreds of candidate answers labeled $y_i \in \{0, 1\}$. Unlike Deep Blue's human-tuned chess weights, a regularized Logistic Regression stack learned all $\beta_k$ weights statistically via Empirical Risk Minimization to output a calibrated probability $P(y_i = 1 \mid q, c_i)$ for buzzing and wagering.
-- **Ceiling of II (Statistical ML):** Hand-engineering 100+ feature-extraction modules took a large research team four years—distinguishing Watson from **III. Deep Learning**, which eliminates manual feature design by learning representations directly from raw text.
+- **Ceiling of II (Statistical ML):** Hand-engineering 100+ feature-extraction modules took a large research team four years—and when IBM later attempted to transfer this architecture to clinical medicine in **Watson for Oncology**, curated linguistic features struggled across messy, contradictory hospital notes, distinguishing Watson from **III. Deep Learning**, which learns representations directly from raw text.
 
 ### Transition Cue
 > "IBM Watson proved statistical ML (II) could conquer open-domain language, but at the cost of years of human feature engineering. How do we eliminate manual feature extractors so machines learn features directly from raw pixels and text? That brings us to III. Deep Learning—starting chronologically at its neural origin in 1958 on Slide 8."
@@ -240,7 +241,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 8 — Neural Origins: Rosenblatt Perceptron (1958) (`23:00 – 26:00`)
+## Slide 8 — Neural Origins: Rosenblatt Perceptron (1958) (`21:30 – 24:30`)
 
 ### Key Talking Points
 - **Why a 1958 milestone starts III. Deep Learning (Mirroring Deep Blue in Slide 5):** Just as Deep Blue (1997) counted as **I. Symbolic AI** because it executed deterministic symbolic rules, **Frank Rosenblatt's 1958 Perceptron** starts **III. Deep Learning (1958 Roots $\rightarrow$ 2010s)** because paradigms follow *how intelligence is constructed* rather than calendar cutoffs. Rosenblatt's **Connectionism** rejected Dartmouth's hand-coded rules (**I**) and introduced the atomic artificial neuron ($z = w^\top x + b$) learning continuous weights directly from raw pixel inputs without manual feature engineering (**II**)—launching the three-stage deep learning arc (`1958 Perceptron -> 1986 Backpropagation -> 2012 AlexNet on GPUs`).
@@ -257,7 +258,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 9 — Gradient Descent & Backpropagation (1986) (`26:00 – 29:00`)
+## Slide 9 — Gradient Descent & Backpropagation (1986) (`24:30 – 27:30`)
 
 ### Key Talking Points
 - How do you escape the Minsky-Papert XOR trap and eliminate hand-crafted feature engineering? By stacking multiple layers of neurons with **smooth, differentiable activation functions** and training them end-to-end.
@@ -275,7 +276,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 10 — AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning (`29:00 – 32:30`)
+## Slide 10 — AlexNet (2012) & Shift to Unsupervised/Self-Supervised Learning (`27:30 – 31:00`)
 
 ### Key Talking Points
 - Point to the $5 \times 5$ ImageNet training grid (`imagenet_grid.jpg`) alongside the left bar chart in `fig_alexnet_shift.png`: In September 2012, **Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton** entered **AlexNet** into the ImageNet Large Scale Visual Recognition Challenge (ILSVRC-2012: **1.2 million images across 1,000 Classes**, downsampled/cropped into uniform **$224 \times 224 \times 3$ RGB pixel arrays**—150,528 numeric inputs per image—for parallel GPU batching).
@@ -294,14 +295,14 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ### Anticipated Slide Q&A
 - **Question:** *"Why did the AI research community transition its primary focus from supervised learning on labeled datasets like ImageNet to self-supervised pretraining on unlabeled text?"*
-- **Answer:** Supervised learning suffers from an inescapable scaling bottleneck: human labeling cost. Curating ImageNet required years of crowd-sourcing across Amazon Mechanical Turk to label 1.4 million images across 1,000 categories. In contrast, self-supervised learning turns raw, unlabeled data into its own supervisory signal: by masking tokens or predicting the next token $x_{t+1}$ given $x_{\le t}$, the training objective uses the entire public internet (trillions of tokens) as training data without human annotation. As Richard Sutton formulated in 'The Bitter Lesson', computational methods that leverage raw scaling and general learning principles systematically outperform methods reliant on human domain knowledge and manual annotation.
+- **Answer:** Supervised learning suffers from an inescapable scaling bottleneck: human labeling cost. Curating ImageNet required years of crowd-sourcing across Amazon Mechanical Turk to label 1.2 million training images across 1,000 categories. In contrast, self-supervised learning turns raw, unlabeled data into its own supervisory signal: by masking tokens or predicting the next token $x_{t+1}$ given $x_{\le t}$, the training objective uses the entire public internet (trillions of tokens) as training data without human annotation. As Richard Sutton formulated in 'The Bitter Lesson', computational methods that leverage raw scaling and general learning principles systematically outperform methods reliant on human domain knowledge and manual annotation.
 
 ---
 
-## Slide 11 — Core Deep Learning Architectures: CNNs, RNNs, GANs & AlphaGo (`32:30 – 35:30`)
+## Slide 11 — Core Deep Learning Architectures & AlphaGo (`31:00 – 34:00`)
 
 ### Key Talking Points
-- Walk across the three specialized neural architectures shown in `fig_cnn_rnn_gan.png`, then highlight their synthesis with **Deep Reinforcement Learning (RL)** in **AlphaGo (March 2016)**:
+- Walk across the three specialized neural architectures shown in `fig_cnn_rnn_gan.png`, then point directly to the **Lee Sedol vs. AlphaGo match photograph (`alphago_match.png`)** on the right to highlight their synthesis with **Deep Reinforcement Learning (RL)** in **AlphaGo (March 2016)**:
   1. **Convolutional Neural Networks (CNNs — Yann LeCun):** Slide small $k \times k$ weight-shared stencils across image grids to compute local dot products, achieving translation equivariance while building hierarchical edges, textures, and object parts.
   2. **Recurrent Neural Networks (RNNs) & LSTMs (Hochreiter & Schmidhuber, 1997):** Process ordered sequences step by step ($h_t = f(W h_{t-1} + U x_t)$); LSTMs add a gated cell-state highway ($c_t$) with forget, input, and output valves to preserve long-range signals. Point out the **fatal flaw**: you cannot compute step $t$ until step $t-1$ finishes! This $O(T)$ sequential dependency starved massively parallel GPUs.
   3. **Generative Adversarial Networks (GANs — Ian Goodfellow et al., 2014):** Framed unsupervised generative modeling as a two-player minimax game between a **Forger (Generator $G(z)$)** turning noise into fake samples and an **Art Detective (Discriminator $D(x)$)** scoring authenticity until reaching a 50/50 equilibrium ($\min_G \max_D \mathbb{E}[\log D(x)] + \mathbb{E}[\log(1 - D(G(z)))]$).
@@ -316,7 +317,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 12 — Word Vectors & Sequence-to-Sequence Models (2013–2014) (`35:30 – 38:00`)
+## Slide 12 — Word Vectors & Sequence-to-Sequence Models (2013–2014) (`34:00 – 36:30`)
 
 ### Key Talking Points
 - Before 2013, Symbolic AI and Statistical ML treated words as discrete, orthogonal atomic indices ("one-hot vectors"). The word *"hotel"* and the word *"motel"* had a dot product of zero.
@@ -334,7 +335,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 13 — Transformers: *"Attention Is All You Need"* (2017) (`38:00 – 41:30`)
+## Slide 13 — Transformers: *"Attention Is All You Need"* (2017) (`36:30 – 40:00`)
 
 ### Key Talking Points
 - Highlight June 2017 as the single most important architectural inflection point of modern AI: **Ashish Vaswani and colleagues at Google Brain/Research** published *"Attention Is All You Need."*
@@ -357,7 +358,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 14 — GPU Scaling Laws & Emergent Intelligence (GPT-3+) (`41:30 – 44:30`)
+## Slide 14 — GPU Scaling Laws & Emergent Intelligence (GPT-3+) (`40:00 – 43:00`)
 
 ### Key Talking Points
 - Once the Transformer unlocked GPU parallelism, researchers at OpenAI (**Kaplan et al., 2020**) and DeepMind (**Hoffmann et al., 2022 — Chinchilla**) discovered empirical neural scaling laws (left panel of `fig_scaling_emergence.png`):
@@ -375,16 +376,16 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 15 — Release of ChatGPT & Human-Feedback Alignment (Nov 2022) (`44:30 – 47:00`)
+## Slide 15 — Release of ChatGPT & Human-Feedback Alignment (Nov 2022) (`43:00 – 45:30`)
 
 ### Key Talking Points
 - Ask the audience: *"If GPT-3 came out in May 2020, why didn't the general public experience the AI revolution until November 30, 2022?"*
 - Because a raw base Transformer is an **internet document autocompleter**, not an assistant! If you ask a base model *"Explain how to sort an array in Python,"* it might autocomplete with *"Question 2: Explain how to sort a linked list in C++"* because it has seen thousands of exam papers on the web.
-- Walk through the 4-stage alignment pipeline in `fig_rlhf_chatgpt.png` (**InstructGPT / Ouyang et al., 2022**):
+- Walk through the 4-stage training and alignment pipeline in `fig_rlhf_chatgpt.png` (**InstructGPT / Ouyang et al., 2022**):
   1. **Base Pretraining:** Self-supervised next-token prediction across trillions of tokens.
   2. **Supervised Fine-Tuning (SFT):** Human labelers write high-quality ideal responses to thousands of prompts.
   3. **Reward Modeling (RM):** Humans rank multiple model completions ($y_w \succ y_l$), training a reward network $r_\phi(x, y)$ via the Bradley-Terry preference loss.
-  4. **Post-Training Alignment (PPO, DPO & RLVR):** In RLHF via PPO, the LLM policy $\pi_\theta$ maximizes human reward minus a KL-divergence penalty $\beta D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})$ so it doesn't drift into reward hacking. **Direct Preference Optimization (DPO)** removes the separate reward model and PPO loop altogether by optimizing directly on chosen-vs-rejected response pairs, while **RLVR (Reinforcement Learning with Verifiable Rewards)** replaces subjective reward models with deterministic automated verifiers (such as unit tests or symbolic math checks) on coding and reasoning tasks.
+  4. **Reinforcement Learning from Human Feedback (PPO & DPO):** In RLHF via PPO, the LLM policy $\pi_\theta$ maximizes human reward minus a KL-divergence penalty $\beta D_{\text{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})$ so it does not drift into reward hacking; alternatively, **Direct Preference Optimization (DPO)** removes the separate reward model and PPO loop altogether by optimizing directly on chosen-vs-rejected response pairs (laying the foundation for verifiable-reward RLVR on Slide 16).
 - **Result:** RLHF unlocked the latent knowledge of the base Transformer behind an intuitive conversational interface—reaching 100 million users in 60 days.
 
 ### Transition Cue
@@ -396,7 +397,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 16 — From Chatbots to Autonomous Agentic Workflows (`47:00 – 49:30`)
+## Slide 16 — From Chatbots to Autonomous Agentic Workflows (`45:30 – 48:00`)
 
 ### Key Talking Points
 - Contrast the left and right panels of `fig_agentic_workflows.png`:
@@ -415,10 +416,10 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Slide 17 — Epilogue: From Determinism to Probabilistic Intelligence (`49:30 – 52:00`)
+## Slide 17 — Epilogue: From Determinism to Probabilistic Intelligence (`48:00 – 50:00`)
 
 ### Key Talking Points
-- Bring the entire 60-minute narrative full circle using `fig_determinism_shift.png` and the six comparison axes of Monograph Table 4 (**Mathematical Formulation, Knowledge Representation, Source of Competence, Domain Scope, Failure Mode, Verification Strategy**).
+- Bring the entire 60-minute narrative full circle using `fig_determinism_shift.png`, the four-paradigm synthesis of Monograph Table 3 (**Rich Sutton's *The Bitter Lesson*** [2019]: general search and learning with massive compute outscales hand-crafted domain heuristics), and the six comparison axes of Monograph Table 4 (**Mathematical Formulation, Knowledge Representation, Source of Competence, Domain Scope, Failure Mode, Verification Strategy**).
 - **The Deterministic Past (1950s–1980s):** Explicit function $y = f(x)$, discrete rules authored by human domain programmers, brittle closed-world scope, verified via formal proof or exhaustive branch testing.
 - **The Probabilistic Present (Non-Deterministic LLMs):** Autoregressive stochastic sampling $y_t \sim \mathrm{softmax}(z_t / T)$ over distributed weights $\theta \in \mathbb{R}^{10^{11}}$—and even when $T \to 0$, floating-point non-associativity across parallel GPU `atomicAdd` reductions introduces hardware-level non-determinism.
 - **Why Hallucinations Are a Structural Consequence of Probabilistic Intelligence:** Open-world creativity and plausible confabulation (hallucination) are the exact same mathematical operation, distinguished only by alignment with external ground truth:
@@ -436,7 +437,7 @@ The Dartmouth Workshop made the foundational bet of classical computer science: 
 
 ---
 
-## Audience Q&A Guide (`52:00 – 60:00`)
+## Audience Q&A Guide (`50:00 – 60:00`)
 
 Here is an expanded preparation guide covering anticipated questions from an ACM audience of software engineers, computer scientists, and students, organized into two parts: **Foundational Content Questions (Turing, Dartmouth, Perceptron, Symbolic AI)** and **Contemporary Paradigm Questions (Hallucinations, Scaling, Determinism, Agents)**.
 
@@ -514,7 +515,7 @@ Here is an expanded preparation guide covering anticipated questions from an ACM
 
 **Suggested Response:**
 - Public estimates indicate high-quality human text across the open web is on the order of tens of trillions of tokens, which frontier models have largely consumed.
-- The scaling paradigm is shifting along two primary dimensions:
+- The scaling paradigm is shifting along three primary directions:
   1. **Inference-Time (Test-Time) Compute Scaling:** As demonstrated by deliberative reasoning models, spending compute at inference time—via Monte Carlo tree search, iterative self-refinement, and extended chain-of-thought verification—yields performance improvements that bypass pretraining data bottlenecks.
   2. **High-Fidelity Synthetic Data with Verifiable Feedback:** Pure ungrounded synthetic text leads to model collapse, but synthetic data paired with automated ground-truth verifiers (compilers, formal math engines, execution sandboxes, and game environments) generates synthetic pretraining and RL data with verified correctness.
   3. **Multimodal Grounding:** Pretraining continues expanding into high-bandwidth video, audio, embodiment sensory data, and code execution traces.
