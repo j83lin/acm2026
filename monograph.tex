@@ -943,7 +943,79 @@ During the 2010s, four foundational neural paradigms specialized across spatial,
     \caption{Concrete numerical trace of Equation~(\ref{eq:cnn_conv}) with $H=W=4$, stencil size $k=3$, stride $s=1$, padding $p=0$, and $C_{\text{in}}=C_{\text{out}}=1$. Each output pixel $S(i,j)$ multiplies the active $3\times 3$ patch of $I$ entry-by-entry with the vertical-edge filter $K$ and sums the nine products.}
     \label{fig:cnn_conv}
   \end{figure}
-  \item \textbf{Recurrent Neural Networks (RNNs) and LSTMs (Hochreiter \& Schmidhuber, 1997)~\cite{hochreiter1997long}:} Designed for ordered sequences $(x_1, \dots, x_T)$ such as words or audio frames, a vanilla RNN reads one step $t$ at a time while carrying forward a running summary vector (hidden state) $h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$. Under \textbf{Backpropagation Through Time (BPTT)}, propagating gradients backward across $T$ steps multiplies repeatedly by $W_{hh}$, causing signals to vanish or explode over long passages. \textbf{Long Short-Term Memory (LSTM)} networks solved this by adding a persistent long-term memory lane $c_t$ regulated by learned gates (Figure~\ref{fig:lstm_cell}):
+  \item \textbf{Recurrent Neural Networks (RNNs) and LSTMs (Hochreiter \& Schmidhuber, 1997)~\cite{hochreiter1997long}:} Unlike a feed-forward layer or CNN that inspects one fixed snapshot with no memory of earlier inputs, a \textbf{Vanilla RNN} processes ordered sequences $(x_1, \dots, x_T)$ (such as words in a sentence or audio frames) one step $t$ at a time while feeding its own previous memory vector back into itself (Figure~\ref{fig:rnn_unroll}):
+  \begin{equation}
+    h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h), \qquad \hat{y}_t = \mathrm{softmax}(W_{hy} h_t + b_y),
+  \end{equation}
+  where each symbol maps directly to the unrolled sequence loop:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item $x_t$ is the current input vector at time step $t \in \{1, \dots, T\}$, and $h_t$ is the updated running summary vector (\textbf{hidden state}) carrying context from steps $1 \dots t$ (starting from $h_0 = 0$);
+    \item $W_{xh}$, $W_{hh}$, and $W_{hy}$ are \textbf{weight-shared matrices} reused identically at every step $t$ (mapping input $x_t \to h_t$, propagating prior memory $h_{t-1} \to h_t$, and projecting $h_t \to \hat{y}_t$), with learned bias vectors $b_h, b_y$;
+    \item $\tanh(\cdot) \in (-1, +1)$ squashes hidden activations so repeated updates stay bounded, while $\hat{y}_t$ outputs step-$t$ class or next-token probabilities.
+  \end{itemize}
+  Unrolling this loop across $T$ steps creates an effective $T$-layer deep network sharing $W_{hh}$. Under \textbf{Backpropagation Through Time (BPTT)}, computing how an error at step $T$ depends on step $1$ multiplies gradients backward through $(T-1)$ copies of $W_{hh}^\top$ and $\tanh$ slopes: if weights or slopes shrink below $1$, gradients decay exponentially to $0$ (\textbf{vanishing gradients}, making the RNN forget distant context); if weights exceed $1$, gradients blow up (\textbf{exploding gradients}).
+
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      scale=0.90,
+      transform shape,
+      cell/.style={rectangle, rounded corners=4pt, draw=accentblue, fill=blue!7, thick, minimum width=1.15cm, minimum height=0.82cm, align=center, font=\scriptsize\bfseries\sffamily},
+      io/.style={rectangle, rounded corners=3pt, draw=slate, fill=white, thick, minimum width=0.78cm, minimum height=0.52cm, align=center, font=\scriptsize\bfseries\ttfamily},
+      ybox/.style={rectangle, rounded corners=3pt, draw=green!55!black, fill=green!7, thick, minimum width=0.78cm, minimum height=0.52cm, align=center, font=\scriptsize\bfseries\ttfamily},
+      ptitle/.style={font=\scriptsize\bfseries\sffamily, text=acmblue},
+      elbl/.style={font=\tiny\bfseries\sffamily, text=slate}
+    ]
+      % Left panel: Rolled RNN
+      \node[ptitle] at (1.1, 2.35) {Rolled RNN Loop};
+      \node[io]   (rx) at (1.1, -1.10) {$x_t$};
+      \node[cell] (rh) at (1.1,  0.25) {$h_t$\\[-1pt]\tiny$\tanh$};
+      \node[ybox] (ry) at (1.1,  1.55) {$\hat{y}_t$};
+
+      \draw[->, thick, slate] (rx) -- node[right, elbl] {$W_{xh}$} (rh);
+      \draw[->, thick, green!55!black] (rh) -- node[right, elbl] {$W_{hy}$} (ry);
+      \draw[->, very thick, accentblue] (rh.east) .. controls (2.55, 0.75) and (2.55, -0.25) .. node[right, elbl, text=acmblue] {$W_{hh}$ ($t-1 \to t$)} (rh.south east);
+
+      % Divider
+      \draw[dashed, gray!55, thick] (4.35, 2.45) -- (4.35, -1.75);
+
+      % Right panel: Unrolled Through Time
+      \node[ptitle] at (9.15, 2.35) {Unrolled Across Time ($t = 1, \dots, T$)};
+      \node[io, minimum width=0.65cm] (h0) at (5.15, 0.25) {$h_0$};
+      \node[cell] (h1) at (7.05, 0.25) {$h_1$\\[-1pt]\tiny$\tanh$};
+      \node[cell] (h2) at (9.35, 0.25) {$h_2$\\[-1pt]\tiny$\tanh$};
+      \node[cell] (hT) at (12.15, 0.25) {$h_T$\\[-1pt]\tiny$\tanh$};
+
+      \node[io] (x1) at (7.05, -1.10) {$x_1$};
+      \node[io] (x2) at (9.35, -1.10) {$x_2$};
+      \node[io] (xT) at (12.15, -1.10) {$x_T$};
+
+      \node[ybox] (y1) at (7.05, 1.55) {$\hat{y}_1$};
+      \node[ybox] (y2) at (9.35, 1.55) {$\hat{y}_2$};
+      \node[ybox] (yT) at (12.15, 1.55) {$\hat{y}_T$};
+
+      % Forward arrows
+      \draw[->, very thick, accentblue] (h0) -- node[above, elbl] {$W_{hh}$} (h1);
+      \draw[->, very thick, accentblue] (h1) -- node[above, elbl] {$W_{hh}$} (h2);
+      \draw[->, very thick, accentblue, dashed] (h2) -- node[above, elbl] {$\dots W_{hh}$} (hT);
+
+      \draw[->, thick, slate] (x1) -- node[right, elbl] {$W_{xh}$} (h1);
+      \draw[->, thick, slate] (x2) -- node[right, elbl] {$W_{xh}$} (h2);
+      \draw[->, thick, slate] (xT) -- node[right, elbl] {$W_{xh}$} (hT);
+
+      \draw[->, thick, green!55!black] (h1) -- node[right, elbl] {$W_{hy}$} (y1);
+      \draw[->, thick, green!55!black] (h2) -- node[right, elbl] {$W_{hy}$} (y2);
+      \draw[->, thick, green!55!black] (hT) -- node[right, elbl] {$W_{hy}$} (yT);
+
+      % BPTT gradient arrow
+      \draw[->, thick, red!70!black, dashed] (12.15, -1.65) -- node[below, font=\scriptsize\sffamily, text=red!70!black] {BPTT multiplies $(W_{hh}^\top)^{T-1}$ backward $\implies$ vanishes / explodes} (7.05, -1.65);
+    \end{tikzpicture}
+    \caption{\textit{Left:} Rolled Vanilla RNN cell reusing the same weights $(W_{xh}, W_{hh}, W_{hy})$ at every step. \textit{Right:} Unrolling across $t = 1, \dots, T$ exposes why Backpropagation Through Time (BPTT) multiplies $(W_{hh}^\top)^{T-1}$ backward, causing vanishing or exploding gradients over long sequences.}
+    \label{fig:rnn_unroll}
+  \end{figure}
+
+  To cure that exponential forgetting in vanilla RNNs, Hochreiter \& Schmidhuber (1997) introduced \textbf{Long Short-Term Memory (LSTM)} networks, adding a persistent long-term memory lane $c_t$ regulated by learned gates (Figure~\ref{fig:lstm_cell}):
   \begin{align}
     f_t &= \sigma(W_f [h_{t-1}, x_t] + b_f), & i_t &= \sigma(W_i [h_{t-1}, x_t] + b_i), \\
     o_t &= \sigma(W_o [h_{t-1}, x_t] + b_o), & \tilde{c}_t &= \tanh(W_c [h_{t-1}, x_t] + b_c), \\
@@ -1269,7 +1341,7 @@ On \textbf{November 30, 2022}, OpenAI released \textbf{ChatGPT}, building direct
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{assets/fig_rlhf_chatgpt.png}
-  \caption{The four-stage post-training pipeline that transformed a raw next-token-predicting Transformer into ChatGPT: Base Pretraining, Supervised Fine-Tuning (SFT), Bradley-Terry Reward Modeling, and Reinforcement Learning from Human Feedback (RLHF via PPO/DPO).}
+  \caption{The four-stage training and alignment pipeline (Base Pretraining followed by three post-training stages: Supervised Fine-Tuning [SFT], Bradley-Terry Reward Modeling, and Reinforcement Learning from Human Feedback [RLHF] via PPO/DPO) that transformed a raw next-token-predicting Transformer into ChatGPT.}
   \label{fig:rlhf}
 \end{figure}
 
@@ -1368,7 +1440,7 @@ Across all four paradigms, the decisive engineering rupture lies between Paradig
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.96\textwidth]{assets/fig_determinism_shift.png}
-  \caption{The paradigm shift from classical deterministic computing $y = f(x)$ (\textit{left}) to non-deterministic conditional sampling $y \sim P_\theta(y \mid x, T)$ in Large Language Models (\textit{right}).}
+  \caption{The paradigm shift from classical deterministic computing $y = f(x)$ (\textit{left}) to non-deterministic conditional sampling $y \sim P_\theta(y \mid x)$ (with sampling temperature $T$) in Large Language Models (\textit{right}).}
   \label{fig:determinism}
 \end{figure}
 

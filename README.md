@@ -36,7 +36,7 @@ This repository contains the complete presentation deck, companion monograph, sp
 │
 ├── slides.tex                       # LaTeX Beamer deck (Madrid theme, 16:9, 18 frames)
 ├── slides.pdf                       # Pre-compiled presentation slides PDF (18 pages)
-├── slides.md                        # Legacy Marp Markdown deck draft (16:9)
+├── slides.md                        # Synchronized Marp Markdown deck (16:9)
 │
 ├── monograph.tex                    # Companion academic monograph in LaTeX
 ├── monograph.pdf                    # Pre-compiled companion monograph PDF (50 pages)
@@ -57,7 +57,7 @@ This repository contains the complete presentation deck, companion monograph, sp
 
 ## Presentation & Monograph Structure (Paradigms I–IV)
 
-`slides.tex`, `monograph.tex`, `speaker_notes.tex`, and `speaker_notes.md` follow a synchronized outline organized by how intelligence is constructed across four paradigms:
+`slides.tex`, `slides.md`, `monograph.tex`, `speaker_notes.tex`, and `speaker_notes.md` follow a synchronized outline organized by how intelligence is constructed across four paradigms:
 
 * **Overview (Section 1 / Slide 1):** Seventy-Five Years of AI Paradigms (`I–IV`)
 * **I. Symbolic AI (1950–1997) — Section 2 / Slides 2–5:**
@@ -78,10 +78,10 @@ This repository contains the complete presentation deck, companion monograph, sp
 * **IV. Transformers, GPU Scaling Laws, and Autonomous Agents (2017–2026+) — Section 5 / Slides 13–16:**
   * Twin Foundational Technologies (**Transformers & GPUs**): The 2017 Transformer Breakthrough (*"Attention Is All You Need"* — Scaled Dot-Product Attention $\mathrm{softmax}(QK^\top/\sqrt{d_k} + M)V$ over $n$-token sequences, Multi-Head Self-Attention, RoPE, FlashAttention, KV-Cache) co-designed for parallel GPU Tensor Cores
   * GPU Power-Law & Chinchilla Scaling Laws ($C \approx 6ND$, $D^* \approx 20N^*$, inference overtraining) + Emergent Abilities in GPT-3+
-  * Release of ChatGPT (Nov 2022) & Post-Training Alignment (SFT reference policy $\pi_{\text{ref}}$, Reward Modeling, RLHF via PPO, DPO, RLVR)
-  * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP, compounding step error & prompt injection safety)
+  * Release of ChatGPT (Nov 2022) & Post-Training Alignment (SFT reference policy $\pi_{\text{ref}}$, Reward Modeling, RLHF via PPO & DPO)
+  * From Chatbots to Autonomous Agentic Workflows (Chain-of-Thought, ReAct, Toolformer, MCP, RLVR, compounding step error & prompt injection safety)
 * **Epilogue / Conclusion (Section 6 / Slide 17):**
-  * Cross-paradigm synthesis of all four shifts (`I–IV`, including comparative synthesis Table 3 and Rich Sutton's *The Bitter Lesson* in Section 6.1)
+  * Cross-paradigm synthesis of all four shifts (`I–IV`, including Rich Sutton's *The Bitter Lesson* in Table 3 and comparative synthesis Table 4 in Section 6.1)
   * Duality of non-determinism ($y = f(x)$ vs. $y \sim P_\theta(y \mid x, T)$), hallucinations as a built-in consequence of probabilistic continuation, and why AI's future direction is a **Neuro-Symbolic Synthesis** combining probabilistic proposers with symbolic verifiers and search harnesses (Sections 6.2–6.3)
 
 ---
@@ -89,9 +89,9 @@ This repository contains the complete presentation deck, companion monograph, sp
 ## File Contents & Purpose
 
 ### 1. Presentation Decks & Delivery
-* **`slides.tex` & `slides.pdf`**: Primary 18-frame LaTeX Beamer presentation (`aspectratio=169`, `Madrid` theme) with an ACM color palette, TikZ flowcharts, archival photographs, and synchronized equations.
-* **`slides.md`**: Earlier [Marp](https://marp.app/) Markdown slide deck draft (`16:9` aspect ratio).
-* **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A matching all slide and monograph equations.
+* **`slides.tex` & `slides.pdf`**: Primary 18-frame LaTeX Beamer presentation (`aspectratio=169`, `Madrid` theme) with an ACM color palette, visual-focused diagrams, TikZ flowcharts, and archival photographs.
+* **`slides.md`**: Synchronized [Marp](https://marp.app/) Markdown slide deck (`16:9` aspect ratio) mirroring `slides.tex`.
+* **`speaker_notes.tex`, `speaker_notes.pdf`, & `speaker_notes.md`**: Synchronized 60-minute delivery manual (50 minutes presentation + 10 minutes Q&A) with pacing table, talking points, slide transitions, and anticipated audience Q&A aligned with the visual slides and full monograph equations.
 
 ### 2. Companion Monograph & Reference Drafts
 * **`monograph.tex` & `monograph.pdf`**: 50-page companion monograph containing an architectural and applied-mathematical survey with synchronized notation, inline TikZ diagrams (Dartmouth arc, GPS Means-Ends Analysis flowchart, Lisp cons-cell/AST diagram, Deep Blue Alpha-Beta chess tree, `ReLU`/`GELU`/`SiLU` 2D coordinate plots, CNN sliding-window convolution trace, LSTM gate/bottleneck diagram, and GAN minimax game loop), exact `[H]` figure/table placement with styled captions, complexity/comparison tables, and bibliographic references.
